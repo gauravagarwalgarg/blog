@@ -72,7 +72,7 @@ He is not an ordinary demon. He is a shape-shifter whose original form is a colo
 
 What does the water buffalo signify in the taxonomy of Indic symbology? 
 - It represents **Tamas** in its grossest physical state: thick-skinned, obstinate, slow to move, revelling in stagnant mud, impervious to subtle guidance, and relying solely on brute, unreflective physical mass. 
-- Furthermore, Mahishasura is a master of deceptive shape-shifting (*Māyā*). When cornered by truth, he transforms from an elephant to a lion, from a warrior with a sword back into a raging beast. 
+- On top of sheer inertia, Mahishasura is a master of deceptive shape-shifting (*Māyā*). When cornered by truth, he transforms from an elephant to a lion, from a warrior with a sword back into a raging beast. 
 
 He is the exact mirror of the **human ego**: when attacked with logic, the ego disguises itself as righteous indignation; when confronted with humility, it transforms into spiritual pride; when exposed in its vanity, it retreats into sulking depression.
 

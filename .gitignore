@@ -35,9 +35,14 @@ pnpm-debug.log*
 # MkDocs build output
 site/
 
-# LLM Helpers Context
+# LLM Helpers Context (local only — never commit)
 .agents/
 brain/
+.claude/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.cursorrules
 .antigravity_instructions.md
 .gemini/
 

@@ -27,7 +27,10 @@ export default defineConfig({
 			rehypePlugins: mathRehypePlugins,
 		}),
 		shikiConfig: {
-			theme: 'solarized-dark',
+			themes: {
+				light: 'github-light',
+				dark: 'solarized-dark',
+			},
 			langAlias: {
 				bitbake: 'ini',
 			},

@@ -80,7 +80,7 @@ INCOMPATIBLE_LICENSE = "GPLv3 GPLv3+"
 ```
 BitBake will aggressively refuse to build any recipe, or any dependency of a recipe, that violates this rule. 
 
-Furthermore, Yocto natively generates a machine-readable Software Bill of Materials (SBOM) compliant with the [SPDX specification](https://spdx.dev/). Every package, every statically linked library, and every license is documented at build time. When a zero-day drops, you don't guess if you are vulnerable; you grep your SBOM.
+Yocto also generates a machine-readable Software Bill of Materials (SBOM) compliant with the [SPDX specification](https://spdx.dev/). Every package, every statically linked library, and every license is documented at build time. When a zero-day drops, you don't guess if you are vulnerable; you grep your SBOM.
 
 ## 4. Security and Lifecycle Maintenance
 

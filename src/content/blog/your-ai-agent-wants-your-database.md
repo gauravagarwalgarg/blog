@@ -174,7 +174,7 @@ By directing all agent connections to a **dedicated read-only standby** (using t
 2. **Buffer Pool Immunity:** A runaway sequential scan on the replica only pollutes the replica's memory buffer. The primary OLTP database continues serving customer checkout requests from hot cache without missing a beat.
 3. **Hardware Tuning for Analytics:** While an OLTP primary is configured for small random writes (fast commit disks, low `work_mem`), the agent standby can be configured specifically for analytical workloads: higher `work_mem`, aggressive parallel query execution, and column-store indexing.
 
-Furthermore, enforce hard **Statement-Level Resource Governors** on the agent's connection pool:
+Next, enforce hard **Statement-Level Resource Governors** on the agent's connection pool:
 
 ```sql
 -- PostgreSQL Hard Governor Profile for Agent Role

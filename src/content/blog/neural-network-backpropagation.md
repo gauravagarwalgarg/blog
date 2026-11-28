@@ -14,9 +14,7 @@ Backpropagation is not a learning algorithm it's an efficient method for computi
 
 A neural network is a composition of functions. If `y = f(g(h(x)))`, the derivative of `y` with respect to `x` is:
 
-```
-dy/dx = (dy/df) × (df/dg) × (dg/dh) × (dh/dx)
-```
+$$\frac{dy}{dx} = \frac{dy}{df} \times \frac{df}{dg} \times \frac{dg}{dh} \times \frac{dh}{dx}$$
 
 Each factor is a *local* gradient computed at one layer without knowledge of the rest. This decomposition is what makes backprop work.
 
@@ -110,12 +108,9 @@ db1 = dZ1.mean(axis=0)             # (hidden,)
 
 ### Gradient Shapes Rule
 
-```
-If forward: Z = X @ W     (m,n) = (m,k) @ (k,n)
-Then:
-  dL/dW = X.T @ dL/dZ    (k,n) = (k,m) @ (m,n)
-  dL/dX = dL/dZ @ W.T    (m,k) = (m,n) @ (n,k)
-```
+$$\text{If forward: } Z = X W \quad (m \times n) = (m \times k)(k \times n)$$
+
+$$\frac{\partial L}{\partial W} = X^T \frac{\partial L}{\partial Z} \quad (k \times n), \qquad \frac{\partial L}{\partial X} = \frac{\partial L}{\partial Z} W^T \quad (m \times k)$$
 
 The shapes *always* work out to match the original matrices. This is your sanity check.
 
@@ -123,23 +118,17 @@ The shapes *always* work out to match the original matrices. This is your sanity
 
 The gradient at layer `l` in a deep network is:
 
-```
-∂L/∂W_l = ∂L/∂a_L × ∂a_L/∂a_{L-1} × ... × ∂a_{l+1}/∂a_l × ∂a_l/∂W_l
-```
+$$\frac{\partial L}{\partial W_l} = \frac{\partial L}{\partial a_L} \times \frac{\partial a_L}{\partial a_{L-1}} \times \cdots \times \frac{\partial a_{l+1}}{\partial a_l} \times \frac{\partial a_l}{\partial W_l}$$
 
-Each `∂a_{i}/∂a_{i-1}` involves the activation's derivative. For sigmoid:
+Each $\frac{\partial a_i}{\partial a_{i-1}}$ involves the activation's derivative. For sigmoid:
 
-```
-σ'(z) = σ(z)(1 - σ(z))    maximum value: 0.25 (at z=0)
-```
+$$\sigma'(z) = \sigma(z)\bigl(1 - \sigma(z)\bigr), \qquad \max \sigma'(z) = 0.25 \text{ (at } z = 0\text{)}$$
 
 After 10 layers: 0.25¹⁰ = 9.5 × 10⁻⁷. The gradient has effectively vanished.
 
 ### Why ReLU Helps (But Doesn't Fully Solve It)
 
-```
-ReLU'(z) = 1 if z > 0, else 0
-```
+$$\text{ReLU}'(z) = \begin{cases} 1 & \text{if } z > 0 \\ 0 & \text{otherwise} \end{cases}$$
 
 For positive activations, gradient flows unchanged (multiplied by 1). But "dead neurons" (stuck at z < 0) have exactly zero gradient permanently.
 
@@ -155,9 +144,7 @@ For positive activations, gradient flows unchanged (multiplied by 1). But "dead 
 
 The converse: if weight matrices have spectral norm > 1, gradients grow exponentially through layers.
 
-```
-||∂a_L/∂a_1|| ≈ ||W||^L × ||σ'||^L
-```
+$$\left\|\frac{\partial a_L}{\partial a_1}\right\| \approx \|W\|^L \times \|\sigma'\|^L$$
 
 If ||W|| = 1.5 and L=50: 1.5⁵⁰ ≈ 6.4 × 10⁸. Gradient explosion causes NaN losses and parameter divergence.
 
@@ -247,14 +234,11 @@ class BatchNorm1d:
 
 ### BatchNorm Gradient Flow
 
-```
-Forward: y = γ × (x - μ_B) / √(σ²_B + ε) + β
+$$\text{Forward: } y = \gamma \frac{x - \mu_B}{\sqrt{\sigma_B^2 + \varepsilon}} + \beta$$
 
-Backward:
-  ∂L/∂γ = Σ ∂L/∂y_i × x̂_i
-  ∂L/∂β = Σ ∂L/∂y_i
-  ∂L/∂x_i = (γ / √(σ²+ε)) × (∂L/∂y_i - mean(∂L/∂y) - x̂_i × mean(∂L/∂y × x̂))
-```
+$$\frac{\partial L}{\partial \gamma} = \sum \frac{\partial L}{\partial y_i} \hat{x}_i, \qquad \frac{\partial L}{\partial \beta} = \sum \frac{\partial L}{\partial y_i}$$
+
+$$\frac{\partial L}{\partial x_i} = \frac{\gamma}{\sqrt{\sigma_B^2 + \varepsilon}} \left(\frac{\partial L}{\partial y_i} - \operatorname{mean}\!\left(\frac{\partial L}{\partial y}\right) - \hat{x}_i \cdot \operatorname{mean}\!\left(\frac{\partial L}{\partial y} \odot \hat{x}\right)\right)$$
 
 The last term shows that BatchNorm's gradient depends on the *entire batch* it's not element-wise.
 
@@ -281,20 +265,13 @@ class ResidualBlock(nn.Module):
 
 ### Why Skip Connections Fix Vanishing Gradients
 
-```
-Forward: y = F(x) + x
-
-Backward:
-  ∂y/∂x = ∂F(x)/∂x + I    (identity matrix!)
-```
+$$\text{Forward: } y = F(x) + x \qquad \Longrightarrow \qquad \frac{\partial y}{\partial x} = \frac{\partial F(x)}{\partial x} + I$$
 
 The gradient through a residual block is always *at least* the identity. Even if `∂F(x)/∂x ≈ 0` (vanishing through F), the skip connection provides a gradient highway with magnitude 1.
 
 Through L residual blocks:
 
-```
-∂y_L/∂x_0 = Π(∂F_l/∂x + I) = I + Σ(cross terms) ≠ 0
-```
+$$\frac{\partial y_L}{\partial x_0} = \prod_{l} \left(\frac{\partial F_l}{\partial x} + I\right) = I + \sum (\text{cross terms}) \neq 0$$
 
 The gradient cannot vanish to zero as long as skip connections exist.
 

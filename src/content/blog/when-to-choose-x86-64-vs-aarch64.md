@@ -215,7 +215,7 @@ Memory cannot be allocated in fractions of a page. If a lightweight Go microserv
 
 If you pack hundreds of microservices or ephemeral serverless containers onto an ARM host configured with 64 KB pages, your aggregate memory consumption can balloon by **300% to 500%**. Containers will trip their cgroup memory limits and get OOM-killed while running code that consumes almost nothing on x86.
 
-Furthermore, custom high-performance allocators like `jemalloc` and `mimalloc` maintain internal size-class bins based on compile-time assumptions about page size. If you deploy a binary linked against a `jemalloc` configured for 4 KB onto a 64 KB ARM kernel, it will immediately abort at runtime with an assertion failure:
+Worse, custom high-performance allocators like `jemalloc` and `mimalloc` maintain internal size-class bins based on compile-time assumptions about page size. If you deploy a binary linked against a `jemalloc` configured for 4 KB onto a 64 KB ARM kernel, it will immediately abort at runtime with an assertion failure:
 
 ```text
 <jemalloc>: Unsupported system page size (65536)
