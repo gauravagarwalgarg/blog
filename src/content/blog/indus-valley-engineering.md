@@ -16,14 +16,11 @@ The Indus Valley Civilization (IVC, c. 3300-1300 BCE) achieved something extraor
 
 Across all major IVC sites, fired bricks maintain a remarkably consistent ratio:
 
-```
-Length : Width : Height = 4 : 2 : 1
-
-Common dimensions:
-  Standard:  28 × 14 × 7 cm
-  Large:     36 × 18 × 9 cm  (fortification walls)
-  Small:     20 × 10 × 5 cm  (residential)
-```
+| Brick Grade | Dimensions (`L × W × H`) | Ratio | Typical Application |
+| :--- | :--- | :--- | :--- |
+| **Standard** | `28 × 14 × 7 cm` | `4 : 2 : 1` | General urban construction |
+| **Large** | `36 × 18 × 9 cm` | `4 : 2 : 1` | Fortification walls |
+| **Small** | `20 × 10 × 5 cm` | `4 : 2 : 1` | Residential partitions |
 
 This ratio is not arbitrary it's the optimal proportion for structural bonding:
 
@@ -66,23 +63,22 @@ This creates a wall where:
 
 Mohenjo-daro and Harappa share a consistent planning model:
 
-```
-┌─────────────────────────────────────────────┐
-│                Upper Town                     │
-│  (Citadel: granary, Great Bath, assembly)    │
-│  Elevated platform, 12m above flood plain    │
-├─────────────────────────────────────────────┤
-│                                              │
-│              Lower Town                       │
-│   ┌────┐  ┌────┐  ┌────┐  ┌────┐           │
-│   │Block│  │Block│  │Block│  │Block│         │
-│   └────┘  └────┘  └────┘  └────┘           │
-│        Main Street (9-10m wide)              │
-│   ┌────┐  ┌────┐  ┌────┐  ┌────┐           │
-│   │Block│  │Block│  │Block│  │Block│         │
-│   └────┘  └────┘  └────┘  └────┘           │
-│                                              │
-└─────────────────────────────────────────────┘
+```mermaid
+graph TB
+    subgraph Upper["Upper Town (Citadel)"]
+        direction TB
+        Citadel["Granary, Great Bath, Assembly<br/>Elevated platform, 12m above flood plain"]
+    end
+
+    subgraph Lower["Lower Town (Cardinal Grid)"]
+        direction TB
+        Row1["Block 1 | Block 2 | Block 3 | Block 4"]
+        MainSt["Main Street (9–10m wide, N–S / E–W)"]
+        Row2["Block 5 | Block 6 | Block 7 | Block 8"]
+        Row1 --- MainSt --- Row2
+    end
+
+    Upper --- Lower
 ```
 
 ### Orientation
@@ -113,21 +109,13 @@ Residential blocks were inward-facing:
 
 The IVC drainage system is the most sophisticated of any Bronze Age civilization arguably more advanced than many systems until the 19th century.
 
-```
-House → Soak pit → Street drain → Main drain → City outfall
-
-Components:
-┌──────────┐    ┌──────────────┐    ┌──────────────┐
-│ Bathroom │───►│ Covered brick │───►│ Main covered │
-│ soak pit │    │ street drain  │    │ trunk drain  │
-└──────────┘    └──────────────┘    └──────────────┘
-                       │
-                ┌──────┴──────┐
-                │ Inspection  │
-                │ chamber     │
-                │ (removable  │
-                │  brick top) │
-                └─────────────┘
+```mermaid
+graph LR
+    House["House"] --> Pit["Bathroom Soak Pit"]
+    Pit --> Street["Covered Brick Street Drain"]
+    Street --> Insp["Inspection Chamber<br/>(Removable brick top)"]
+    Street --> Main["Main Covered Trunk Drain"]
+    Main --> Outfall["City Outfall"]
 ```
 
 ### Design Features
@@ -155,20 +143,15 @@ This system requires:
 
 The Great Bath at Mohenjo-daro (12m × 7m × 2.4m deep) is the earliest known large-scale waterproofed structure.
 
-```
-Cross-section:
-┌────────────────────────────────────┐
-│          Brick perimeter           │
-│  ┌──────────────────────────────┐  │
-│  │     Bitumen layer (1 inch)   │  │
-│  │  ┌────────────────────────┐  │  │
-│  │  │   Inner brick lining   │  │  │
-│  │  │  (finely fitted bricks │  │  │
-│  │  │   set in gypsum mortar)│  │  │
-│  │  └────────────────────────┘  │  │
-│  └──────────────────────────────┘  │
-│          Packed earth fill          │
-└────────────────────────────────────┘
+```mermaid
+graph TB
+    subgraph Outer["Brick Perimeter & Packed Earth Fill"]
+        direction TB
+        subgraph Bitumen["Bitumen Waterproof Layer (1 inch / 2.5 cm)"]
+            direction TB
+            Inner["Inner Brick Lining<br/>(Finely fitted bricks set in gypsum mortar)"]
+        end
+    end
 ```
 
 ### Waterproofing System

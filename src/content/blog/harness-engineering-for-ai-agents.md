@@ -196,11 +196,13 @@ This is an architectural disaster for two reasons:
 ```mermaid
 graph TD
     subgraph Bad["Context Flooding (Brittle)"]
+        direction TB
         RawDump["Dump 50 source files<br/>(120,000 tokens)"] --> LLM1["Model Context"]
         LLM1 --> AttentionDecay["High Attention Diffusion<br/>Degraded Reasoning<br/>$0.80 per step"]
     end
 
     subgraph Good["Hierarchical Map (Engineered)"]
+        direction TB
         Tree["AST Symbol Index & File Map<br/>(1,800 tokens)"] --> LLM2["Model Context"]
         LLM2 --> TargetedTool["Targeted Tool: read_symbol('process_payment')"]
         TargetedTool --> PreciseContext["Targeted Read: 45 lines<br/>(320 tokens)"]
@@ -542,11 +544,13 @@ Every line of system prompt instructions:
 ```mermaid
 graph TD
     subgraph AntiPattern["Anti-Pattern: Prompt Enforced"]
+        direction TB
         Prompt["Prompt: 'Please format with Black'"] --> LLM["LLM (91% compliance)"]
         LLM --> DirtyCode["Dirty Code Merged"]
     end
 
     subgraph Infrastructure["Engineered: Infrastructure Enforced"]
+        direction TB
         Tool["Tool: save_file()"] --> AutoFormat["Automated AST Hook: black && ruff"]
         AutoFormat --> CleanCode["100% Deterministic Compliance"]
     end
@@ -678,12 +682,18 @@ There is a subtle trap in harness engineering: **Harness Decay**.
 
 As models rapidly advance across generations, workarounds and defensive heuristics built for older models can become friction for newer models.
 
-```text
-2024: Model fails at multi-step refactoring.
-      -> Engineer builds complex 12-step state machine with manual micro-prompts.
-2025: Next-gen model has native 100k-token planning capabilities.
-      -> Old 12-step harness forces model into rigid, sub-optimal paths.
-      -> System is slower, more expensive, and less effective than a simple loop!
+```mermaid
+graph TB
+    subgraph Y2024["2024: Brittle Model"]
+        direction TB
+        M1["Model fails at multi-step refactoring"] --> H1["Engineer builds complex 12-step<br/>state machine with manual micro-prompts"]
+    end
+
+    subgraph Y2025["2025: Next-Gen Model (100k-token planning)"]
+        direction TB
+        H1 --> Trap["Old 12-step harness forces model<br/>into rigid, sub-optimal paths"]
+        Trap --> Slow["System is slower, pricier,<br/>and worse than a simple loop!"]
+    end
 ```
 
 Periodically audit your harness components:

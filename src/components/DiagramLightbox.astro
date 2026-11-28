@@ -29,12 +29,16 @@
           </svg>
         </button>
 
-        <button type="button" class="lightbox-btn reset-btn" id="lightbox-zoom-reset" title="Reset Zoom (1:1)" aria-label="Reset zoom">
+        <button type="button" class="lightbox-btn reset-btn" id="lightbox-zoom-reset" title="Fit Entire Diagram (0 / R)" aria-label="Fit diagram to screen">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
             <path d="M3 3v5h5"></path>
           </svg>
           <span>Fit</span>
+        </button>
+
+        <button type="button" class="lightbox-btn reset-btn" id="lightbox-zoom-actual" title="Readable 100% Text Size (1)" aria-label="Zoom to 100%">
+          <span>1:1</span>
         </button>
 
         <button type="button" class="lightbox-btn" id="lightbox-zoom-in" title="Zoom In (+)" aria-label="Zoom in">
@@ -89,8 +93,12 @@
       this.zoomInBtn = document.getElementById('lightbox-zoom-in');
       this.zoomOutBtn = document.getElementById('lightbox-zoom-out');
       this.resetBtn = document.getElementById('lightbox-zoom-reset');
+      this.actualBtn = document.getElementById('lightbox-zoom-actual');
 
       this.scale = 1;
+      this.fitScale = 1;
+      this.naturalWidth = 0;
+      this.naturalHeight = 0;
       this.panX = 0;
       this.panY = 0;
       this.isDragging = false;
@@ -111,7 +119,8 @@
       // Zoom triggers
       this.zoomInBtn?.addEventListener('click', () => this.zoomBy(1.25));
       this.zoomOutBtn?.addEventListener('click', () => this.zoomBy(0.8));
-      this.resetBtn?.addEventListener('click', () => this.resetZoom());
+      this.resetBtn?.addEventListener('click', () => this.fitToStage());
+      this.actualBtn?.addEventListener('click', () => this.zoomToActual());
 
       // Keyboard
       window.addEventListener('keydown', (e) => {
@@ -119,7 +128,8 @@
         if (e.key === 'Escape') this.close();
         if (e.key === '+' || e.key === '=') this.zoomBy(1.2);
         if (e.key === '-' || e.key === '_') this.zoomBy(0.83);
-        if (e.key === '0' || e.key === 'r') this.resetZoom();
+        if (e.key === '0' || e.key === 'r') this.fitToStage();
+        if (e.key === '1') this.zoomToActual();
       });
 
       // Mouse Wheel Zoom centered on cursor
@@ -230,25 +240,45 @@
         this.titleEl.textContent = title;
       }
 
+      const stageW = Math.max((this.stage?.clientWidth || window.innerWidth) - 64, 300);
+      const stageH = Math.max((this.stage?.clientHeight || window.innerHeight) - 64, 240);
+      this.fitScale = 1;
+      this.naturalWidth = 0;
+      this.naturalHeight = 0;
+
       if (sourceEl instanceof SVGElement) {
         const clone = sourceEl.cloneNode(true);
-        // Clear layout constraining inline styles and size cleanly to viewport stage
-        clone.removeAttribute('id');
+        // Preserve and remap Mermaid SVG id so embedded <style> rules (#id ...) keep matching!
+        const origId = sourceEl.getAttribute('id');
+        if (origId) {
+          const lightboxId = `${origId}-lightbox`;
+          clone.setAttribute('id', lightboxId);
+          clone.querySelectorAll('style').forEach((styleEl) => {
+            if (styleEl.textContent) {
+              styleEl.textContent = styleEl.textContent.replaceAll(`#${origId}`, `#${lightboxId}`);
+            }
+          });
+        }
         clone.removeAttribute('height');
         clone.style.maxWidth = 'none';
         clone.style.maxHeight = 'none';
+        clone.style.minWidth = '0';
         clone.style.display = 'block';
 
         const vb = sourceEl.viewBox?.baseVal;
         if (vb && vb.width > 0 && vb.height > 0) {
-          const stageW = (this.stage?.clientWidth || window.innerWidth) * 0.88;
-          const stageH = (this.stage?.clientHeight || window.innerHeight) * 0.82;
-          const fitScale = Math.min(stageW / vb.width, stageH / vb.height, 1.5);
-          clone.style.width = `${Math.round(vb.width * fitScale)}px`;
-          clone.style.height = `${Math.round(vb.height * fitScale)}px`;
+          this.naturalWidth = Math.ceil(vb.width);
+          this.naturalHeight = Math.ceil(vb.height);
+          clone.style.width = `${this.naturalWidth}px`;
+          clone.style.height = `${this.naturalHeight}px`;
+          this.fitScale = Math.min(stageW / this.naturalWidth, stageH / this.naturalHeight, 1.5);
         } else {
-          clone.style.width = 'auto';
+          const rect = sourceEl.getBoundingClientRect();
+          this.naturalWidth = Math.ceil(rect.width || 600);
+          this.naturalHeight = Math.ceil(rect.height || 400);
+          clone.style.width = `${this.naturalWidth}px`;
           clone.style.height = 'auto';
+          this.fitScale = Math.min(stageW / this.naturalWidth, stageH / this.naturalHeight, 1.5);
         }
         this.canvas.appendChild(clone);
       } else if (sourceEl instanceof HTMLImageElement) {
@@ -259,17 +289,27 @@
         img.style.maxHeight = 'none';
         img.style.display = 'block';
         img.style.borderRadius = '8px';
+        this.naturalWidth = sourceEl.naturalWidth || sourceEl.clientWidth || 800;
+        this.naturalHeight = sourceEl.naturalHeight || sourceEl.clientHeight || 600;
+        this.fitScale = Math.min(stageW / this.naturalWidth, stageH / this.naturalHeight, 1.2);
         this.canvas.appendChild(img);
       } else {
         const clone = sourceEl.cloneNode(true);
         this.canvas.appendChild(clone);
       }
 
-      this.resetZoom();
       this.modal.classList.add('active');
       this.modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       this.isOpen = true;
+
+      // Open at readable scale: if Fit keeps text readable (>= 0.85x), fit whole diagram;
+      // otherwise open at 100% natural size aligned cleanly to top-left so text is immediately legible.
+      if (this.fitScale >= 0.85) {
+        this.fitToStage();
+      } else {
+        this.zoomToActual();
+      }
     }
 
     close() {
@@ -286,15 +326,29 @@
     }
 
     zoomBy(factor) {
-      this.scale = Math.min(Math.max(this.scale * factor, 0.35), 6.0);
+      this.scale = Math.min(Math.max(this.scale * factor, 0.2), 6.0);
+      this.updateTransform();
+    }
+
+    fitToStage() {
+      this.scale = Math.min(Math.max(this.fitScale || 1.0, 0.2), 6.0);
+      this.panX = 0;
+      this.panY = 0;
+      this.updateTransform();
+    }
+
+    zoomToActual() {
+      this.scale = 1.0;
+      const stageW = (this.stage?.clientWidth || window.innerWidth) - 48;
+      const stageH = (this.stage?.clientHeight || window.innerHeight) - 48;
+      // Align left/top edge into view if the diagram at 100% exceeds the viewport
+      this.panX = this.naturalWidth > stageW ? (this.naturalWidth - stageW) / 2 : 0;
+      this.panY = this.naturalHeight > stageH ? (this.naturalHeight - stageH) / 2 : 0;
       this.updateTransform();
     }
 
     resetZoom() {
-      this.scale = 1.0;
-      this.panX = 0;
-      this.panY = 0;
-      this.updateTransform();
+      this.fitToStage();
     }
 
     updateTransform() {
@@ -478,6 +532,11 @@
   .lightbox-canvas :global(svg) {
     max-width: none !important;
     max-height: none !important;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-sizing: content-box;
     filter: drop-shadow(0 12px 36px rgba(0, 0, 0, 0.5));
   }
 

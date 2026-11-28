@@ -26,13 +26,13 @@ The DAL is determined by the *consequence of failure*, not the complexity of the
 
 The same *objectives* exist across levels, but the *independence* and *coverage* requirements escalate:
 
-```
-DAL A: All objectives, with independence
-DAL B: All objectives, most with independence  
-DAL C: Most objectives, reduced independence
-DAL D: Subset of objectives, minimal independence
-DAL E: No objectives (document exists but no DO-178C audit)
-```
+| Level | Objectives & Independence |
+| :--- | :--- |
+| **DAL A** | All objectives, with independence |
+| **DAL B** | All objectives, most with independence |
+| **DAL C** | Most objectives, reduced independence |
+| **DAL D** | Subset of objectives, minimal independence |
+| **DAL E** | No objectives (document exists, no DO-178C audit) |
 
 "Independence" means the person verifying an artifact cannot be the person who created it. At DAL A, this applies to nearly everything reviews, tests, traceability verification.
 
@@ -87,37 +87,38 @@ MC/DC forces you to:
 
 DO-178C requires bidirectional traceability between all lifecycle artifacts:
 
-```
-System Requirements
-        ↕ (traced both directions)
-High-Level Requirements (HLR)
-        ↕
-Low-Level Requirements (LLR)
-        ↕
-Source Code
-        ↕
-Test Cases ──► Test Results
+```mermaid
+graph TD
+    Sys["System Requirements"] <-->|"Traced both directions"| HLR["High-Level Requirements (HLR)"]
+    HLR <--> LLR["Low-Level Requirements (LLR)"]
+    LLR <--> Code["Source Code"]
+    Code <--> TC["Test Cases"]
+    TC --> TR["Test Results"]
 ```
 
 ### What Traceability Looks Like
 
-```
-[HLR-042] The autopilot shall disengage when pilot force 
-           exceeds 25 lbf on the control column.
+```mermaid
+graph TD
+    HLR["<b>HLR-042</b><br/>The autopilot shall disengage when pilot force<br/>exceeds 25 lbf on the control column."]
 
-    Traced to:
-    ├── [LLR-042-01] Function ap_disengage_check() shall read 
-    │                 force sensor value every 20ms.
-    ├── [LLR-042-02] If force > 25.0 lbf for 2 consecutive 
-    │                 samples, set AP_DISENGAGE flag.
-    └── [LLR-042-03] AP_DISENGAGE flag shall be cleared only 
-                     by pilot re-engagement sequence.
+    subgraph LLR["Traced to Low-Level Requirements"]
+        direction TB
+        L1["<b>LLR-042-01</b>: ap_disengage_check() reads<br/>force sensor every 20 ms."]
+        L2["<b>LLR-042-02</b>: If force > 25.0 lbf for 2 consecutive<br/>samples, set AP_DISENGAGE flag."]
+        L3["<b>LLR-042-03</b>: AP_DISENGAGE cleared only<br/>by pilot re-engagement sequence."]
+    end
 
-    Tested by:
-    ├── [TC-042-01] Nominal disengage at 25.1 lbf
-    ├── [TC-042-02] No disengage at 24.9 lbf (boundary)
-    ├── [TC-042-03] Single sample above threshold (no disengage)
-    └── [TC-042-04] Robustness: sensor failure handling
+    subgraph TC["Tested By"]
+        direction TB
+        T1["<b>TC-042-01</b>: Nominal disengage at 25.1 lbf"]
+        T2["<b>TC-042-02</b>: No disengage at 24.9 lbf (boundary)"]
+        T3["<b>TC-042-03</b>: Single sample above threshold (no disengage)"]
+        T4["<b>TC-042-04</b>: Robustness — sensor failure handling"]
+    end
+
+    HLR --> LLR
+    LLR --> TC
 ```
 
 ### Traceability Gaps Are Findings
@@ -161,32 +162,28 @@ Qualification at TQL-1 is expensive (~6-12 months, $100k+ in effort). This is wh
 
 At DAL A/B, every line of code requires independent review with documented evidence:
 
-```
-Review Checklist (typical):
-□ Code implements the LLR correctly
-□ Code does not implement undocumented functionality
-□ Coding standards compliance (MISRA-C, project-specific)
-□ No unintended functionality (dead code, unreachable paths)
-□ Data and control coupling analysis performed
-□ Stack usage within budget
-□ Timing analysis within budget
-□ Traceability tag present in code comments
-```
+**Typical Review Checklist:**
+- Code implements the LLR correctly
+- Code does not implement undocumented functionality
+- Coding standards compliance (MISRA-C, project-specific)
+- No unintended functionality (dead code, unreachable paths)
+- Data and control coupling analysis performed
+- Stack usage within budget
+- Timing analysis within budget
+- Traceability tag present in code comments
 
 ### Testing Rigor
 
-```
-Requirements-based testing (black box):
-  - Normal range tests
-  - Boundary value tests  
-  - Robustness tests (invalid inputs, off-nominal conditions)
-  - Equivalence class partitioning
+**Requirements-based testing (black box):**
+- Normal range tests
+- Boundary value tests
+- Robustness tests (invalid inputs, off-nominal conditions)
+- Equivalence class partitioning
 
-Structural coverage analysis (white box):
-  - Identify uncovered code
-  - Add tests OR justify as dead/deactivated code
-  - No coverage gap left unresolved
-```
+**Structural coverage analysis (white box):**
+- Identify uncovered code
+- Add tests OR justify as dead/deactivated code
+- No coverage gap left unresolved
 
 ### Documentation Burden
 

@@ -34,31 +34,14 @@ The German philosopher Georg Wilhelm Friedrich Hegel, struggling to classify Ind
 
 India is not merely an old country; it is the world’s sole surviving ancient continuum.
 
-```
-+-----------------------------------------------------------------------------------------+
-| THE MORTALITY OF CIVILIZATIONS: A COMPARATIVE AUDIT                                     |
-+===========================+==============================+==============================+
-| Ancient Civilization      | Historical Fate              | Modern Status                |
-+---------------------------+------------------------------+------------------------------+
-| Mesopotamia (Sumer/Akkad) | Erased by Persian & Arab     | Archaeological exhibit; dead |
-|                           | conquests; cuneiform died.   | languages (Sumerian/Akkadian)|
-+---------------------------+------------------------------+------------------------------+
-| Pharaonic Egypt           | Extinguished by Roman,       | Museum curiosities; demotic  |
-|                           | Christian, & Arab invasions. | & hieroglyphs extinct.       |
-+---------------------------+------------------------------+------------------------------+
-| Classical Greece          | Swallowed by Roman conquest  | Pantheon abandoned; Athena   |
-|                           | & Byzantine Christianization.| and Apollo worshipped by none|
-+---------------------------+------------------------------+------------------------------+
-| Imperial Rome             | Sacked by Germanic tribes;   | Architectural ruins; Latin a |
-|                           | administrative collapse.     | liturgical ecclesiastical relict|
-+---------------------------+------------------------------+------------------------------+
-| Sassanian Persia          | Decapitated by Arab conquest;| Ancient Mazdaism displaced;  |
-|                           | Zoroastrianism displaced.    | living thread largely severed|
-+---------------------------+------------------------------+------------------------------+
-| Indic Civilization        | Survived medieval invasions, | UNBROKEN: 1.4 billion living |
-| (Sanātana Dharma)         | iconoclasm, and colonialism. | practitioners chanting Vedas.|
-+---------------------------+------------------------------+------------------------------+
-```
+| Ancient Civilization | Historical Fate | Modern Status |
+| :--- | :--- | :--- |
+| **Mesopotamia (Sumer / Akkad)** | Erased by Persian & Arab conquests; cuneiform died. | Archaeological exhibit; dead languages (Sumerian / Akkadian). |
+| **Pharaonic Egypt** | Extinguished by Roman, Christian, & Arab invasions. | Museum curiosities; demotic & hieroglyphs extinct. |
+| **Classical Greece** | Swallowed by Roman conquest & Byzantine Christianization. | Pantheon abandoned; Athena and Apollo worshipped by none. |
+| **Imperial Rome** | Sacked by Germanic tribes; administrative collapse. | Architectural ruins; Latin a liturgical ecclesiastical relict. |
+| **Sassanian Persia** | Decapitated by Arab conquest; Zoroastrianism displaced. | Ancient Mazdaism displaced; living thread largely severed. |
+| **Indic Civilization (Sanātana Dharma)** | Survived medieval invasions, iconoclasm, and colonialism. | **UNBROKEN**: 1.4 billion living practitioners chanting Vedas. |
 
 To explain this anomaly, colonial historians frequently resorted to caricatures of Indian fatalism, passivity, or geographic isolation behind the Himalayan barrier. But the historical record reveals the exact opposite: the Indian subcontinent was an epicenter of global maritime commerce, an exporter of philosophical schools across Asia, and the target of the most prolonged, relentless, and ideologically totalizing invasion campaigns in human history.
 
@@ -79,19 +62,21 @@ The answer begins in the foundational epistemology of the Indic mind an ontology
 ```mermaid
 graph TB
     subgraph Abrahamic["The Monolithic Imperial Paradigm (Linear / Centralized)"]
-        A_Time["Linear History (Creation -> Apocalypse)"]
-        A_Truth["Exclusive Dogma (Single Prophet / Single Book)"]
+        direction TB
+        A_Time["Linear History<br/>(Creation -> Apocalypse)"]
+        A_Truth["Exclusive Dogma<br/>(Single Prophet / Single Book)"]
         A_Structure["Hierarchical State-Church Imperium"]
-        A_Failure["Vulnerability: Decapitation of the Center Destroys the System"]
+        A_Failure["Vulnerability: Decapitation of the<br/>Center Destroys the System"]
         A_Time --> A_Truth --> A_Structure --> A_Failure
     end
 
     subgraph Dharmic["The Sanātana Paradigm (Cyclical / Polycentric Mesh)"]
-        D_Time["Kāla Chakra (Cyclical Time, Yugas, Eternal Rhythm)"]
-        D_Truth["Darśana (Experiential Perception: Ekam Sat Vipra Bahudha Vadanti)"]
-        D_Purushartha["Integral Framework: Dharma, Artha, Kāma, Mokṣa"]
-        D_Structure["Polycentric Society: Tirtha Grid, Guilds, Family Hearth"]
-        D_Resilience["Resilience: Fault-Tolerant, Self-Healing, No Single Point of Failure"]
+        direction TB
+        D_Time["Kāla Chakra<br/>(Cyclical Time, Yugas, Eternal Rhythm)"]
+        D_Truth["Darśana (Experiential Perception:<br/>Ekam Sat Vipra Bahudha Vadanti)"]
+        D_Purushartha["Integral Framework:<br/>Dharma, Artha, Kāma, Mokṣa"]
+        D_Structure["Polycentric Society:<br/>Tirtha Grid, Guilds, Family Hearth"]
+        D_Resilience["Resilience: Fault-Tolerant, Self-Healing,<br/>No Single Point of Failure"]
         D_Time --> D_Truth --> D_Purushartha --> D_Structure --> D_Resilience
     end
 ```
@@ -131,16 +116,16 @@ Ascetic religions often withered because they severed the spiritual from the wor
 
 Sanātana Dharma achieved civilizational equilibrium by formulating the four **Puruṣārthas** the four legitimate pursuits of human life:
 
-```
-                  [ MOKṢA ] - Spiritual Liberation (The Ultimate Goal)
-                             ^
-                             | (Guided by Ethics)
-                  [ DHARMA ] - Cosmic Order, Duty, Righteousness
-                   /        \
-                  v          v
-   [ ARTHA ] Material Wealth    [ KĀMA ] Aesthetic & Sensual Delight
-   (Statecraft, Commerce,       (Arts, Love, Family, Culture)
-    Industrial Abundance)
+```mermaid
+graph TB
+    Moksha["MOKṢA — Spiritual Liberation<br/>(The Ultimate Goal)"]
+    Dharma["DHARMA — Cosmic Order, Duty, Righteousness"]
+    Artha["ARTHA — Material Wealth<br/>(Statecraft, Commerce, Industrial Abundance)"]
+    Kama["KĀMA — Aesthetic & Sensual Delight<br/>(Arts, Love, Family, Culture)"]
+
+    Dharma -->|"Guided by Ethics"| Moksha
+    Dharma --> Artha
+    Dharma --> Kama
 ```
 
 1. **Dharma**: Ethical alignment, righteousness, and cosmic responsibility.
@@ -184,21 +169,23 @@ Why did Persia convert from Zoroastrianism to Islam in less than two centuries, 
 The primary spiritual answer lies in the **Bhakti Movement**.
 
 ```mermaid
-graph LR
+graph TB
     subgraph Collapse["Royal Patronage Crushed"]
-        Temples["Grand Structural Temples Demolished"]
-        SanskritAcad["Sanskrit Monastic Academies Burned"]
-        Kings["Hindu Royal Courts Overthrown"]
+        direction TB
+        Temples["Grand Structural Temples<br/>Demolished"]
+        SanskritAcad["Sanskrit Monastic Academies<br/>Burned"]
+        Kings["Hindu Royal Courts<br/>Overthrown"]
         Temples --> Destr["Institutional Decapitation"]
         SanskritAcad --> Destr
         Kings --> Destr
     end
 
     subgraph Bhakti["The Bhakti Reformation (Regeneration)"]
-        Destr --> Shift["Sacred Migrates into Vernacular Song"]
-        Shift --> Saints["The Wandering Saints<br/>(Tulsidas, Mirabai, Kabir, Tukaram, Chaitanya, Shankardev)"]
-        Saints --> Heart["The Heart of the Common Man (Nāma Japa)"]
-        Heart --> Resilience["Invincible Cultural Memory in Every Village Courtyard"]
+        direction TB
+        Destr --> Shift["Sacred Migrates into<br/>Vernacular Song"]
+        Shift --> Saints["The Wandering Saints<br/>(Tulsidas, Mirabai, Kabir,<br/>Tukaram, Chaitanya, Shankardev)"]
+        Saints --> Heart["The Heart of the Common Man<br/>(Nāma Japa)"]
+        Heart --> Resilience["Invincible Cultural Memory<br/>in Every Village Courtyard"]
     end
 ```
 
@@ -261,15 +248,18 @@ The answer lies in what Harvard scholar **Diana L. Eck** brilliantly coined as *
 
 In the Indic vision, the physical geography of the subcontinent is not an accidental landmass; it is a living, conscious, consecrated body. 
 
-```
-                                [ Badrinath / Kedarnath ]
-                                      (North Dham)
-                                            |
-         [ Dwarka ] -------------------+------------------- [ Puri Jagannath ]
-        (West Dham)                    |                    (East Dham)
-                                       |
-                              [ Rameswaram ]
-                               (South Dham)
+```mermaid
+graph TB
+    North["Badrinath / Kedarnath<br/>(North Dham — Himalayas)"]
+    West["Dwarka<br/>(West Dham — Arabian Sea)"]
+    Center(("Chār Dhām<br/>Sacred Geography Grid"))
+    East["Puri Jagannath<br/>(East Dham — Bay of Bengal)"]
+    South["Rameswaram<br/>(South Dham — Indian Ocean)"]
+
+    North --- Center
+    West --- Center
+    Center --- East
+    Center --- South
 ```
 
 India was bound together by a continental-scale grid of pilgrimage routes (*Tīrtha Yātrā*):
@@ -352,24 +342,16 @@ This false binary tradition versus progress stems from a profound misunderstandi
 
 Sanātana Dharma was never a brittle, static museum piece preserved in formaldehyde. It was an evolving, self-correcting river that renewed itself through a perpetual process of internal churning: **Manthan**.
 
-```
-                           THE DIALECTIC OF MANTHAN
-                                 (Self-Correction)
-                                         |
-     [ Vedic Ritualism ] --------------> | <-------------- [ Upanishadic Philosophy ]
-                                         |
-                                         v
-     [ Structural Orthodoxies ] -------> | <-------------- [ Bauddha & Jaina Critiques ]
-                                         |
-                                         v
-     [ Medieval Encroachment ] --------> | <-------------- [ Bhakti Vernacular Surge ]
-                                         |
-                                         v
-     [ Colonial Enslavement ] ---------> | <-------------- [ Renaissance of Vivekananda &
-                                         |                  Sri Aurobindo ]
-                                         v
-               THE CONTEMPORARY SYNTHESIS: SANĀTANA YET NŪTANA
-                 (Timeless Wisdom Driving Cutting-Edge Science)
+```mermaid
+graph TB
+    Title["THE DIALECTIC OF MANTHAN<br/>(Civilizational Self-Correction)"]
+    S1["Vedic Ritualism<br/>+ Upanishadic Philosophy"]
+    S2["Structural Orthodoxies<br/>+ Bauddha & Jaina Critiques"]
+    S3["Medieval Encroachment<br/>+ Bhakti Vernacular Surge"]
+    S4["Colonial Enslavement<br/>+ Renaissance of Vivekananda & Sri Aurobindo"]
+    Synthesis["THE CONTEMPORARY SYNTHESIS: SANĀTANA YET NŪTANA<br/>(Timeless Wisdom Driving Cutting-Edge Science)"]
+
+    Title --> S1 --> S2 --> S3 --> S4 --> Synthesis
 ```
 
 Whenever the civilization began to ossify into mechanical ritualism or social rigidity, the corrective impulse emerged not from external conquerors, but from within its own philosophical core:

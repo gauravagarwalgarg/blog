@@ -102,16 +102,19 @@ MOSI ===X D7 X D6 X D5 X D4 X D3 X D2 X D1 X D0 X===
 
 Each slave has its own CS line. Most common and most flexible.
 
-```
-            ┌─────────┐
-    CS0 ───►│ Slave 0 │◄── SCLK, MOSI, MISO (shared bus)
-            └─────────┘
-            ┌─────────┐
-    CS1 ───►│ Slave 1 │◄── SCLK, MOSI, MISO (shared bus)
-            └─────────┘
-            ┌─────────┐
-    CS2 ───►│ Slave 2 │◄── SCLK, MOSI, MISO (shared bus)
-            └─────────┘
+```mermaid
+graph LR
+    M["SPI Master"]
+    S0["Slave 0"]
+    S1["Slave 1"]
+    S2["Slave 2"]
+
+    M -->|"CS0"| S0
+    M -->|"CS1"| S1
+    M -->|"CS2"| S2
+    M <-->|"Shared Bus: SCLK, MOSI, MISO"| S0
+    M <-->|"Shared Bus: SCLK, MOSI, MISO"| S1
+    M <-->|"Shared Bus: SCLK, MOSI, MISO"| S2
 ```
 
 **MISO contention**: when a slave is not selected, its MISO pin must be high-impedance (tri-state). If a slave doesn't tri-state properly, it corrupts other slaves' responses. Solution: series resistors (100-470Ω) on MISO, or use a bus buffer IC.
@@ -120,10 +123,15 @@ Each slave has its own CS line. Most common and most flexible.
 
 Slaves are chained: MISO of one connects to MOSI of the next. All share one CS.
 
-```
-Master MOSI ──► [Slave 0] ──► [Slave 1] ──► [Slave 2]
-Master MISO ◄── [Slave 2 MISO]
-CS ──────────────┴─────────────┴─────────────┘
+```mermaid
+graph LR
+    Master["SPI Master"] -->|"MOSI"| S0["Slave 0"]
+    S0 -->|"MISO → MOSI"| S1["Slave 1"]
+    S1 -->|"MISO → MOSI"| S2["Slave 2"]
+    S2 -->|"MISO"| Master
+    Master -.->|"Shared CS & SCLK"| S0
+    Master -.->|"Shared CS & SCLK"| S1
+    Master -.->|"Shared CS & SCLK"| S2
 ```
 
 Use case: LED drivers (WS2812-like protocols via SPI), shift register chains, when GPIO pins are scarce.
@@ -215,8 +223,9 @@ At 50 MHz: λ = c / (f × √εr) ≈ 3m / (50M × √4.5) ≈ 2.8 cm
 
 **Series termination resistors** at the source (master):
 
-```
-Master GPIO ──[33Ω]──── trace ────► Slave input
+```mermaid
+graph LR
+    GPIO["Master GPIO"] -->|"33 Ω Series Resistor"| Trace["PCB Trace"] --> Slave["Slave Input"]
 ```
 
 The resistor value = Z₀ - R_driver. For CMOS outputs (~20Ω) on 50Ω trace: 33Ω series resistor.

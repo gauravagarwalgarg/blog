@@ -15,18 +15,14 @@ Advaita Vedanta, the oldest non-dual philosophy in Indian tradition, formalizes 
 
 Think of your consciousness as a system:
 
-```
-┌─────────────────────────────────────────────────┐
-│  OBSERVER (Sakshi) The Kernel                  │
-│  Pure awareness. Doesn't react. Just observes.   │
-├─────────────────────────────────────────────────┤
-│  MIND (Manas) User-Space Processes             │
-│  Thoughts, emotions, reactions, narratives.      │
-│  Noisy. Competing for attention. Often panicked. │
-├─────────────────────────────────────────────────┤
-│  EXTERNAL I/O Events                           │
-│  Emails, meetings, deadlines, feedback.          │
-└─────────────────────────────────────────────────┘
+```mermaid
+graph TB
+    Observer["OBSERVER (Sakshi) — The Kernel<br/>Pure awareness. Doesn't react. Just observes."]
+    Mind["MIND (Manas) — User-Space Processes<br/>Thoughts, emotions, reactions, narratives.<br/>Noisy. Competing for attention. Often panicked."]
+    External["EXTERNAL I/O — Events<br/>Emails, meetings, deadlines, feedback."]
+
+    External -->|"Interrupts & triggers"| Mind
+    Mind -->|"Observed without judgment by"| Observer
 ```
 
 In this model:

@@ -32,25 +32,19 @@ Here is the unvarnished systems engineering breakdown of how `io_uring` actually
 
 To appreciate why `io_uring` exists, you must first understand where `epoll` hits a physical wall.
 
-```
-+-------------------------------------------------------------------------------+
-| The Epoll Execution Loop (Readiness-Based Syscall Ping-Pong)                  |
-+-------------------------------------------------------------------------------+
-  User Space                                               Kernel Space
-      |                                                         |
-      |--- 1. epoll_wait() ------------------------------------>| (Thread blocks)
-      |                                                         |
-      |<-- 2. Return event (FD 12 is READABLE) -----------------| (Context switch)
-      |                                                         |
-      |--- 3. read(FD 12, user_buf) --------------------------->| (Context switch)
-      |                                                         | (DMA / Copy data)
-      |<-- 4. Return bytes read (e.g., 4096 bytes) -------------| (Context switch)
-      |                                                         |
-  (Process data...)                                             |
-      |                                                         |
-      |--- 5. write(FD 12, response_buf) ---------------------->| (Context switch)
-      |<-- 6. Return bytes written -----------------------------| (Context switch)
-+-------------------------------------------------------------------------------+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant User as User Space
+    participant Kernel as Kernel Space
+
+    User->>Kernel: epoll_wait() — Thread blocks
+    Kernel-->>User: Return event (FD 12 is READABLE) — Context switch
+    User->>Kernel: read(FD 12, user_buf) — Context switch & DMA/Copy
+    Kernel-->>User: Return bytes read (e.g., 4096 bytes) — Context switch
+    Note over User: Process data in user space...
+    User->>Kernel: write(FD 12, response_buf) — Context switch
+    Kernel-->>User: Return bytes written — Context switch
 ```
 
 Under high concurrency, this workflow introduces three severe architectural penalties:
@@ -366,8 +360,9 @@ Only when the kernel eventually returns the CQE acknowledging the cancel does th
 If you want to extract the maximum possible throughput from your hardware, `io_uring` provides two advanced primitives that eliminate internal kernel allocations: **Fixed Buffers** and **Registered Files**.
 
 ```mermaid
-graph LR
+graph TB
     subgraph Traditional["Standard I/O Operation"]
+        direction TB
         T1["User passes arbitrary fd & ptr"]
         T2["Kernel calls fget() on process table"]
         T3["Kernel calls get_user_pages() & locks TLB"]
@@ -378,6 +373,7 @@ graph LR
     end
 
     subgraph Registered["Registered (Fixed) Operation"]
+        direction TB
         R1["One-time io_uring_register() at boot"]
         R2["Pages pinned & file references cached"]
         R3["Subsequent I/O: Zero lookups, Zero TLB pinning"]
@@ -469,20 +465,14 @@ Almost certainly no.
 
 `io_uring` is a specialized, low-level systems scalpel, not a universal replacement for standard web application architecture.
 
-```
-+-------------------------------------------------------------------------------+
-| Architecture Comparison: When to Pick Which Engine                            |
-+-------------------------------------------------------------------------------+
-  Metric / Feature           | Tokio (Epoll / Mio)     | io_uring (Glommio / Compio)
-+----------------------------+-------------------------+------------------------+
-  Programming Model          | Borrowed (&mut [u8])    | Owned (Move buffers)   
-  Network Concurrency (C100K)| Outstanding             | Outstanding            
-  Local File / Storage I/O   | Thread Pool (Blocking)  | True Async Non-Blocking
-  Zero-Syscall Mode (SQPOLL) | Impossible              | Supported (CPU cost)   
-  Container / Cloud Sandbox  | Works everywhere        | Blocked in some clouds 
-  Architecture Topology      | Multi-Threaded Work-Steal| Thread-Per-Core Shared-Nothing
-+----------------------------+-------------------------+------------------------+
-```
+| Metric / Feature | Tokio (Epoll / Mio) | `io_uring` (Glommio / Compio) |
+| :--- | :--- | :--- |
+| **Programming Model** | Borrowed (`&mut [u8]`) | Owned (Move buffers) |
+| **Network Concurrency (C100K)** | Outstanding | Outstanding |
+| **Local File / Storage I/O** | Thread Pool (Blocking) | True Async Non-Blocking |
+| **Zero-Syscall Mode (`SQPOLL`)** | Impossible | Supported (CPU cost) |
+| **Container / Cloud Sandbox** | Works everywhere | Blocked in some clouds |
+| **Architecture Topology** | Multi-Threaded Work-Stealing | Thread-Per-Core Shared-Nothing |
 
 ### Choose Standard Tokio (Epoll) If:
 - Your application is a standard REST, gRPC, or GraphQL service spending 90% of its time waiting on remote network calls or database sockets.

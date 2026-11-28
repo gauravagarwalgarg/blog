@@ -159,6 +159,24 @@ pre {
   border: 1px solid var(--border);
 }
 
+/* Shiki dual-theme support: show the right theme per data-theme.
+   Astro outputs light colours as default inline styles and dark colours
+   as --shiki-dark / --shiki-dark-bg CSS custom properties. */
+[data-theme="light"] pre.astro-code,
+[data-theme="light"] pre.shiki {
+  background-color: var(--code-bg) !important;
+}
+
+[data-theme="dark"] pre.astro-code,
+[data-theme="dark"] pre.shiki {
+  background-color: var(--shiki-dark-bg, var(--code-bg)) !important;
+  color: var(--shiki-dark) !important;
+}
+[data-theme="dark"] pre.astro-code span,
+[data-theme="dark"] pre.shiki span {
+  color: var(--shiki-dark) !important;
+}
+
 pre > code {
   all: unset;
   font-family: var(--font-mono);
@@ -195,17 +213,29 @@ pre > code {
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1.5em 0;
+  margin: 1.75em 0;
+  font-size: 0.925rem;
+  line-height: 1.55;
+  border: 1px solid var(--border);
+  border-radius: 8px;
 }
 
 th, td {
   padding: 0.75em 1em;
   border-bottom: 1px solid var(--border);
   text-align: left;
+  vertical-align: top;
 }
 
-th { font-weight: 600; color: var(--text); }
+th {
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg-secondary);
+  border-bottom: 2px solid var(--border);
+}
 td { color: var(--text-secondary); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: var(--accent-dim); }
 
 /* HR */
 hr {

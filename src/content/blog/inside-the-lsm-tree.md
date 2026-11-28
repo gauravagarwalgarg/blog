@@ -38,6 +38,7 @@ The fundamental philosophical divergence between a B-Tree and an LSM-Tree can be
 ```mermaid
 graph TB
     subgraph BTree["B+ Tree Storage Architecture (In-Place Mutation)"]
+        direction TB
         Root["Root Page (8KB)"] --> Node1["Branch Node"]
         Root --> Node2["Branch Node"]
         Node1 --> Leaf1["Leaf Page A (8KB)"]
@@ -45,10 +46,11 @@ graph TB
         Node2 --> Leaf3["Leaf Page C (8KB)"]
         
         Update["Update Key 'X'"] -.->|Random I/O Seek| Leaf2
-        Leaf2 ==>|Rewrite entire 8KB page to disk in-place| DiskPages["Random Disk Pages (High Write Amplification)"]
+        Leaf2 ==>|Rewrite entire 8KB page to disk in-place| DiskPages["Random Disk Pages<br/>(High Write Amplification)"]
     end
 
     subgraph LSMTree["LSM-Tree Storage Architecture (Append-Only Ingestion)"]
+        direction TB
         WAL["Write-Ahead Log (WAL)<br/>Append-Only Disk Write (O_DIRECT)"]
         MemTable["Active MemTable (In-Memory SkipList / Red-Black Tree)"]
         ImmMemTable["Immutable MemTable (Flushing to Disk)"]
@@ -79,24 +81,12 @@ As we explored in our deep-dive on [asynchronous I/O mechanics and NVMe controll
 
 To make an append-only architecture capable of fast range scans and point lookups, an LSM-Tree organizes its data into four coordinated components:
 
-```
-+-------------------------------------------------------------------------------+
-| THE LIFECYCLE OF AN LSM-TREE WRITE PATH                                       |
-+-------------------------------------------------------------------------------+
-  Client Write -> [ 1. Write-Ahead Log (WAL) on Disk (Crash Durability) ]
-               -> [ 2. MemTable in RAM (Concurrent SkipList / Sorted Memory) ]
-                       |
-                       | (MemTable exceeds size threshold, e.g. 64MB)
-                       v
-                  [ 3. Immutable MemTable in RAM ]
-                       |
-                       | (Background Flush Thread)
-                       v
-                  [ 4. SSTable on Disk (Sorted String Table, Level 0) ]
-                       - Data Block (Sorted Key-Values)
-                       - Index Block (Sparse Index for Binary Search)
-                       - Filter Block (Bloom Filter for Fast Negative Probes)
-+-------------------------------------------------------------------------------+
+```mermaid
+graph TD
+    Write["Client Write"] --> WAL["1. Write-Ahead Log (WAL) on Disk<br/>(Crash Durability)"]
+    Write --> Mem["2. MemTable in RAM<br/>(Concurrent SkipList / Sorted Memory)"]
+    Mem -->|"MemTable exceeds threshold (e.g., 64MB)"| Imm["3. Immutable MemTable in RAM"]
+    Imm -->|"Background Flush Thread"| SST["4. SSTable on Disk (Level 0)<br/>• Data Block (Sorted Key-Values)<br/>• Index Block (Sparse Index)<br/>• Filter Block (Bloom Filter)"]
 ```
 
 ### 1. The Write-Ahead Log (WAL)
@@ -129,25 +119,13 @@ Because the MemTable was already sorted in RAM, writing the SSTable requires zer
 ### 4. Anatomy of an SSTable
 An SSTable is an immutable disk file divided into distinct physical blocks (typically 4KB to 64KB each):
 
-```
-+-----------------------------------------------------------------------+
-| ANATOMY OF A SINGLE SSTABLE FILE (.sst)                               |
-+=======================================================================+
-| [ Data Block 0 ]   : Key: "account:0001" -> Val: {...}                |
-|                    : Key: "account:0014" -> Val: {...}                |
-+-----------------------------------------------------------------------+
-| [ Data Block 1 ]   : Key: "account:0028" -> Val: {...}                |
-|                    : Key: "account:0052" -> Val: {...}                |
-+-----------------------------------------------------------------------+
-| [ Filter Block ]   : Bit-vector Bloom Filter (Probabilistic Presence) |
-+-----------------------------------------------------------------------+
-| [ Index Block ]    : Sparse index mapping last key of each block      |
-|                    : "account:0014" -> Offset 0                       |
-|                    : "account:0052" -> Offset 4096                    |
-+-----------------------------------------------------------------------+
-| [ Footer / Meta ]  : Magic number, pointer to Index & Filter blocks   |
-+-----------------------------------------------------------------------+
-```
+| SSTable Section | Contents & Purpose |
+| :--- | :--- |
+| **Data Block 0** | Sorted key-value pairs (e.g., `"account:0001" -> {...}`, `"account:0014" -> {...}`) |
+| **Data Block 1** | Sorted key-value pairs (e.g., `"account:0028" -> {...}`, `"account:0052" -> {...}`) |
+| **Filter Block** | Bit-vector Bloom Filter (probabilistic presence check) |
+| **Index Block** | Sparse index mapping the last key of each block (e.g., `"account:0014" -> Offset 0`, `"account:0052" -> Offset 4096`) |
+| **Footer / Meta** | Magic number and byte offsets pointing to Index & Filter blocks |
 
 - **Data Blocks**: Chunks of sorted key-value pairs, often compressed using lightweight, high-throughput compression algorithms like LZ4 or Zstandard.
 - **Index Block**: A sparse index loaded into RAM. Instead of indexing every single key, it stores the highest key in each data block and its byte offset. To find key `"account:0030"`, the engine performs an in-memory binary search on the index block, determines that the key must live inside Data Block 1, and reads only that single 4KB block from disk.
@@ -266,12 +244,12 @@ Pioneered by Apache Cassandra, STCS waits until a fixed number of SSTables of ap
 ### 2. Leveled Compaction Strategy (LCS)
 Pioneered by Google's LevelDB and popularized by RocksDB, LCS organizes SSTables into discrete, exponential levels ($L_1, L_2, L_3, \dots$):
 
-```
-Level 0: [ 64MB ] (Overlapping key ranges; direct flush from MemTable)
-Level 1: [ 10MB ][ 10MB ][ 10MB ] ... Total: 256MB (Non-overlapping)
-Level 2: [ 10MB ][ 10MB ][ 10MB ] ... Total: 2.5GB (10x Level 1)
-Level 3: [ 10MB ][ 10MB ][ 10MB ] ... Total: 25GB  (10x Level 2)
-```
+| Level | Structure & Capacity | Key Range Organization |
+| :--- | :--- | :--- |
+| **Level 0** | Direct flushes from MemTable (~64 MB) | Overlapping key ranges |
+| **Level 1** | Sorted 10 MB SSTables (Total: 256 MB) | Non-overlapping |
+| **Level 2** | Sorted 10 MB SSTables (Total: 2.5 GB, 10× Level 1) | Non-overlapping |
+| **Level 3** | Sorted 10 MB SSTables (Total: 25 GB, 10× Level 2) | Non-overlapping |
 
 - Each level beyond $L_0$ is guaranteed to have **zero overlapping key ranges**.
 - Each level has a strict maximum capacity (e.g., $L_1 = 256\text{MB}$, $L_2 = 2.5\text{GB}$, $L_3 = 25\text{GB}$).
@@ -290,18 +268,19 @@ In database theory, this trade-off is formalized as the **RUM Conjecture** (form
 
 The RUM Conjecture states that when designing a data structure for access, you can optimize for two of three fundamental resource amplifications, but you **always** sacrifice the third:
 
-```
-                      Read Amplification (R)
-                               /\
-                              /  \
-                             /    \
-                            /      \
-                           /  RUM   \
-                          / Conjecture
-                         /            \
-                        /______________\
-          Write (W)                       Space (S)
-        Amplification                   Amplification
+```mermaid
+graph TB
+    R["Read Amplification (R)"]
+    RUM(("RUM Conjecture<br/>Optimize any 2;<br/>sacrifice the 3rd"))
+    W["Write Amplification (W)"]
+    S["Space Amplification (S)"]
+
+    R <--> RUM
+    W <--> RUM
+    S <--> RUM
+    R --- W
+    R --- S
+    W --- S
 ```
 
 1. **Read Amplification (R)**: The number of physical bytes read from disk to return a single byte requested by the application. (B-Trees optimize for $R \approx 1$; LSM-Trees have higher $R$).
@@ -360,20 +339,14 @@ On physical NVMe drives, this write amplification exhausts the flash controller'
 
 When should you build or deploy on an LSM-Tree instead of a traditional B-Tree?
 
-```
-+-------------------------------------------------------------------------------+
-| ARCHITECTURAL SELECTION MATRIX                                                |
-+-------------------------------------------------------------------------------+
-  Requirement / Characteristic      | B-Tree (PostgreSQL, InnoDB) | LSM-Tree (RocksDB, Cassandra)
-+-----------------------------------+-----------------------------+-----------------------------+
-  Workload Profile                  | Read-heavy (80% reads)      | Write-heavy (50%+ writes)   
-  Secondary Indexes                 | First-class native support  | Clunky; requires global maps
-  Range Scan Predictability         | Locked p99 latency          | Variable due to iterators   
-  Memory Overhead for Buffering     | High (Page Cache 8KB pages) | Lean (MemTables + Bloom)    
-  Crash Recovery Time               | Instant (Checkpoint WAL)    | Replay MemTable WAL logs    
-  Storage Medium                    | DRAM / Cached Fast Block    | NVMe Flash / Append Storage 
-+-----------------------------------+-----------------------------+-----------------------------+
-```
+| Requirement / Characteristic | B-Tree (PostgreSQL, InnoDB) | LSM-Tree (RocksDB, Cassandra) |
+| :--- | :--- | :--- |
+| **Workload Profile** | Read-heavy (80% reads) | Write-heavy (50%+ writes) |
+| **Secondary Indexes** | First-class native support | Clunky; requires global maps |
+| **Range Scan Predictability** | Locked p99 latency | Variable due to iterators |
+| **Memory Overhead for Buffering** | High (Page Cache 8KB pages) | Lean (MemTables + Bloom) |
+| **Crash Recovery Time** | Instant (Checkpoint WAL) | Replay MemTable WAL logs |
+| **Storage Medium** | DRAM / Cached Fast Block | NVMe Flash / Append Storage |
 
 ### Choose an LSM-Tree When:
 - Your system ingestion profile is write-dominated: telemetry ingestion, activity audit trails, metric aggregation, clickstreams, or distributed ledgers.

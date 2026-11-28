@@ -154,10 +154,12 @@ For a swing trader or a 6-month tactical allocator, Gold ETFs are perfectly adeq
 ```mermaid
 graph TD
     subgraph PhysicalBullion["The Physical Bullion Model (Zero Counterparty Risk)"]
+        direction TB
         Holder["Sovereign Individual"] --> PhysicalCoin["Physical 24K Minted Coin / Bar<br/>(Held in Direct Private Possession)"]
     end
 
     subgraph PaperSystem["The Paper Gold Chain (Layered Intermediary & Counterparty Risk)"]
+        direction TB
         Investor["Investor (Beneficiary Claim)"] --> Broker["Demat / Broker (Zerodha / Groww)"]
         Broker --> Depository["Depository (NSDL / CDSL)"]
         Depository --> AMC["Asset Management Company (Nippon / HDFC / SBI)"]

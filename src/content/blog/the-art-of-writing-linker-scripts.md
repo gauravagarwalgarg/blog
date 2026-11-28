@@ -491,20 +491,28 @@ The most elegant pattern made possible by custom linker scripts is the **Zero-Ov
 - Embedded command-line shells (CLI command registries).
 - Custom unit test runners (registering tests without manual central lists).
 
-```
-File: driver_uart.c  -> __attribute__((section(".driver_registry"))) = { "uart", uart_init };
-File: driver_spi.c   -> __attribute__((section(".driver_registry"))) = { "spi",  spi_init  };
-File: driver_i2c.c   -> __attribute__((section(".driver_registry"))) = { "i2c",  i2c_init  };
+```mermaid
+graph TB
+    subgraph Sources["Separate C Translation Units (.driver_registry section)"]
+        direction TB
+        U["driver_uart.c<br/>{ 'uart', uart_init }"]
+        S["driver_spi.c<br/>{ 'spi', spi_init }"]
+        I["driver_i2c.c<br/>{ 'i2c', i2c_init }"]
+    end
 
-           |
-           v (Linker concatenates into contiguous array!)
-           
-Memory Layout:
-[ &__driver_registry_start ]
-  -> Entry 0: { "uart", uart_init }
-  -> Entry 1: { "spi",  spi_init  }
-  -> Entry 2: { "i2c",  i2c_init  }
-[ &__driver_registry_end ]
+    Linker["Linker Concatenates into Contiguous Array"]
+
+    subgraph Mem["Contiguous Flash Memory Layout"]
+        direction TB
+        Start["__driver_registry_start"]
+        E0["Entry 0: { 'uart', uart_init }"]
+        E1["Entry 1: { 'spi', spi_init }"]
+        E2["Entry 2: { 'i2c', i2c_init }"]
+        End["__driver_registry_end"]
+        Start --> E0 --> E1 --> E2 --> End
+    end
+
+    Sources --> Linker --> Mem
 ```
 
 ### The Problem It Solves

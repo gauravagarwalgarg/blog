@@ -314,14 +314,12 @@ scores = scores.masked_fill(mask == 0, float('-inf'))
 # After softmax, -inf → 0 probability
 ```
 
-```
-Attention matrix (causal):
-     t0  t1  t2  t3
-t0 [ ✓   ✗   ✗   ✗ ]
-t1 [ ✓   ✓   ✗   ✗ ]
-t2 [ ✓   ✓   ✓   ✗ ]
-t3 [ ✓   ✓   ✓   ✓ ]
-```
+| Causal Mask | $t_0$ | $t_1$ | $t_2$ | $t_3$ |
+| :--- | :---: | :---: | :---: | :---: |
+| **$t_0$** | ✓ | ✗ | ✗ | ✗ |
+| **$t_1$** | ✓ | ✓ | ✗ | ✗ |
+| **$t_2$** | ✓ | ✓ | ✓ | ✗ |
+| **$t_3$** | ✓ | ✓ | ✓ | ✓ |
 
 ### Padding Mask (Encoder)
 

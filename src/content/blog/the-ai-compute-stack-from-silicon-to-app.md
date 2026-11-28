@@ -37,6 +37,7 @@ The modern AI compute stack can be cleanly divided into five physical and logica
 ```mermaid
 graph TB
     subgraph Layer1["Layer 1: The Silicon & Physics Layer"]
+        direction TB
         Silicon["TSMC 4N FinFET / CoWoS Packaging"]
         SRAM["On-Chip SRAM (Register Files & Shared Memory)"]
         HBM["High Bandwidth Memory (HBM3e @ 3.35 TB/s)"]
@@ -47,6 +48,7 @@ graph TB
     end
 
     subgraph Layer2["Layer 2: The Driver & Compiler Layer"]
+        direction TB
         Driver["NVIDIA Kernel Driver (nvidia.ko) & PCIe Gen 5"]
         CUDA["CUDA Runtime (Grids, Blocks, 32-Thread Warps)"]
         FlashAttn["FlashAttention-2 / Triton Kernel (IO-Aware SRAM Tiling)"]
@@ -54,6 +56,7 @@ graph TB
     end
 
     subgraph Layer3["Layer 3: The Inference Engine & Memory Management"]
+        direction TB
         vLLM["Inference Engine (vLLM / TensorRT-LLM)"]
         PagedAttn["PagedAttention (Virtual Memory Paging for KV Cache)"]
         Batching["Continuous Iteration-Level Batching (Orca Scheduler)"]
@@ -62,6 +65,7 @@ graph TB
     end
 
     subgraph Layer4["Layer 4: Distributed Cloud & Interconnects"]
+        direction TB
         NVLink["NVLink 4 Switch Network (900 GB/s Bidirectional)"]
         TensorParallel["Megatron-LM Tensor Parallelism (Row & Column AllReduce)"]
         RDMA["RoCEv2 / InfiniBand (GPUDirect RDMA across Nodes)"]
@@ -70,6 +74,7 @@ graph TB
     end
 
     subgraph Layer5["Layer 5: Microservice & Application Payload"]
+        direction TB
         Gateway["Reverse Proxy / API Gateway (Token Bucket Rate Limiting)"]
         App["FastAPI / Rust Orchestrator (Prompt Templating & Guards)"]
         SSE["Server-Sent Events (SSE / HTTP chunked stream over TLS)"]
@@ -104,18 +109,23 @@ Instead of 16 heavy cores, an H100 packs **16,896 arithmetic logic units (ALUs)*
 
 A CPU is like a Ferrari: it can carry one passenger across town at 200 miles per hour. A GPU is like a freight train with 16,000 flatbeds: each flatbed moves at 40 miles per hour, but it transports an entire mountain of cargo in a single trip.
 
-```
-CPU Architecture:                              GPU Architecture:
-+------------------------------------+         +------------------------------------+
-|  [ Heavy Core 0 ]  [ Heavy Core 1 ]|         | [SM 0] [SM 1] [SM 2] [SM 3] [SM 4] |
-|  (Out-of-Order Execution, Branch)  |         | (Hundreds of Tiny ALU Cores each)  |
-|  [ Heavy Core 2 ]  [ Heavy Core 3 ]|         | [SM 5] [SM 6] [SM 7] [SM 8] [SM 9] |
-+------------------------------------+         | ... 132 Streaming Multiprocessors  |
-|       Large Shared L3 Cache        |         +------------------------------------+
-+------------------------------------+         |         Shared 50MB L2 Cache       |
-|    DRAM Controller (100 GB/s)      |         +------------------------------------+
-+------------------------------------+         |     HBM3e Stack (3,350 GB/s!)      |
-                                               +------------------------------------+
+```mermaid
+graph TB
+    subgraph CPU["CPU Architecture (Latency-Optimized)"]
+        direction TB
+        Cores["4 Heavy Cores (Out-of-Order Execution, Branch Prediction)"]
+        L3["Large Shared L3 Cache"]
+        DDR["DRAM Controller (~100 GB/s)"]
+        Cores --- L3 --- DDR
+    end
+
+    subgraph GPU["GPU Architecture (Throughput-Optimized)"]
+        direction TB
+        SMs["132 Streaming Multiprocessors (SM 0..131)<br/>Hundreds of Tiny ALU Cores each"]
+        L2["Shared 50 MB L2 Cache"]
+        HBM["HBM3e Stack (3,350 GB/s!)"]
+        SMs --- L2 --- HBM
+    end
 ```
 
 ### Inside the Tensor Core
@@ -176,18 +186,22 @@ CUDA organizes execution into a three-tier hierarchy:
 3. **Thread Blocks**: Groups of warps mapped to a specific Streaming Multiprocessor (SM).
 4. **Grids**: The entire array of thread blocks launched across the whole GPU chip.
 
-```
-       [ GRID: Entire Kernel Launch (e.g., Matrix Multiplication) ]
-                                    |
-            +-----------------------+-----------------------+
-            |                                               |
-     [ Thread Block 0 ]                             [ Thread Block 1 ]
-  Mapped to physical SM 0                        Mapped to physical SM 1
-            |                                               |
-     +------+------+                                 +------+------+
-     |             |                                 |             |
-  [ Warp 0 ]    [ Warp 1 ]                        [ Warp 0 ]    [ Warp 1 ]
- (32 Threads)  (32 Threads)                      (32 Threads)  (32 Threads)
+```mermaid
+graph TD
+    Grid["GRID: Entire Kernel Launch<br/>(e.g., Matrix Multiplication)"]
+    B0["Thread Block 0<br/>(Mapped to physical SM 0)"]
+    B1["Thread Block 1<br/>(Mapped to physical SM 1)"]
+    W0["Warp 0<br/>(32 Threads)"]
+    W1["Warp 1<br/>(32 Threads)"]
+    W2["Warp 0<br/>(32 Threads)"]
+    W3["Warp 1<br/>(32 Threads)"]
+
+    Grid --> B0
+    Grid --> B1
+    B0 --> W0
+    B0 --> W1
+    B1 --> W2
+    B1 --> W3
 ```
 
 ### The On-Chip Memory Hierarchy
@@ -290,18 +304,28 @@ In legacy inference runtimes, memory for the KV cache was allocated contiguously
 
 As proven by Woosuk Kwon et al. at UC Berkeley (**PagedAttention**, ACM SOSP 2023), this caused **60% to 80% of GPU memory to be wasted** due to internal and external fragmentation!
 
-```
-Traditional Contiguous VRAM Allocation:
-[ User A: 120 tokens | ......... 3,976 wasted empty pre-allocated slots ......... ]
-[ User B: 45 tokens  | ......... 4,051 wasted empty pre-allocated slots ......... ]
-Result: GPU runs out of VRAM and rejects new requests while 70% of RAM sits empty!
+```mermaid
+graph TB
+    subgraph Contig["Traditional Contiguous VRAM Allocation (60–80% Wasted)"]
+        direction TB
+        UA["User A: 120 tokens + 3,976 empty pre-allocated slots"]
+        UB["User B: 45 tokens + 4,051 empty pre-allocated slots"]
+        Waste["GPU runs out of VRAM while ~70% sits empty"]
+        UA --- UB --> Waste
+    end
 
-PagedAttention (Virtual Memory Paging):
-Physical VRAM Blocks (16 tokens per block):
-Block 0: [User A: tokens 0-15]   Block 1: [User B: tokens 0-15]
-Block 2: [User A: tokens 16-31]  Block 3: [User A: tokens 32-47]
-Logical Page Table maps non-contiguous physical blocks dynamically!
-Result: Zero wasted memory. Serving throughput increases by 200% to 400%.
+    subgraph Paged["PagedAttention: Virtual Memory Paging (16 tokens/block)"]
+        direction TB
+        PT["Logical Page Table maps non-contiguous blocks dynamically"]
+        Blk0["Block 0: User A (0–15)"]
+        Blk1["Block 1: User B (0–15)"]
+        Blk2["Block 2: User A (16–31)"]
+        Blk3["Block 3: User A (32–47)"]
+        PT --> Blk0
+        PT --> Blk1
+        PT --> Blk2
+        PT --> Blk3
+    end
 ```
 
 Inspired by virtual memory paging in operating systems, **PagedAttention** breaks the KV cache into fixed-size physical blocks (e.g., 16 tokens per block). 
@@ -326,22 +350,19 @@ The model physically cannot fit inside a single GPU. It must be chopped up and d
 ### Tensor Parallelism (Megatron-LM)
 Pioneered by Shoeybi et al. at NVIDIA (Megatron-LM, 2019), **Tensor Parallelism (TP)** splits individual weight matrices across multiple GPUs working in lockstep.
 
-```
-Incoming Vector X
-       |
-       +-----------------------+-----------------------+
-       |                                               |
-       v                                               v
-[ GPU 0: Left Half of Matrix W_1 ]             [ GPU 1: Right Half of Matrix W_1 ]
-  Computes Y_0 = X * W_1_left                    Computes Y_1 = X * W_1_right
-       |                                               |
-       +-----------------------+-----------------------+
-                               |
-               [ AllReduce over NVLink Interconnect ]
-               (Both GPUs synchronize and sum vectors)
-                               |
-                               v
-               Unified Output Vector Y = [Y_0 + Y_1]
+```mermaid
+graph TD
+    X["Incoming Vector X"]
+    G0["GPU 0: Left Half of Matrix W_1<br/>Computes Y_0 = X * W_1_left"]
+    G1["GPU 1: Right Half of Matrix W_1<br/>Computes Y_1 = X * W_1_right"]
+    AR["AllReduce over NVLink Interconnect<br/>(Both GPUs synchronize and sum vectors)"]
+    Y["Unified Output Vector Y = [Y_0 + Y_1]"]
+
+    X --> G0
+    X --> G1
+    G0 --> AR
+    G1 --> AR
+    AR --> Y
 ```
 
 To multiply a hidden vector by a large multi-head attention weight matrix:

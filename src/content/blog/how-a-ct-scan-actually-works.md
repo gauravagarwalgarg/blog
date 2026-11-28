@@ -115,26 +115,18 @@ To generate diagnostic X-rays, you shoot a focused beam of electrons across a va
 
 This deceleration converts kinetic energy into photons a phenomenon known as **Bremsstrahlung** ("braking radiation" alongside characteristic X-ray emission lines from knocked-out inner-shell electrons.
 
-```
-       [ Cathode Filament ]
-               |
-        (Thermionic Emission of Electrons)
-               |
-              ===  High Potential Field (80 - 140 kVp)
-               |
-               v   e- Beam (Up to 1,000 mA)
-       ___________________
-      /                   \  <-- Rotating Anode Target (Tungsten-Rhenium)
-     /   [Focal Spot]      \     Spinning at 10,000 RPM in Vacuum
-    /          |            \
-   /___________|_____________\
-               |
-               |--> 99% Heat (Dissipated via Liquid-Metal Bearings & Dielectric Oil)
-               v
-        1% Bremsstrahlung X-Ray Flux
-               |
-               v
-     [Pre-Patient Collimator & Bowtie Filter]
+```mermaid
+graph TD
+    Cathode["Cathode Filament<br/>(Thermionic Emission of Electrons)"]
+    Field["High Potential Field (80 – 140 kVp)<br/>e⁻ Beam up to 1,000 mA"]
+    Anode["Rotating Anode Target (Tungsten-Rhenium)<br/>Focal Spot spinning at 10,000 RPM in Vacuum"]
+    Heat["99% Heat<br/>(Dissipated via Liquid-Metal Bearings & Dielectric Oil)"]
+    XRay["1% Bremsstrahlung X-Ray Flux"]
+    Collimator["Pre-Patient Collimator & Bowtie Filter"]
+
+    Cathode --> Field --> Anode
+    Anode --> Heat
+    Anode --> XRay --> Collimator
 ```
 
 The thermodynamic problem is horrific: **Bremsstrahlung is roughly 1% efficient.** 
@@ -268,20 +260,16 @@ The breakthrough that made modern medical imaging computationally viable is the 
 
 The theorem proves a breathtaking mathematical duality: **The 1D Fourier transform of a parallel projection of an object taken at angle $\theta$ is mathematically identical to a 1D slice through the center of the 2D Fourier transform of the original object, evaluated along the same angle $\theta$.**
 
-```
-Spatial Domain:                             Frequency Domain (2D Fourier Space):
-+-----------------------+                   +-----------------------+
-|                       |                   |           \           |
-|     Human Body        |   1D FFT of       |            \  Slice   |
-|       f(x, y)         |   Projection      |             \   at    |
-|                       |  ==============>  |      --------+--------| Angle θ
-|                       |    at angle θ     |               \       |
-|                       |                   |                \      |
-+-----------------------+                   +-----------------------+
-         |                                              |
-      Projects 1D Array                              2D IFFT
-      p(s) at Angle θ                              Reconstructs
-                                                    Full Image!
+```mermaid
+graph LR
+    Spatial["<b>Spatial Domain</b><br/>Human Body f(x, y)"]
+    Proj["1D Projection p(s)<br/>at Angle θ"]
+    Freq["<b>Frequency Domain (2D Fourier Space)</b><br/>1D Slice at Angle θ"]
+    Recon["Reconstructed Full 2D Image"]
+
+    Spatial -->|"Projects"| Proj
+    Proj -->|"1D FFT (Fourier Slice Theorem)"| Freq
+    Freq -->|"2D Inverse FFT across all θ"| Recon
 ```
 
 If you collect projections across all angles from $0$ to $\pi$, you can, in theory, populate the entire 2D Fourier space of the patient and take an inverse 2D Fast Fourier Transform to recover the image.
@@ -372,17 +360,10 @@ To inspect soft liver parenchyma for subtle metastases, they set a narrow window
 
 To inspect fine fracture lines in bone, they switch to a bone window: $\text{WL} = +500\text{ HU}, \text{WW} = 2000\text{ HU}$.
 
-```
-Standard Soft Tissue Window (WW: 350, WL: 40)
-[-135 HU ------------------------ 40 HU ------------------------ +215 HU]
-Black                              Mid Gray                         White
-(Fat/Air clamped)                 (Muscle/Organs)               (Bone clamped)
-
-Bone Window (WW: 2000, WL: 500)
-[-500 HU ------------------------ 500 HU ----------------------- +1500 HU]
-Black                              Mid Gray                         White
-(All soft tissues black)          (Trabecular bone)             (Dense cortex)
-```
+| Window Preset | WW / WL | Clamped Black (Below) | Mid Gray (Center) | Clamped White (Above) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Soft Tissue Window** | WW: 350, WL: 40 | `-135 HU` (Fat / Air) | `40 HU` (Muscle / Organs) | `+215 HU` (Bone) |
+| **Bone Window** | WW: 2000, WL: 500 | `-500 HU` (Soft tissues) | `500 HU` (Trabecular bone) | `+1500 HU` (Dense cortex) |
 
 ### The Power of Isotropic Voxels
 
@@ -411,15 +392,24 @@ How do you ingest 30 Gbps of raw scintillation telemetry, run multiple iteration
 
 The secret lies in **pipelined streaming execution**.
 
-```
-Time ---->
-Gantry Rotation 0: [ Acquisition ]
-Gantry Rotation 1:                 [ Acquisition ]
-Gantry Rotation 2:                                 [ Acquisition ]
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Gantry as Rotating Gantry
+    participant DMA as PCIe DMA (Host RAM)
+    participant GPU as GPU Recon Pipeline
+    participant View as Display Viewport
 
-PCIe DMA:          [ Stream to Host RAM ]--------> [ Stream to Host RAM ]
-GPU Recon Pipeline:                [ FFT/FDK R0 ]                [ FFT/FDK R1 ]
-Display Viewport:                                 [ Slices 0-250 Ready ]
+    Gantry->>DMA: Rotation 0 Acquisition → Stream to Host RAM
+    par Pipelined Overlap
+        Gantry->>DMA: Rotation 1 Acquisition → Stream to Host RAM
+        DMA->>GPU: FFT / FDK Backprojection (Rotation 0)
+    end
+    par Continuous Streaming
+        Gantry->>DMA: Rotation 2 Acquisition
+        DMA->>GPU: FFT / FDK Backprojection (Rotation 1)
+        GPU-->>View: Slices 0–250 Ready Immediately
+    end
 ```
 
 The system does not wait for the entire scan to finish before starting computation. 
@@ -439,19 +429,19 @@ By the time the technologist moves their hand from the gantry control button to 
 
 For all its engineering triumphs, computed tomography is locked in an unrelenting tug-of-war against fundamental physics. Every diagnostic scan is an optimization problem balancing three hostile parameters: **Spatial Resolution**, **Temporal Resolution**, and **Ionizing Radiation Dose**.
 
-```
-             Spatial Resolution (Voxel Size / MTF)
-                         /\
-                        /  \
-                       /    \
-                      /      \
-                     /   CT   \
-                    /  Trilemma\
-                   /            \
-                  /______________\
-   Temporal Resolution            Radiation Dose
-   (Rotation Speed /             (ALARA / Photon Flux /
-    Cardiac Freezing)             Cancer Risk)
+```mermaid
+graph TB
+    Spatial["Spatial Resolution<br/>(Voxel Size / MTF)"]
+    Tri(("CT Physics<br/>Trilemma"))
+    Temporal["Temporal Resolution<br/>(Rotation Speed / Cardiac Freezing)"]
+    Dose["Radiation Dose<br/>(ALARA / Photon Flux / Cancer Risk)"]
+
+    Spatial <--> Tri
+    Temporal <--> Tri
+    Dose <--> Tri
+    Spatial --- Temporal
+    Spatial --- Dose
+    Temporal --- Dose
 ```
 
 1. **The Dose Dilemma (ALARA)**: Unlike MRI (which uses radiofrequency pulses and magnetic fields) or Ultrasound (sound waves), CT uses ionizing X-radiation. High-energy photons strip electrons from atoms, creating free radicals that can break DNA strands. Clinical scanning is strictly bound by the ALARA principle: *As Low As Reasonably Achievable*. You can achieve razor-sharp, zero-noise images simply by cranking the tube current to 1,000 mA, but at the cost of unacceptable patient cancer risk. Every algorithm introduced in the last two decades from bowtie filters that attenuate peripheral rays, to automatic tube current modulation ($z$-axis auto-mA that dims the beam over lungs and brightens it over dense pelvic bone), to deep learning reconstruction exists to lower photon dose without losing diagnostic signal.

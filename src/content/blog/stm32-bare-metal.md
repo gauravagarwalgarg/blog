@@ -66,11 +66,12 @@ void main(void) {
 
 The most common bare-metal mistake: **forgetting to enable the peripheral clock**. Unlike a desktop CPU where everything is always powered, STM32 peripherals are clock-gated by default (for power savings).
 
-```
-System Clock (HSI 16MHz / HSE / PLL)
-    ├── AHB Bus → AHB1ENR → GPIOA, GPIOB, DMA1, DMA2
-    ├── APB1 Bus → APB1ENR → TIM2, TIM3, USART2, I2C1, SPI2
-    └── APB2 Bus → APB2ENR → TIM1, USART1, SPI1, ADC1
+```mermaid
+graph LR
+    Sys["System Clock<br/>(HSI 16MHz / HSE / PLL)"]
+    Sys -->|"AHB1ENR"| AHB["AHB Bus<br/>GPIOA, GPIOB, DMA1, DMA2"]
+    Sys -->|"APB1ENR"| APB1["APB1 Bus<br/>TIM2, TIM3, USART2, I2C1, SPI2"]
+    Sys -->|"APB2ENR"| APB2["APB2 Bus<br/>TIM1, USART1, SPI1, ADC1"]
 ```
 
 **Rule**: Before touching any peripheral register, enable its clock in the corresponding `RCC_xxxENR` register. If you don't, writes silently do nothing and reads return zero.

@@ -32,24 +32,30 @@ Here is the unfiltered engineering journey of bit manipulation: the mental model
 ```mermaid
 graph TD
     subgraph Level1["Level 1: SWE 2 (The Academic / Trick Phase)"]
+        direction TB
         L1A["Memorized interview idioms: x & (x - 1)"]
         L1B["XOR swap tricks"]
         L1C["Naive bit-field extraction with UB shifts"]
         L1D["Belief that bitwise ops are always faster than compilers"]
+        L1A ~~~ L1B ~~~ L1C ~~~ L1D
     end
 
     subgraph Level2["Level 2: SDE 3 / Senior (The Production Systems Phase)"]
+        direction TB
         L2A["Branchless arithmetic & conditional masks"]
         L2B["Fast bitboards, Bloom filters, and sparse bitsets"]
         L2C["Kernighan popcount vs HW intrinsics (__builtin_popcount)"]
         L2D["Deep avoidance of UB: integer promotion, signed shifts, overflow"]
+        L2A ~~~ L2B ~~~ L2C ~~~ L2D
     end
 
     subgraph Level3["Level 3: SDE 4 / Staff (The Silicon & Hardware Phase)"]
+        direction TB
         L3A["Bare-metal bit banging: software SPI, I2C, UART waveforms"]
         L3B["Memory-Mapped I/O (MMIO): volatile semantics & cache bypass"]
         L3C["Atomic bit manipulation: ARM BSRR vs Read-Modify-Write races"]
         L3D["Modern ISA extensions: BMI1/BMI2 (PEXT, PDEP, BLSI)"]
+        L3A ~~~ L3B ~~~ L3C ~~~ L3D
     end
 
     Level1 --> Level2 --> Level3
@@ -472,10 +478,17 @@ Now imagine this scenario:
 
 This is the classic **Read-Modify-Write (RMW) concurrency bug**. It causes intermittent, non-reproducible hardware failures that drive junior engineers to madness.
 
-```
-Main Thread:   [ LDR r0 ] --------------> [ ORR r0 ] -> [ STR r0 (Overwrites ISR!) ]
-                                  ^
-Interrupt ISR:                    +-- [ Toggles Pin 6 in memory ]
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Main as Main Thread
+    participant Reg as Hardware Register (r0)
+    participant ISR as Interrupt ISR
+
+    Main->>Reg: LDR r0 (reads current state)
+    ISR->>Reg: Toggles Pin 6 in memory (Atomic/ISR write!)
+    Main->>Main: ORR r0 (modifies stale value)
+    Main->>Reg: STR r0 (Overwrites and destroys ISR's toggle!)
 ```
 
 #### The Staff Solution: Dedicated Set/Reset Registers (BSRR)

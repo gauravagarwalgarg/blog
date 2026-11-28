@@ -191,12 +191,19 @@ Advertising persists not because it is beloved, but because it is the only fundi
 
 The fundamental engineering challenge of the next web era is not merely eliminating ads. It is solving the **Funding Trilemma**:
 
-```
-           [ Universality ]
-          /                \
-         /                  \
-        /                    \
-[ Privacy ] ————————————[ Sustainability ]
+```mermaid
+graph TB
+    Univ["Universality<br/>(Zero financial barrier)"]
+    Tri(("Funding<br/>Trilemma"))
+    Priv["Privacy<br/>(Zero surveillance)"]
+    Sust["Sustainability<br/>(Pays for infra)"]
+
+    Univ <--> Tri
+    Priv <--> Tri
+    Sust <--> Tri
+    Univ --- Priv
+    Univ --- Sust
+    Priv --- Sust
 ```
 
 A viable model must fulfill three criteria simultaneously:

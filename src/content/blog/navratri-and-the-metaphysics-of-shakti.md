@@ -99,25 +99,28 @@ The message of the scripture is staggering: **When evil becomes systemic, struct
 The nine nights of Navaratri are not nine identical celebrations. They are grouped into a precise triadic progression of three days each, mirroring the three fundamental qualities of cosmic nature (**Guṇas**):
 
 ```mermaid
-graph LR
+graph TB
     subgraph Days1_3["Days 1–3: The Furnace of Purification"]
+        direction TB
         Tamas["TAMAS (Inertia & Toxic Sloth)"]
         DurgaKali["Presiding Deity: DURGĀ / KĀLĪ"]
-        Action1["Annihilation of Vices, Mental Filth & Shadow Self"]
+        Action1["Annihilation of Vices,<br/>Mental Filth & Shadow Self"]
         Tamas --> DurgaKali --> Action1
     end
 
     subgraph Days4_6["Days 4–6: The Garden of Cultivation"]
+        direction TB
         Rajas["RAJAS (Dynamic Passion & Energy)"]
         Lakshmi["Presiding Deity: LAKṢMĪ"]
-        Action2["Cultivation of Inner Wealth, Generosity & Spiritual Grace"]
+        Action2["Cultivation of Inner Wealth,<br/>Generosity & Spiritual Grace"]
         Rajas --> Lakshmi --> Action2
     end
 
     subgraph Days7_9["Days 7–9: The Dawn of Illumination"]
+        direction TB
         Sattva["SATTVA (Purity & Transcendent Light)"]
         Saraswati["Presiding Deity: SARASVATĪ"]
-        Action3["Awakening of Discernment (Viveka) & Cosmic Wisdom"]
+        Action3["Awakening of Discernment (Viveka)<br/>& Cosmic Wisdom"]
         Sattva --> Saraswati --> Action3
     end
 
@@ -185,40 +188,17 @@ The *Devī Kavacam* (the Armor of the Goddess) delineates the nine distinct mani
 
 These nine forms are not an arbitrary catalog of names; they constitute an astonishing phenomenological map of spiritual evolution, tracing the journey of the soul from dormant, grounded matter to supreme supernatural realization.
 
-```
-+-----------------------------------------------------------------------------------------+
-| THE NAVADURGĀ: THE NINEFOLD CHRONOLOGICAL PHENOMENOLOGY                                 |
-+=======+==================+======================+=======================================+
-| Day   | Form of Durgā    | Chakra / Principle   | Metaphysical Significance             |
-+-------+------------------+----------------------+---------------------------------------+
-| Day 1 | ŚAILAPUTRĪ       | Mūlādhāra (Root)     | The Daughter of the Mountain.         |
-|       |                  | Earth Element        | Grounding, primal stability, root.    |
-+-------+------------------+----------------------+---------------------------------------+
-| Day 2 | BRAHMACĀRIṆĪ     | Svādhiṣṭhāna (Sacral)| The Ascetic Seeker of Truth.          |
-|       |                  | Tapasya & Vows       | Relentless contemplative practice.    |
-+-------+------------------+----------------------+---------------------------------------+
-| Day 3 | CANDRAGHAṆṬĀ     | Maṇipūra (Solar)     | The Bell of the Crescent Moon.        |
-|       |                  | Radiance & Courage   | Serene awareness amid readiness.      |
-+-------+------------------+----------------------+---------------------------------------+
-| Day 4 | KŪṢMĀṆḌĀ         | Anāhata (Heart)      | The Cosmic Golden Egg.                |
-|       |                  | Prāṇic Luminosity    | The silent burst of creation.         |
-+-------+------------------+----------------------+---------------------------------------+
-| Day 5 | SKANDAMĀTĀ       | Viśuddha (Throat)    | Mother of the Warrior of Light.       |
-|       |                  | Maternal Courage     | Nurturing divine potential in self.   |
-+-------+------------------+----------------------+---------------------------------------+
-| Day 6 | KĀTYĀYANĪ        | Ājñā (Third Eye)     | Born of the Rage of the Sages.        |
-|       |                  | Divine Intuition     | Righteous indignation slaying evil.   |
-+-------+------------------+----------------------+---------------------------------------+
-| Day 7 | KĀLARĀTRI        | Sahasrāra (Crown)    | The Dark Night of Dissolution.        |
-|       |                  | Transcending Time    | Slaying death; raw existential truth. |
-+-------+------------------+----------------------+---------------------------------------+
-| Day 8 | MAHĀGAURĪ        | Transcendent Heart   | The Luminous Dawn of Compassion.      |
-|       |                  | Absolute Purity      | Serene purification after the storm.  |
-+-------+------------------+----------------------+---------------------------------------+
-| Day 9 | SIDDHIDĀTRĪ      | Nirvikalpa Samādhi   | The Bestower of Supreme Attainment.   |
-|       |                  | Non-Dual Perfection  | The realization that You are the All. |
-+-------+------------------+----------------------+---------------------------------------+
-```
+| Day | Form of Durgā | Chakra / Principle | Metaphysical Significance |
+| :--- | :--- | :--- | :--- |
+| **Day 1** | **ŚAILAPUTRĪ** | Mūlādhāra (Root) — Earth Element | **The Daughter of the Mountain.** Grounding, primal stability, root. |
+| **Day 2** | **BRAHMACĀRIṆĪ** | Svādhiṣṭhāna (Sacral) — Tapasya & Vows | **The Ascetic Seeker of Truth.** Relentless contemplative practice. |
+| **Day 3** | **CANDRAGHAṆṬĀ** | Maṇipūra (Solar) — Radiance & Courage | **The Bell of the Crescent Moon.** Serene awareness amid readiness. |
+| **Day 4** | **KŪṢMĀṆḌĀ** | Anāhata (Heart) — Prāṇic Luminosity | **The Cosmic Golden Egg.** The silent burst of creation. |
+| **Day 5** | **SKANDAMĀTĀ** | Viśuddha (Throat) — Maternal Courage | **Mother of the Warrior of Light.** Nurturing divine potential in self. |
+| **Day 6** | **KĀTYĀYANĪ** | Ājñā (Third Eye) — Divine Intuition | **Born of the Rage of the Sages.** Righteous indignation slaying evil. |
+| **Day 7** | **KĀLARĀTRI** | Sahasrāra (Crown) — Transcending Time | **The Dark Night of Dissolution.** Slaying death; raw existential truth. |
+| **Day 8** | **MAHĀGAURĪ** | Transcendent Heart — Absolute Purity | **The Luminous Dawn of Compassion.** Serene purification after the storm. |
+| **Day 9** | **SIDDHIDĀTRĪ** | Nirvikalpa Samādhi — Non-Dual Perfection | **The Bestower of Supreme Attainment.** The realization that You are the All. |
 
 1. **Śailaputrī (The Daughter of the Mountain)**: Born to Himavat, the king of the Himalayas, She represents the **Mūlādhāra (Root Chakra)**. She rides a bull, holding a trident and a lotus. Spiritual evolution cannot launch from volatile, ungrounded fantasy. Like a mountain, the seeker must first establish rock-solid psychological stability, physical rootedness, and unshakeable patience.
 2. **Brahmacāriṇī (The Ascetic Student)**: She walks barefoot through the forest, holding a rosary and a water pot. She personifies **Tapasya** unflinching, self-willed austerity. Having established a grounded base, the seeker must commit to disciplined inner labor, enduring discomfort without complaint to burn off mental dross.
@@ -240,18 +220,16 @@ Nowhere does the open-source, polymorphic genius of Sanātana Dharma reveal itse
 
 There is no standardized central liturgy enforced by a papal decree. Instead, the festival acts as an open canvas upon which each regional culture paints its deepest emotional longing:
 
-```
-                                  [ THE SACRED CONTINUUM OF NAVARATRI ]
-                                                    |
-         +------------------------------------------+------------------------------------------+
-         |                                          |                                          |
-         v                                          v                                          v
-   EASTERN INDIA                             WESTERN INDIA                              SOUTHERN INDIA
-  (Bengal / Assam)                         (Gujarat / Rajasthan)                     (Tamil Nadu / Karnataka)
-DURGĀ PŪJĀ:                               GARBĀ & DANDIYA:                           BOMMAI GOLU & DASARA:
-The homecoming of the daughter;           Dancing in concentric circles              The cosmic stepped assembly;
-the deafening roar of the Dhaak;          around the womb-lamp (Garbha Dīpa);        worship of books & tools;
-Sindoor Khela & emotional immersion.       celebrating the wheel of cosmic time.     Mysore royal victory procession.
+```mermaid
+graph TB
+    Root["THE SACRED CONTINUUM OF NAVARATRI"]
+    East["EASTERN INDIA (Bengal / Assam)<br/><b>DURGĀ PŪJĀ</b><br/>Homecoming of the daughter; roar of the Dhaak;<br/>Sindoor Khela & emotional immersion"]
+    West["WESTERN INDIA (Gujarat / Rajasthan)<br/><b>GARBĀ & DANDIYA</b><br/>Dancing in concentric circles around the womb-lamp<br/>(Garbha Dīpa); wheel of cosmic time"]
+    South["SOUTHERN INDIA (Tamil Nadu / Karnataka)<br/><b>BOMMAI GOLU & DASARA</b><br/>Cosmic stepped assembly; worship of books & tools;<br/>Mysore royal victory procession"]
+
+    Root --> East
+    Root --> West
+    Root --> South
 ```
 
 ### The Eastern Crucible: The Homecoming of the Daughter in Bengal

@@ -32,12 +32,14 @@ WHERE orders.created_at >= $1;
 ```mermaid
 graph TB
     subgraph SingleNode["1. Normal Postgres (Single Node)"]
+        direction TB
         Client1["Client App"] --> Backend1["Postgres Backend Process"]
         Backend1 --> SharedBuf["shared_buffers (RAM)"]
         Backend1 --> HeapFiles["Monolithic Heap & Indexes"]
     end
 
     subgraph PartitionedNode["2. Declarative Partitioned Postgres"]
+        direction TB
         Client2["Client App"] --> Backend2["Postgres Backend + Partition Pruning"]
         Backend2 --> Part1["Partition: 2026_Q1"]
         Backend2 --> Part2["Partition: 2026_Q2"]
@@ -45,6 +47,7 @@ graph TB
     end
 
     subgraph ShardedCluster["3. Sharded Postgres Cluster (e.g., Neki / Citus)"]
+        direction TB
         Client3["Client App"] --> Router["Stateless Query Router / Planner"]
         Router --> SC1["Sidecar 1 (gRPC)"] --> Shard1["Postgres Shard 1 (Hash 0x00..40)"]
         Router --> SC2["Sidecar 2 (gRPC)"] --> Shard2["Postgres Shard 2 (Hash 0x40..80)"]
@@ -82,14 +85,16 @@ TupleTableSlot* ExecProcNode(PlanState *node);
 
 The execution engine is demand-driven. The top-level node in our plan  a `Hash Join`  calls `ExecProcNode()` on its children to pull tuples on demand:
 
-```text
-                  -> Hash Join (Join orders.customer_id = customers.id)
-                        |
-       +----------------+----------------+
-       |                                 |
-  -> Seq Scan on customers         -> Hash (Build in-memory hash table)
-                                         |
-                                   -> Index Scan on orders (created_at >= $1)
+```mermaid
+graph TD
+    HJ["Hash Join<br/>(orders.customer_id = customers.id)"]
+    Seq["Seq Scan on customers"]
+    Hash["Hash<br/>(Build in-memory hash table)"]
+    Idx["Index Scan on orders<br/>(created_at >= $1)"]
+
+    HJ --> Seq
+    HJ --> Hash
+    Hash --> Idx
 ```
 
 1. The `Hash` state node iterates over the `orders` index scan, pulling matching order tuples into a hash table allocated directly in the backend process's `work_mem`.
@@ -155,12 +160,18 @@ The PostgreSQL query planner does something remarkable: **Partition Pruning**.
 1. **Compile-Time Pruning:** If the query uses a static constant timestamp, the planner compares the constant against the partition bounds in `pg_partitioned_table`. It realizes that `orders_2026_q1` and `orders_2026_q2` cannot possibly contain matching rows.
 2. The planner prunes them from the execution tree completely. It produces an `Append` plan node that scans *only* `orders_2026_q3`.
 
-```text
--> Hash Join
-     -> Seq Scan on customers
-     -> Hash
-          -> Append
-               -> Bitmap Index Scan on orders_2026_q3  <-- Only this partition!
+```mermaid
+graph TD
+    HJ["Hash Join"]
+    Seq["Seq Scan on customers"]
+    Hash["Hash"]
+    Append["Append"]
+    Scan["Bitmap Index Scan on orders_2026_q3<br/>(Only this partition scanned!)"]
+
+    HJ --> Seq
+    HJ --> Hash
+    Hash --> Append
+    Append --> Scan
 ```
 
 3. **Run-Time Pruning:** If our query uses a prepared parameter (`WHERE orders.created_at >= $1`), compile-time pruning cannot determine the target partition. But the moment the client issues `Bind` with the actual timestamp parameter, the executor performs run-time pruning inside `ExecInitNode`, skipping the unneeded child tables before reading a single block of disk.
@@ -290,12 +301,14 @@ A customer’s record lives on Shard 1 (because `xxhash(customer.id)` landed in 
 
 No single PostgreSQL shard holds both sides of the join. The shards cannot join the data locally.
 
-```text
-The Router Hash Join:
-Step 1: Scatter-gather 100,000 customers from all 4 shards  --> Ingest into Router RAM
-Step 2: Build in-memory hash table in router memory
-Step 3: Scatter-gather 300,000 orders from all 4 shards     --> Stream into Router
-Step 4: Router probes hash table row-by-row and joins data
+```mermaid
+graph TD
+    S1["1. Scatter-gather 100,000 customers<br/>from all 4 shards → Ingest into Router RAM"]
+    S2["2. Build in-memory hash table<br/>in router memory"]
+    S3["3. Scatter-gather 300,000 orders<br/>from all 4 shards → Stream into Router"]
+    S4["4. Router probes hash table<br/>row-by-row and joins data"]
+
+    S1 --> S2 --> S3 --> S4
 ```
 
 ### What Happens When Memory Runs Out?

@@ -14,11 +14,11 @@ Every time you access a Python dictionary, query a database index, resolve a DNS
 
 A hash table answers one question: given an arbitrary key, find its associated value in constant time.
 
-```
-1. Take a key (e.g., "user:12345")
-2. Run it through a hash function → integer (e.g., 7382910345)
-3. Modulo by table size → index (e.g., 7382910345 % 1024 = 873)
-4. Store/retrieve the value at slot 873
+```mermaid
+graph LR
+    Key["Key (e.g. 'user:12345')"] --> Hash["Hash Function → 7382910345"]
+    Hash --> Mod["Modulo Table Size → Index 873"]
+    Mod --> Store["Store / Retrieve Value at Slot 873"]
 ```
 
 The hash function is the contract: same input always produces same output. Different inputs should produce uniformly distributed outputs. When this contract holds, every operation is O(1).
@@ -31,12 +31,13 @@ When it breaks when multiple keys map to the same slot you have a **collision**.
 
 Each slot stores a linked list (or balanced tree for pathological cases):
 
-```
-Slot 0 → (key_A, val_A) → (key_F, val_F)
-Slot 1 → (key_B, val_B)
-Slot 2 → NULL
-Slot 3 → (key_C, val_C) → (key_G, val_G) → (key_K, val_K)
-Slot 4 → (key_D, val_D)
+```mermaid
+graph LR
+    S0["Slot 0"] --> A["(key_A, val_A)"] --> F["(key_F, val_F)"]
+    S1["Slot 1"] --> B["(key_B, val_B)"]
+    S2["Slot 2"] --> N["NULL"]
+    S3["Slot 3"] --> C["(key_C, val_C)"] --> G["(key_G, val_G)"] --> K["(key_K, val_K)"]
+    S4["Slot 4"] --> D["(key_D, val_D)"]
 ```
 
 **Pros**: Simple implementation, graceful degradation, load factor can exceed 1.0.

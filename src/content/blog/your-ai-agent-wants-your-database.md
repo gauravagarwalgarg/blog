@@ -209,11 +209,13 @@ SELECT column_name, data_type FROM information_schema.columns WHERE table_name L
 ```mermaid
 graph TD
     subgraph Naive["Naive Agent Catalog Exploration"]
+        direction TB
         Explore["Agent queries information_schema<br/>(1,200 tables, 15,000 columns)"] --> Bloat["Context Window Flooding<br/>80,000 tokens of raw DDL"]
         Bloat --> Failure["High Latency (12s per turn)<br/>Attention Drift<br/>Hallucinated Column Names"]
     end
 
     subgraph Engineered["Engineered Semantic Discovery"]
+        direction TB
         Catalog["Curated Domain Catalogs & Annotations"] --> MCP["MCP Semantic Layer"]
         MCP --> Scoped["Scoped View: 'Billing Summary'<br/>Only 8 relevant columns (400 tokens)"]
         Scoped --> Success["Precise Execution<br/>Zero Discovery Overhead"]
@@ -370,16 +372,19 @@ Why would you ask a nondeterministic token generator to reinvent that relational
 ```mermaid
 graph TB
     subgraph Antipattern["The Flawed Paradigm: Raw NL2SQL"]
+        direction TB
         User1["User: 'Get regional churn'"] --> LLM1["LLM writes raw dynamic SQL"]
         LLM1 --> RawDB["Raw Database (Unbounded Query Execution)"]
         RawDB --> Errors["Risk: Cartesian joins, full-table scans, leaks"]
     end
 
     subgraph Engineered["The Hardened Paradigm: Reports as MCP Tools"]
+        direction TB
         User2["User: 'Get regional churn'"] --> LLM2["LLM identifies intent & extracts arguments"]
         LLM2 --> MCP["Model Context Protocol (MCP) Server"]
         
         subgraph ToolCatalog["Vetted Enterprise Tool Catalog"]
+            direction TB
             T1["tool: get_regional_churn_report(region, quarter)"]
             T2["tool: get_customer_ltv(customer_id)"]
             T3["tool: query_inventory_levels(sku, warehouse_id)"]

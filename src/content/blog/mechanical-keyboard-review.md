@@ -28,16 +28,12 @@ Six months ago I replaced a Dell KB216 membrane keyboard with a Keychron Q1 Pro.
 
 Traditional keyboards screw the plate rigidly to the case. Every keystroke transfers force directly through metal-to-metal contact. The gasket mount floats the plate assembly on silicone gasket strips:
 
-```
-                Top Case
-    ═══════════════════════════════
-    │  Silicone Gasket Strip      │
-    ├─────────────────────────────┤
-    │         Steel Plate          │  ← PCB + switches mount here
-    ├─────────────────────────────┤
-    │  Silicone Gasket Strip      │
-    ═══════════════════════════════
-                Bottom Case
+```mermaid
+graph TB
+    Top["Top Case"] --> G1["Silicone Gasket Strip"]
+    G1 --> Plate["Steel Plate (PCB + Switches mount here)"]
+    Plate --> G2["Silicone Gasket Strip"]
+    G2 --> Bottom["Bottom Case"]
 ```
 
 Result: slight flex when typing (0.5-1mm deflection under force), reduced impact on wrists, and a less harsh bottom-out feel. After 6 months, I notice the difference immediately when typing on rigid-mount boards.
@@ -85,12 +81,12 @@ This is where the Q1 Pro transforms from "nice keyboard" to "productivity multip
 
 I use 4 layers:
 
-```
-Layer 0 (Base):    Standard QWERTY with tweaks
-Layer 1 (Fn):     F-keys, media, RGB (momentary via Fn key)
-Layer 2 (Code):   Symbols, navigation, brackets (momentary via Caps)
-Layer 3 (Numpad): Right-hand numpad (toggle via Fn+N)
-```
+| Layer | Name | Purpose |
+| :--- | :--- | :--- |
+| **Layer 0** | Base | Standard QWERTY with tweaks |
+| **Layer 1** | Fn | F-keys, media, RGB (momentary via `Fn`) |
+| **Layer 2** | Code | Symbols, navigation, brackets (momentary via `CapsLock`) |
+| **Layer 3** | Numpad | Right-hand numpad (toggle via `Fn+N`) |
 
 ### Layer 2 The Code Layer (Activated by holding CapsLock)
 
@@ -149,12 +145,12 @@ VIA supports multi-key macros assigned to any key:
 
 ### 75% Layout Rationale
 
-```
-100% (Full):    Too wide mouse is far right, shoulder strain
-TKL (80%):     Better still has nav cluster
-75% (Q1 Pro):  Optimal F-row for debugging, nav on layers
-65%:           Too aggressive F-keys needed for IDE shortcuts
-```
+| Layout | Ergonomic & Coding Trade-off |
+| :--- | :--- |
+| **100% (Full)** | Too wide; mouse is far right, causing shoulder strain |
+| **TKL (80%)** | Better, though still keeps dedicated nav cluster |
+| **75% (Q1 Pro)** | Optimal: retains F-row for debugging while moving nav onto layers |
+| **65%** | Too aggressive: removes F-keys needed for IDE shortcuts |
 
 The 75% layout keeps the board narrow (32cm) while retaining the F-row. This means:
 - Mouse position is 8cm closer than full-size
@@ -197,11 +193,11 @@ I only applied case foam (included) and tape mod. The stock sound is already exc
 
 ### Measured Sound Level
 
-```
-Stock Dell KB216 (membrane):  ~45 dB at 30cm (slappy, harsh)
-Q1 Pro (stock, Brown):        ~50 dB at 30cm (lower pitch, less harsh)
-Q1 Pro (foam + tape mod):     ~47 dB at 30cm (muted thock)
-```
+| Keyboard Configuration | Measured Level (at 30 cm) | Sound Character |
+| :--- | :--- | :--- |
+| **Stock Dell KB216 (membrane)** | ~45 dB | Slappy, harsh |
+| **Q1 Pro (stock, Gateron Brown)** | ~50 dB | Lower pitch, less harsh |
+| **Q1 Pro (foam + tape mod)** | ~47 dB | Muted thock |
 
 Slightly louder than membrane in absolute dB, but perceptually quieter because the frequency is lower (low thock vs high-pitched membrane slap).
 

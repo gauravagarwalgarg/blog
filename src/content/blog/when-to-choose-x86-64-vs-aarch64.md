@@ -208,13 +208,10 @@ For small workloads, 64 KB pages are an absolute disaster.
 
 Memory cannot be allocated in fractions of a page. If a lightweight Go microservice requests 6 KB of memory from the OS via `mmap`, the kernel must allocate an entire 64 KB page. The remaining 58 KB is dead space a phenomenon known as **internal fragmentation**.
 
-```
-4 KB Page Granule (Standard x86):
-Allocation: 6 KB  ==>  Allocates [ 4 KB ] + [ 4 KB ]  =  8 KB Total  (2 KB Wasted)
-
-64 KB Page Granule (Some ARM64 Kernels):
-Allocation: 6 KB  ==>  Allocates [ 64 KB ]            =  64 KB Total (58 KB Wasted!)
-```
+| Architecture Page Granule | Requested Allocation | Physical Pages Allocated | Total Memory | Wasted (Internal Fragmentation) |
+| :--- | :--- | :--- | :--- | :--- |
+| **4 KB (Standard x86)** | `6 KB` | `4 KB` + `4 KB` | `8 KB` | `2 KB` |
+| **64 KB (Some ARM64 Kernels)** | `6 KB` | `64 KB` | `64 KB` | **`58 KB`** |
 
 If you pack hundreds of microservices or ephemeral serverless containers onto an ARM host configured with 64 KB pages, your aggregate memory consumption can balloon by **300% to 500%**. Containers will trip their cgroup memory limits and get OOM-killed while running code that consumes almost nothing on x86.
 

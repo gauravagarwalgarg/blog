@@ -181,26 +181,12 @@ C:\Users\<User>\AppData\Local\Packages\CanonicalGroupLimited...\LocalState\ext4.
 
 This creates two distinct storage zones with vastly different performance characteristics:
 
-```
-+-----------------------------------------------------------------------------------------+
-|                                    THE TWO ZONES                                        |
-+-----------------------------------------------------------------------------------------+
-| ZONE 1: The Native Linux Realm (ext4.vhdx)                                              |
-| Path: /home/username/projects/my-app/                                                   |
-| • Access Speed: Bare-metal NVMe disk speeds (~3,000 to ~7,000 MB/s).                    |
-| • Native Linux VFS, inode caches, and inotify events.                                   |
-| • Status: ULTRA FAST (git, cargo, npm, go build fly in seconds).                         |
-+-----------------------------------------------------------------------------------------+
-                                          |
-                                          | [CROSS-BOUNDARY 9P / VIRTIO-FS BRIDGE]
-                                          v
-+-----------------------------------------------------------------------------------------+
-| ZONE 2: The Windows Mount Realm (/mnt/c/)                                               |
-| Path: /mnt/c/Users/username/Desktop/my-app/                                             |
-| • Access Speed: Serialized over 9P network protocol / virtual socket (vsock).           |
-| • Metadata translation, path mapping, and permission emulation on every single read.    |
-| • Status: BRUTALLY SLOW (10x to 50x performance degradation for small files).           |
-+-----------------------------------------------------------------------------------------+
+```mermaid
+graph TB
+    Zone1["<b>ZONE 1: The Native Linux Realm (ext4.vhdx)</b><br/>Path: /home/username/projects/my-app/<br/>• Bare-metal NVMe speeds (~3,000–7,000 MB/s)<br/>• Native Linux VFS, inode caches, inotify events<br/>• Status: ULTRA FAST (git, cargo, npm, go build fly in seconds)"]
+    Zone2["<b>ZONE 2: The Windows Mount Realm (/mnt/c/)</b><br/>Path: /mnt/c/Users/username/Desktop/my-app/<br/>• Serialized over 9P protocol / virtual socket (vsock)<br/>• Metadata translation & permission emulation per read<br/>• Status: BRUTALLY SLOW (10x–50x slower for small files)"]
+
+    Zone1 <-->|"Cross-Boundary 9P / virtio-fs Bridge"| Zone2
 ```
 
 ### The Novice Mistake
@@ -247,25 +233,33 @@ Historically, code editors faced a combinatorial scaling crisis known as the **$
 - And $N$ code editors (VS Code, Vim, Emacs, Sublime, Eclipse...)
 - Developers had to write $M \times N$ custom plugins to support autocomplete, syntax highlighting, and go-to-definition for every editor!
 
-```
-THE M x N CHAOS (Historically):
-Languages: [ Rust ]   [ Go ]   [ Python ]   [ C++ ]
-               \     /    \     /    \     /
-                \   /      \   /      \   /
-Editors:     [ VS Code ]   [ NeoVim ]   [ Sublime ]   [ Emacs ]
-(Result: 16 separate, fragile plugins to maintain!)
+```mermaid
+graph TB
+    subgraph Chaos["THE M × N CHAOS (Historically: 16 fragile plugins)"]
+        direction TB
+        L_Old["Languages: Rust, Go, Python, C++"] -->|"M × N custom plugins per editor"| E_Old["Editors: VS Code, NeoVim, Sublime, Emacs"]
+    end
 
-THE M + N ELEGANCE (Language Server Protocol):
-Languages: [ rust-analyzer ]  [ gopls ]  [ pyright ]  [ clangd ]
-                   \             |            |            /
-                    v            v            v           v
-            +-------------------------------------------------+
-            |       Language Server Protocol (JSON-RPC)       |
-            +-------------------------------------------------+
-                   ^            ^            ^           ^
-                  /              |            |            \
-Editors:     [ VS Code ]   [ NeoVim ]   [ Sublime ]   [ Emacs ]
-(Result: 4 language servers + 4 editor clients = 8 clean integrations!)
+    subgraph Elegance["THE M + N ELEGANCE (Language Server Protocol: 4 + 4 = 8 integrations)"]
+        direction TB
+        subgraph Servers["Language Servers (M)"]
+            direction TB
+            S1["rust-analyzer"]
+            S2["gopls"]
+            S3["pyright"]
+            S4["clangd"]
+        end
+        LSP["Language Server Protocol (JSON-RPC)"]
+        subgraph Editors["Editor Clients (N)"]
+            direction TB
+            E1["VS Code"]
+            E2["NeoVim"]
+            E3["Sublime"]
+            E4["Emacs"]
+        end
+        Servers <--> LSP
+        LSP <--> Editors
+    end
 ```
 
 In 2016, Microsoft, in collaboration with Red Hat and Codenvy, standardized the **Language Server Protocol (LSP)**.

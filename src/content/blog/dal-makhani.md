@@ -20,12 +20,11 @@ This breaks down the exact science of what's happening in that pot. I've also in
 
 Whole urad dal (black gram) has an unusually thick seed coat and dense starch granules. At temperatures above 70°C, starch granules absorb water and swell. But urad's specific starch composition demands *extended* exposure:
 
-```text
-Phase 1 (0-2 hours): Seed coat hydration, initial softening
-Phase 2 (2-4 hours): Starch granules fully gelatinize, dal starts breaking
-Phase 3 (4-6 hours): Individual grains lose structure, starch releases 
-                      into liquid → thickening and creaminess
-```
+| Phase | Duration | Structural & Starch Transformation |
+| :--- | :--- | :--- |
+| **Phase 1** | 0–2 hours | Seed coat hydration and initial softening |
+| **Phase 2** | 2–4 hours | Starch granules fully gelatinize; dal begins breaking |
+| **Phase 3** | 4–6 hours | Individual grains lose structure; starch releases into liquid → thickening and creaminess |
 
 This is exactly why a 90-minute dal makhani tastes fundamentally different from a 6-hour one. The grains might be "cooked" after 90 minutes, but they haven't surrendered their starch into the gravy. It's just wet lentils in water.
 
@@ -45,10 +44,10 @@ That crust of dal that sticks to the pot edges? That's your Maillard-enriched co
 
 Butter and cream don't naturally mix with a water-based dal. Extended simmering with periodic stirring forces a stable emulsion.
 
-```text
-Mechanical action (stirring) + heat + natural emulsifiers (dal proteins)
-→ fat droplets dispersed uniformly in the liquid
-→ silky, glossy texture (instead of a greasy oil slick on top)
+```mermaid
+graph LR
+    Inputs["Mechanical Action (Stirring) + Heat<br/>+ Natural Emulsifiers (Dal Proteins)"] --> Disp["Fat Droplets Dispersed<br/>Uniformly in Liquid"]
+    Disp --> Result["Silky, Glossy Texture<br/>(No Greasy Oil Slick)"]
 ```
 
 ## Ingredients: The Rationale

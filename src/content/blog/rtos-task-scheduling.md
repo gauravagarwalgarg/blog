@@ -55,9 +55,7 @@ RMA is the mathematical foundation for proving a preemptive priority system is s
 
 For `n` tasks with periods `T_i` and worst-case execution times `C_i`:
 
-```
-U = Σ (C_i / T_i) ≤ n(2^(1/n) - 1)
-```
+$$U = \sum_{i=1}^{n} \frac{C_i}{T_i} \le n\left(2^{1/n} - 1\right)$$
 
 | Tasks (n) | Utilization Bound |
 |-----------|-------------------|
@@ -69,12 +67,12 @@ U = Σ (C_i / T_i) ≤ n(2^(1/n) - 1)
 
 ### Practical Example
 
-```
-Task A: C=1ms,  T=5ms   → U = 0.20
-Task B: C=2ms,  T=10ms  → U = 0.20
-Task C: C=3ms,  T=20ms  → U = 0.15
-                Total U = 0.55
-```
+| Task | Execution Time ($C_i$) | Period ($T_i$) | Utilization ($U_i$) |
+| :--- | :--- | :--- | :--- |
+| **Task A** | `1 ms` | `5 ms` | `0.20` |
+| **Task B** | `2 ms` | `10 ms` | `0.20` |
+| **Task C** | `3 ms` | `20 ms` | `0.15` |
+| **Total** | — | — | **`0.55`** |
 
 Bound for 3 tasks = 0.780. Since 0.55 < 0.780, the system is **guaranteed schedulable** under RMA.
 
@@ -82,9 +80,7 @@ Bound for 3 tasks = 0.780. Since 0.55 < 0.780, the system is **guaranteed schedu
 
 RMA gives a *sufficient* condition, not necessary. A system can exceed the bound and still be schedulable. For exact analysis, use **response time analysis**:
 
-```
-R_i = C_i + Σ(j∈hp(i)) ⌈R_i / T_j⌉ × C_j
-```
+$$R_i = C_i + \sum_{j \in hp(i)} \left\lceil \frac{R_i}{T_j} \right\rceil C_j$$
 
 Iterate until `R_i` converges. If `R_i ≤ D_i` (deadline), task i is schedulable.
 
@@ -92,12 +88,18 @@ Iterate until `R_i` converges. If `R_i ≤ D_i` (deadline), task i is schedulabl
 
 Priority inversion occurs when a high-priority task is blocked by a low-priority task that holds a needed resource, while a medium-priority task runs freely.
 
-```
-Timeline:
-t0: Low-priority task L takes mutex M
-t1: High-priority task H arrives, needs mutex M → BLOCKED
-t2: Medium-priority task M arrives, preempts L
-    → H is blocked behind M, which doesn't even need the resource!
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L as Low-Priority Task (L)
+    participant M as Mutex (M)
+    participant H as High-Priority Task (H)
+    participant Med as Medium-Priority Task (Med)
+
+    L->>M: t0: Acquires mutex M
+    H->>M: t1: Arrives and requests M → BLOCKED waiting on L!
+    Med->>L: t2: Arrives and preempts L
+    Note over H,Med: H stays blocked behind Med,<br/>which doesn't even need mutex M!
 ```
 
 This exact scenario caused the Mars Pathfinder watchdog resets in 1997.

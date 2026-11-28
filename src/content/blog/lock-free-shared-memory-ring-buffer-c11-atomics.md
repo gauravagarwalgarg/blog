@@ -17,12 +17,11 @@ For 99% of software systems, these tools are more than adequate.
 
 In high-frequency algorithmic trading (HFT), real-time audio signal processing (JACK, PipeWire), autonomous robotics (ROS 2), or high-throughput telemetry logging, however, standard IPC mechanisms hit an architectural wall:
 
-```text
-Standard Socket / Pipe IPC Data Flow:
-[ Producer User Space ] ---> memcpy() ---> [ Kernel Socket Buffer ]
-                                                  | (Context Switch / Syscall)
-                                                  v
-[ Consumer User Space ] <--- memcpy() <--- [ Kernel Socket Buffer ]
+```mermaid
+graph LR
+    Prod["Producer User Space"] -->|"memcpy()"| K1["Kernel Socket Buffer"]
+    K1 -->|"Context Switch / Syscall"| K2["Kernel Socket Buffer"]
+    K2 -->|"memcpy()"| Cons["Consumer User Space"]
 ```
 
 Every message sent across a pipe or socket incurs:
@@ -154,12 +153,11 @@ struct naive_shared_ring {
 ```
 
 Look at where `head` and `tail` live in physical memory:
-```text
-Memory Offset:  0x00                 0x08                 0x40 (64 Bytes)
-                +--------------------+--------------------+--------------------+
-Cache Line 0:   |    head (8 B)      |    tail (8 B)      | Buffer data...     |
-                +--------------------+--------------------+--------------------+
-```
+| Memory Offset | Cache Line 0 Field | Size | Contention Risk |
+| :--- | :--- | :--- | :--- |
+| `0x00` | `head` | 8 Bytes | Updated by Consumer (Core 1) |
+| `0x08` | `tail` | 8 Bytes | Updated by Producer (Core 0) |
+| `0x10` – `0x3F` | `buffer[...]` | 48 Bytes | Shares the same 64-byte cache line! |
 
 `head` (updated by the Consumer on Core 1) and `tail` (updated by the Producer on Core 0) **sit inside the exact same 64-byte cache line!**
 
@@ -168,11 +166,10 @@ This triggers the performance catastrophe known as **False Sharing**:
 2. Consumer writes to `head`. Core 1 invalidates Core 0's entire cache line.
 3. The CPU cores spend more time bouncing that single cache line back and forth across the silicon die (**cache line ping-pong**) than executing your program!
 
-```text
-Cache Line Bouncing (False Sharing):
-Core 0 (Producer): [ Write tail ] ---> Invalidates Line in Core 1! ---> [ Stalls ]
-                                                                             ^
-Core 1 (Consumer): [ Stalls ]    <--- Invalidates Line in Core 0! <--- [ Write head ]
+```mermaid
+graph LR
+    C0["Core 0 (Producer)<br/>Writes tail"] -->|"Invalidates Cache Line in Core 1"| Stall1["Core 1 Stalls"]
+    C1["Core 1 (Consumer)<br/>Writes head"] -->|"Invalidates Cache Line in Core 0"| Stall0["Core 0 Stalls"]
 ```
 
 ### The Fix: Cache Line Alignment (`alignas(64)`)
@@ -307,10 +304,16 @@ When you call `mmap()` to map a 100MB shared memory region, the Linux kernel doe
 
 The physical RAM frames are allocated **on-demand** when each page is first touched.
 
-```text
-Lazy mmap (The Latency Spike):
-Producer writes to Slot 0   ---> Physical Page 0 allocated (Page Fault: 2 us spike!)
-Producer writes to Slot 500 ---> Physical Page 1 allocated (Page Fault: 2 us spike!)
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Producer as Producer Thread
+    participant Kernel as Linux Kernel VMM
+
+    Producer->>Kernel: Write to Slot 0 (unmapped page)
+    Kernel-->>Producer: Minor Page Fault → Allocates Physical Page 0 (2 µs spike!)
+    Producer->>Kernel: Write to Slot 500 (unmapped page)
+    Kernel-->>Producer: Minor Page Fault → Allocates Physical Page 1 (2 µs spike!)
 ```
 
 The first time your high-performance producer writes into a new 4KB page, the CPU encounters a **Minor Page Fault**. The hardware traps into the Linux kernel (`do_page_fault`), allocates a physical page, zeroes it, updates the hardware page tables, flushes the TLB, and returns to user space. 

@@ -110,8 +110,12 @@ Almost never. But legitimate use cases:
 
 ## The Hierarchy
 
+```mermaid
+graph LR
+    Type["type"] --> Meta["metaclass"] --> Cls["class"] --> Inst["instance"]
 ```
-type → metaclass → class → instance
+
+```python
 type("MyClass", (Base,), {"method": fn}) == class MyClass(Base): ...
 ```
 

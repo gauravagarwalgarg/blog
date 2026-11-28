@@ -102,10 +102,11 @@ const readingTime = Math.max(1, Math.ceil(words / 200));
         theme: isLight ? 'base' : 'dark',
         securityLevel: 'loose',
         fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
-        flowchart: { useMaxWidth: true, htmlLabels: true },
-        sequence: { useMaxWidth: true },
-        gantt: { useMaxWidth: true },
-        state: { useMaxWidth: true },
+        fontSize: 16,
+        flowchart: { useMaxWidth: false, htmlLabels: true, nodeSpacing: 36, rankSpacing: 44, padding: 14 },
+        sequence: { useMaxWidth: false, actorMargin: 45, messageMargin: 35, boxMargin: 10 },
+        gantt: { useMaxWidth: false },
+        state: { useMaxWidth: false },
         themeVariables: isLight
           ? {
               darkMode: false,
@@ -150,12 +151,32 @@ const readingTime = Math.max(1, Math.ceil(words / 200));
           : {
               darkMode: true,
               background: '#0d1117',
-              primaryColor: '#10b981',
-              primaryTextColor: '#f3f4f6',
-              primaryBorderColor: '#059669',
-              lineColor: '#6ee7b7',
-              secondaryColor: '#1f2937',
+              primaryColor: '#064e3b',
+              primaryTextColor: '#ecfdf5',
+              primaryBorderColor: '#10b981',
+              lineColor: '#34d399',
+              secondaryColor: '#1e293b',
+              secondaryTextColor: '#e2e8f0',
+              secondaryBorderColor: '#475569',
               tertiaryColor: '#111827',
+              tertiaryTextColor: '#e2e8f0',
+              tertiaryBorderColor: '#334155',
+              mainBkg: '#064e3b',
+              nodeBorder: '#10b981',
+              clusterBkg: '#111827',
+              clusterBorder: '#334155',
+              titleColor: '#f8fafc',
+              textColor: '#e2e8f0',
+              edgeLabelBackground: '#0f172a',
+              actorBkg: '#064e3b',
+              actorBorder: '#10b981',
+              actorTextColor: '#ecfdf5',
+              actorLineColor: '#64748b',
+              signalColor: '#cbd5e1',
+              signalTextColor: '#f1f5f9',
+              noteBkgColor: '#422006',
+              noteBorderColor: '#f59e0b',
+              noteTextColor: '#fef3c7',
             },
       });
     };
@@ -172,12 +193,40 @@ const readingTime = Math.max(1, Math.ceil(words / 200));
         }
       }
 
+      const canvas = svg.closest('.diagram-scroll-canvas');
+      const availWidth = Math.max((canvas?.clientWidth || 688) - 32, 280);
+      const wrapper = svg.closest('.diagram-wrapper');
+      const hintEl = wrapper?.querySelector('.diagram-hint');
+
       if (vb && vb.width > 0 && vb.height > 0) {
         svg.removeAttribute('height');
+        svg.removeAttribute('width');
         svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-        svg.style.width = '100%';
-        svg.style.maxWidth = `min(100%, ${Math.ceil(vb.width)}px)`;
-        svg.style.height = 'auto';
+
+        // Keep Mermaid text close to article body size (~13-16px).
+        // Never crush wide diagrams below 0.78x scale; let wide ones scroll horizontally instead.
+        const minScale = 0.78;
+        const maxComfortableWidth = availWidth / minScale;
+
+        if (vb.width <= availWidth) {
+          const targetW = Math.min(availWidth, Math.round(vb.width * 1.05));
+          svg.style.width = `${targetW}px`;
+          svg.style.maxWidth = '100%';
+          svg.style.height = 'auto';
+          if (hintEl) hintEl.textContent = 'Click diagram to zoom';
+        } else if (vb.width <= maxComfortableWidth) {
+          svg.style.width = '100%';
+          svg.style.maxWidth = `${availWidth}px`;
+          svg.style.height = 'auto';
+          if (hintEl) hintEl.textContent = 'Click diagram to zoom';
+        } else {
+          const readableW = Math.round(vb.width * 0.82);
+          svg.style.width = `${readableW}px`;
+          svg.style.minWidth = `${readableW}px`;
+          svg.style.maxWidth = 'none';
+          svg.style.height = 'auto';
+          if (hintEl) hintEl.textContent = 'Scroll or click diagram to zoom';
+        }
       } else {
         svg.style.maxWidth = '100%';
         svg.style.height = 'auto';
@@ -260,7 +309,7 @@ const readingTime = Math.max(1, Math.ceil(words / 200));
       // Bind zoom triggers dynamically so theme re-renders stay wired
       document.querySelectorAll('.diagram-wrapper').forEach((wrapper) => {
         const zoomBtn = wrapper.querySelector('.diagram-zoom-btn');
-        const scrollCanvas = wrapper.querySelector('.diagram-scroll-canvas');
+        const mermaidEl = wrapper.querySelector('.mermaid');
 
         const triggerZoom = () => {
           const currentSvg = wrapper.querySelector('.mermaid svg');
@@ -274,7 +323,8 @@ const readingTime = Math.max(1, Math.ceil(words / 200));
           triggerZoom();
         });
 
-        scrollCanvas?.addEventListener('click', () => {
+        mermaidEl?.addEventListener('click', (e) => {
+          e.stopPropagation();
           triggerZoom();
         });
       });
@@ -455,23 +505,22 @@ const readingTime = Math.max(1, Math.ceil(words / 200));
   :global(.diagram-scroll-canvas) {
     position: relative;
     padding: 1.5rem 1rem;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    cursor: zoom-in;
+    overflow-x: auto;
+    overflow-y: hidden;
+    display: block;
+    -webkit-overflow-scrolling: touch;
   }
   :global(.mermaid) {
     display: flex;
     justify-content: center;
-    width: 100%;
-    max-width: 100%;
+    align-items: center;
+    min-width: 100%;
+    width: max-content;
     margin: 0 auto;
     text-align: center;
+    cursor: zoom-in;
   }
   :global(.mermaid svg) {
-    max-width: 100%;
     height: auto;
     display: block;
     margin: 0 auto;

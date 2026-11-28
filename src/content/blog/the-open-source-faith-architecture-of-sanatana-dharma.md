@@ -18,28 +18,13 @@ On the other side stands the **open-source architecture**: there is no solitary 
 
 Translate this structural polarity from computing into the history of comparative religion, and you uncover the deepest, most radical difference between the Abrahamic creeds and the Indic spiritual continuum: **Sanātana Dharma is humanity’s original, self-correcting, open-source epistemic architecture.**
 
-```
-+----------------------------------------------------------------------------------------+
-| COMPARATIVE METAPHYSICAL ARCHITECTURE                                                  |
-+===========================+==============================+=============================+
-| Structural Dimension      | Closed-Source Creed          | Open-Source Dharma          |
-+---------------------------+------------------------------+-----------------------------+
-| Origin & Authorship       | Single historical founder;   | Apauruṣeya (Authorless);    |
-|                           | exclusive revelation.        | discovered cosmic laws.     |
-+---------------------------+------------------------------+-----------------------------+
-| Epistemic Validation      | Credo (Blind belief in an    | Anubhava (Direct empirical  |
-|                           | unchallengeable dogma).      | experiential realization).  |
-+---------------------------+------------------------------+-----------------------------+
-| Governance Model          | Central Vatican/Caliphate;   | Polycentric, distributed    |
-|                           | apostolic hierarchy.         | community of practitioners. |
-+---------------------------+------------------------------+-----------------------------+
-| Response to Dissent       | Heresy, apostasy, excom-     | Śāstrārtha (Peer-reviewed   |
-|                           | munication, holy war.        | public dialectical debate). |
-+---------------------------+------------------------------+-----------------------------+
-| Modular Extensibility     | Locked canon; scriptural     | Forkable Sampradāyas;       |
-|                           | literalism; closed book.     | Smṛti deprecation protocols.|
-+---------------------------+------------------------------+-----------------------------+
-```
+| Structural Dimension | Closed-Source Creed | Open-Source Dharma |
+| :--- | :--- | :--- |
+| **Origin & Authorship** | Single historical founder; exclusive revelation. | *Apauruṣeya* (Authorless); discovered cosmic laws. |
+| **Epistemic Validation** | *Credo* (Blind belief in an unchallengeable dogma). | *Anubhava* (Direct empirical experiential realization). |
+| **Governance Model** | Central Vatican / Caliphate; apostolic hierarchy. | Polycentric, distributed community of practitioners. |
+| **Response to Dissent** | Heresy, apostasy, excommunication, holy war. | *Śāstrārtha* (Peer-reviewed public dialectical debate). |
+| **Modular Extensibility** | Locked canon; scriptural literalism; closed book. | Forkable *Sampradāyas*; *Smṛti* deprecation protocols. |
 
 A closed-source creed relies on linear historical revelation: an omnipotent creator reveals a final, unalterable text to an exclusive prophet at a single point in spacetime. Salvation is binary: allegiance to the proprietary developer guarantees eternal paradise; running foreign spiritual software guarantees eternal damnation. 
 
@@ -92,7 +77,7 @@ graph TB
         Vedanta["Vedānta (Metaphysics of Non-Duality)<br/>Founders: Bādarāyaṇa, Śaṅkara, Rāmānuja"]
     end
 
-    subgraph Heterodox["Aconversation with Heterodox Schools (Nāstika)"]
+    subgraph Heterodox["Conversation with Heterodox Schools (Nāstika)"]
         Carvaka["Cārvāka / Lokāyata (Empirical Materialism & Skepticism)"]
         Bauddha["Bauddha (Phenomenological Impermanence / Śūnyatā)"]
         Jaina["Jaina (Epistemic Relativity / Anekāntavāda)"]
@@ -141,15 +126,14 @@ Why? Because Indic philosophers understood an essential computational law: **If 
 ### The Engine of Validation: The Pramāṇa System
 This epistemic rigor was anchored in the **Pramāṇa** system the formal taxonomy of valid means of acquiring knowledge:
 
-```
-  [ THE HIERARCHY OF EPISTEMIC PROOF (PRAMĀṆAS) ]
-  1. Pratyakṣa (Direct Sensory Perception / Contemplative Observation)
-  2. Anumāna   (Logical Deductive & Inductive Inference)
-  3. Upamāna   (Analogy, Comparison, and Pattern Recognition)
-  4. Arthāpatti (Postulation / Derivation from Contextual Circumstance)
-  5. Anupalabdhi (Non-perception / Negative Cognitive Verification)
-  6. Śabda     (Verbal Testimony of Proven, Verified Experts)
-```
+| Rank | Pramāṇa | Epistemic Mechanism |
+| :--- | :--- | :--- |
+| **1** | **Pratyakṣa** | Direct sensory perception & contemplative observation |
+| **2** | **Anumāna** | Logical deductive & inductive inference |
+| **3** | **Upamāna** | Analogy, comparison, and pattern recognition |
+| **4** | **Arthāpatti** | Postulation & derivation from contextual circumstance |
+| **5** | **Anupalabdhi** | Non-perception / negative cognitive verification |
+| **6** | **Śabda** | Verbal testimony of proven, verified experts |
 
 No Guru, no King, and no scripture was immune to the *Pramāṇas*. If an assertion violated direct sensory perception (*Pratyakṣa*) or contradicted sound deductive logic (*Anumāna*), it could not claim the status of truth, no matter how many ancient names were stamped on it.
 
@@ -165,22 +149,19 @@ Society changes; technology advances; ethical sensibilities expand. If the holy 
 
 Sanātana Dharma solved this software engineering problem thousands of years ago by decoupling the operating system into two distinct architectural tiers: **Śruti** and **Smṛti**.
 
-```
-+-------------------------------------------------------------------------------+
-| THE INDIC SOFTWARE STACK: DECOUPLED PERSISTENCE LAYERS                        |
-+-------------------------------------------------------------------------------+
-  APPLICATION TIER (The Smṛtis: User-Space Applications)
-  - Social laws, civil governance, cultural rituals, dietary rules
-  - Calibrated strictly to Deśa-Kāla-Pātra (Space, Time, Context)
-  - EXPLICITLY DEPRECATED & REWRITTEN across Yugas
-  - Examples: Manu Smṛti, Yājñavalkya Smṛti, Parāśara Smṛti
-  -----------------------------------------------------------------------------
-  KERNEL TIER (The Śrutis: Core Operating System)
-  - Fundamental, authorless cosmic truths (Apauruṣeya)
-  - The nature of Consciousness, Brahman, Atman, Karma, Mokṣa
-  - IMMUTABLE, invariant physical & metaphysical laws
-  - Examples: The Ṛg, Sāma, Yajur, Atharva Vedas; The Principal Upanishads
-+-------------------------------------------------------------------------------+
+```mermaid
+graph TB
+    subgraph AppTier["APPLICATION TIER — The Smṛtis (Mutable User-Space Code)"]
+        direction TB
+        SmritiDesc["• Social laws, civil governance, rituals, dietary rules<br/>• Calibrated strictly to Deśa-Kāla-Pātra (Space, Time, Context)<br/>• Explicitly deprecated & rewritten across Yugas<br/>• Examples: Manu Smṛti, Yājñavalkya Smṛti, Parāśara Smṛti"]
+    end
+
+    subgraph KernelTier["KERNEL TIER — The Śrutis (Immutable Core OS)"]
+        direction TB
+        SrutiDesc["• Fundamental, authorless cosmic truths (Apauruṣeya)<br/>• Consciousness, Brahman, Ātman, Karma, Mokṣa<br/>• Invariant physical & metaphysical laws<br/>• Examples: Ṛg, Sāma, Yajur, Atharva Vedas; Principal Upanishads"]
+    end
+
+    AppTier -->|"Anchored in & validated by"| KernelTier
 ```
 
 ### The Invariable Kernel (*Śruti*) vs. The Mutable Driver (*Smṛti*)
@@ -283,18 +264,18 @@ This reality is governed by the doctrine of **Adhikāra** (individual readiness 
 
 The Indic architecture solved this through the revolutionary concept of the **Iṣṭa-Devatā** (The Chosen Form of the Divine).
 
-```
-                    [ NIRGUṆA BRAHMAN ] - The Transcendent Substrate
-                                 |
-                 (Filtered through Human Perception)
-                                 v
-                    [ SAGUṆA BRAHMAN / ĪŚVARA ]
-       +-------------------------+-------------------------+
-       |                         |                         |
-       v                         v                         v
-   [ ŚIVA ]                  [ VIṢṆU ]                 [ DEVĪ ]
-Cosmic Dissolution,       Preservation, Grace,      Primal Dynamic Energy,
-Ascetic Meditation         Avataric Descent          Fierce Compassion
+```mermaid
+graph TB
+    Nirguna["NIRGUṆA BRAHMAN<br/>(The Transcendent Formless Substrate)"]
+    Saguna["SAGUṆA BRAHMAN / ĪŚVARA<br/>(Divine with Form & Attributes)"]
+    Shiva["ŚIVA<br/>Cosmic Dissolution,<br/>Ascetic Meditation"]
+    Vishnu["VIṢṆU<br/>Preservation, Grace,<br/>Avataric Descent"]
+    Devi["DEVĪ<br/>Primal Dynamic Energy,<br/>Fierce Compassion"]
+
+    Nirguna -->|"Filtered through Human Perception"| Saguna
+    Saguna --> Shiva
+    Saguna --> Vishnu
+    Saguna --> Devi
 ```
 
 Because the Supreme Reality (*Nirguṇa Brahman*) is formless, infinite, and beyond mental categories, it projects itself into the human consciousness as **Saguṇa Brahman** the Divine endowed with forms, qualities, and relationships.
@@ -346,34 +327,38 @@ This software engineering workflow maps with mathematical precision to the emerg
 ```mermaid
 graph TD
     subgraph Master["The Indic Master Repository (Sanātana Dharma)"]
+        direction TB
         Veda["Vedic Cosmology & Experiential Yoga"]
         Dharma["The Axiom of Dharma & Karma"]
         Atman["The Metaphysics of Ātman & Brahman"]
     end
 
     subgraph Fork1["The Bauddha Fork (c. 500 BCE)"]
+        direction TB
         Buddha["Gautama Buddha"]
-        B_Change["Deprecates: Vedic Ritual Authority & Permanent Self (Anattā)"]
-        B_Optimize["Optimizes: Phenomenological Mindfulness, Radical Compassion (Karuṇā)"]
+        B_Change["Deprecates: Vedic Ritual Authority<br/>& Permanent Self (Anattā)"]
+        B_Optimize["Optimizes: Phenomenological Mindfulness,<br/>Radical Compassion (Karuṇā)"]
     end
 
     subgraph Fork2["The Jaina Fork (Ancient / Mahāvīra)"]
+        direction TB
         Jina["Bhagwān Mahāvīra & Tīrthaṅkaras"]
-        J_Optimize["Optimizes: Absolute Ahiṃsā, Anekāntavāda (Epistemic Pluralism)"]
+        J_Optimize["Optimizes: Absolute Ahiṃsā,<br/>Anekāntavāda (Epistemic Pluralism)"]
     end
 
     subgraph Fork3["The Khālsā Fork (1699 CE)"]
+        direction TB
         Sikh["Guru Gobind Singh & Guru Granth Sahib"]
-        S_Optimize["Optimizes: Sant-Sipāhī (Saint-Soldier), Casteless Martial Defense"]
+        S_Optimize["Optimizes: Sant-Sipāhī (Saint-Soldier),<br/>Casteless Martial Defense"]
     end
 
-    Master ==>|git checkout -b buddhism| Fork1
-    Master ==>|git checkout -b jainism| Fork2
-    Master ==>|git checkout -b sikhism| Fork3
+    Master ==>|"git checkout -b buddhism"| Fork1
+    Master ==>|"git checkout -b jainism"| Fork2
+    Master ==>|"git checkout -b sikhism"| Fork3
 
-    Fork1 -.->|Merged back: Ahimsa, monasticism, Buddha in Dashavatara| Master
-    Fork2 -.->|"Merged back: Vegetarianism, non-absolutism (Syādvāda)"| Master
-    Fork3 -.->|Shared substrate: Bhakti hymns, Rama/Govinda in Gurbani| Master
+    Fork1 -.->|"Merged back: Ahimsa, monasticism,<br/>Buddha in Dashavatara"| Master
+    Fork2 -.->|"Merged back: Vegetarianism,<br/>non-absolutism (Syādvāda)"| Master
+    Fork3 -.->|"Shared substrate: Bhakti hymns,<br/>Rama/Govinda in Gurbani"| Master
 ```
 
 ### The Buddhist Branch

@@ -41,6 +41,7 @@ The single most common architectural failure in modern "Zero-Trust" implementati
 ```mermaid
 graph TB
     subgraph CastleMoat["Legacy Castle-and-Moat (Perimeter Security)"]
+        direction TB
         Attacker1["Remote User / Attacker"]
         VPN["Corporate VPN Gateway / DMZ"]
         Subnet["Internal Flat Network (10.0.0.0/8)"]
@@ -55,6 +56,7 @@ graph TB
     end
 
     subgraph NaiveZeroTrust["The 'mTLS-Only' Mirage (Service-to-Service Only)"]
+        direction TB
         ServiceA2["Service A (Cart Pod)"]
         EnvoyA["Envoy Sidecar (SPIFFE ID: cart.prod)"]
         EnvoyB["Envoy Sidecar (SPIFFE ID: billing.prod)"]
@@ -104,30 +106,19 @@ In our analysis of [the Model Context Protocol and AI agent interfaces](/posts/m
 
 An authority is "ambient" if it is implicitly granted to a process merely because of where it sits or what credentials it permanently holds, rather than being explicitly bound to a specific, scoped user intent.
 
-```
-[ End-User Alice ]
-      |
-      | 1. POST /order/checkout (Bearer Token: Alice)
-      v
-+-----------------------------------------------------------+
-| Frontend API Gateway                                      |
-+-----------------------------------------------------------+
-      |
-      | 2. gRPC Internal Call (Strip Alice's Token!)
-      |    Authenticated via Service-Level mTLS (SPIFFE)
-      v
-+-----------------------------------------------------------+
-| Order Service                                             |
-+-----------------------------------------------------------+
-      |
-      | 3. POST /accounts/charge
-      |    Payload: { "account_id": "BOB_12345", "amount": 1000 }
-      |    Identity: spiffe://.../order-service (Service Account)
-      v
-+-----------------------------------------------------------+
-| Payment Service                                           |
-| "I trust Order Service, so I will debit Bob's account!"   |
-+-----------------------------------------------------------+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Alice as End-User Alice
+    participant GW as Frontend API Gateway
+    participant Order as Order Service
+    participant Pay as Payment Service
+
+    Alice->>GW: POST /order/checkout (Bearer Token: Alice)
+    GW->>Order: gRPC Internal Call (Strips Alice's Token!)
+    Note right of GW: Authenticated only via Service-Level mTLS (SPIFFE)
+    Order->>Pay: POST /accounts/charge {account_id: "BOB_12345", amount: 1000}
+    Note right of Pay: Identity: spiffe://.../order-service<br/>"I trust Order Service, so I debit Bob's account!"
 ```
 
 Look closely at step 2 and step 3:
@@ -239,17 +230,21 @@ The vendor narrative promises that Zero-Trust is frictionless.
 
 Systems engineers who actually manage production Kubernetes clusters know that inserting two sidecar proxies, two TLS terminations, cryptographic token validations, and policy evaluations into every network hop carries a brutal tax on CPU and **tail latency (p99)**.
 
-```
-Traditional Request:
-Client ----------------------> Service B (Kernel TCP Stack)
-Latency: ~0.8ms
+```mermaid
+graph TB
+    subgraph Trad["Traditional Request (~0.8ms)"]
+        direction TB
+        C1["Client"] -->|"Kernel TCP Stack"| S1["Service B"]
+    end
 
-Service Mesh / Zero-Trust Request:
-Client -> [Envoy A] ==(mTLS)==> [Envoy B] -> Service B
-           |                     |
-           v                     v
-      [Local OPA]           [Local OPA]
-Latency: ~3.2ms (4x Latency Inflation!)
+    subgraph Mesh["Service Mesh / Zero-Trust Request (~3.2ms — 4x Latency)"]
+        direction TB
+        C2["Client"] --> EA["Envoy A"]
+        EA ==|"mTLS"|==> EB["Envoy B"]
+        EB --> S2["Service B"]
+        EA --> OPA1["Local OPA"]
+        EB --> OPA2["Local OPA"]
+    end
 ```
 
 ### 1. The Context-Switching Cascade

@@ -50,23 +50,13 @@ The English word **port** originates from the Latin *portus*, meaning a harbor, 
 
 Computer science borrowed this maritime metaphor twice, creating a permanent linguistic confusion:
 
-```
-                                  +--------------------------------------------------+
-                                  |                 THE TWO "PORTS"                  |
-                                  +--------------------------------------------------+
-                                           /                                \
-                                          /                                  \
-                                         v                                    v
-                 +-------------------------------+            +-------------------------------+
-                 |         PHYSICAL PORT         |            |         SOFTWARE PORT         |
-                 +-------------------------------+            +-------------------------------+
-                 | • Material hardware socket    |            | • Abstract 16-bit integer     |
-                 | • Copper pins, optical lenses |            | • Lives in TCP/UDP headers    |
-                 | • Examples: USB-C, HDMI, RJ45 |            | • Examples: 80, 443, 8080     |
-                 | • Visible to your eyes        |            | • Visible only to the OS      |
-                 | • Connects wires to chips     |            | • Connects packets to code    |
-                 +-------------------------------+            +-------------------------------+
-```
+| Dimension | Physical Port | Software Port |
+| :--- | :--- | :--- |
+| **Nature** | Material hardware socket | Abstract 16-bit integer |
+| **Where it lives** | Copper pins, optical lenses | TCP/UDP packet headers |
+| **Examples** | USB-C, HDMI, RJ45 | `80`, `443`, `8080` |
+| **Visibility** | Visible to your eyes | Visible only to the OS |
+| **Role** | Connects wires to chips | Connects packets to code |
 
 When you plug a network cable into your laptop, you are plugging into a **Physical Port** (the 8P8C modular connector of an Ethernet interface). That connector links physical copper wires to your computer's **Network Interface Card (NIC)**. The NIC converts physical electromagnetic fluctuations into digital raw bits (`0`s and `1`s).
 
@@ -128,12 +118,11 @@ An IP address gets a packet to the **machine**. A port number gets a packet to t
 
 When you type `http://localhost:8080` into your web browser, your computer executes a sequence of operations that can be dissected into three distinct tokens:
 
-```
-       http   ://   localhost   :   8080
-       |---|        |-------|       |--|
-     Scheme           Host          Port
-   (Protocol)       (Address)     (Process)
-```
+| Token | Value | Role |
+| :--- | :--- | :--- |
+| **Scheme** | `http://` | Protocol |
+| **Host** | `localhost` | Address |
+| **Port** | `:8080` | Target Process |
 
 Let us dissect each element from right to left.
 
@@ -194,34 +183,21 @@ The answer is baked directly into the foundational RFC documents written by the 
 
 To understand why, we must inspect the physical anatomy of a packet as it travels across the wire:
 
-```
-+-----------------------------------------------------------------------------------+
-|                           ETHERNET FRAME (Data Link Layer)                        |
-|  [Destination MAC: 6 Bytes]  [Source MAC: 6 Bytes]  [EtherType: 0x0800 (IPv4)]    |
-+-----------------------------------------------------------------------------------+
-       |
-       v
-+-----------------------------------------------------------------------------------+
-|                              IP PACKET (Network Layer)                            |
-|  [Version/IHL] [TTL] [Protocol: 6 (TCP)] [Source IP: 4 Bytes] [Dest IP: 4 Bytes]  |
-+-----------------------------------------------------------------------------------+
-       |
-       v
-+-----------------------------------------------------------------------------------+
-|                             TCP SEGMENT (Transport Layer)                         |
-|  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+                |
-|  |    SOURCE PORT (16 Bits)      |   DESTINATION PORT (16 Bits)  |  <-- THE PORTS |
-|  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+                |
-|  |                        Sequence Number (32 Bits)              |                |
-|  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+                |
-|  |                    Acknowledgment Number (32 Bits)            |                |
-|  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+                |
-|  | Data Offset | Flags (SYN,ACK) |          Window Size          |                |
-|  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+                |
-|  |                     APPLICATION PAYLOAD DATA                  |                |
-|  |                  (e.g., "GET /index.html HTTP/1.1")           |                |
-|  +---------------------------------------------------------------+                |
-+-----------------------------------------------------------------------------------+
+```mermaid
+graph TB
+    L2["<b>ETHERNET FRAME (Data Link Layer)</b><br/>Dest MAC (6B) | Src MAC (6B) | EtherType: 0x0800 (IPv4)"]
+    L3["<b>IP PACKET (Network Layer)</b><br/>Version/IHL | TTL | Protocol: 6 (TCP) | Src IP (4B) | Dest IP (4B)"]
+    subgraph L4["<b>TCP SEGMENT (Transport Layer)</b>"]
+        direction TB
+        Ports["<b>Source Port (16 bits) | Destination Port (16 bits)</b>"]
+        Seq["Sequence Number (32 bits)"]
+        Ack["Acknowledgment Number (32 bits)"]
+        Flags["Data Offset | Flags (SYN, ACK) | Window Size"]
+        Payload["Application Payload Data (e.g., GET /index.html HTTP/1.1)"]
+        Ports --- Seq --- Ack --- Flags --- Payload
+    end
+
+    L2 --> L3 --> L4
 ```
 
 Notice the very first 32 bits of the TCP segment header:
@@ -246,17 +222,11 @@ That is the entire secret. There are no physical constraints, no metaphysical la
 
 The Internet Assigned Numbers Authority (IANA) divides the 65,536 available ports into three standardized zones (codified in RFC 6335):
 
-```
-0                        1024                                       49152                 65535
-+--------------------------+------------------------------------------+---------------------+
-|   Well-Known / System    |             Registered Ports             | Dynamic / Ephemeral |
-|        (0 - 1023)        |             (1024 - 49151)               |   (49152 - 65535)   |
-+--------------------------+------------------------------------------+---------------------+
-| • Root/Admin required    | • User applications & databases          | • Assigned randomly |
-| • HTTP (80), HTTPS (443) | • Postgres (5432), Redis (6379)          |   by client OS for  |
-| • SSH (22), DNS (53)     | • Dev servers (3000, 8080, 8000)         |   outbound requests |
-+--------------------------+------------------------------------------+---------------------+
-```
+| Zone | Port Range | Privilege & Usage | Common Examples |
+| :--- | :--- | :--- | :--- |
+| **Well-Known / System** | `0 – 1023` | Root/Admin required; core internet protocols | HTTP (`80`), HTTPS (`443`), SSH (`22`), DNS (`53`) |
+| **Registered Ports** | `1024 – 49151` | User applications, databases, and dev servers | Postgres (`5432`), Redis (`6379`), Dev (`3000`, `8080`, `8000`) |
+| **Dynamic / Ephemeral** | `49152 – 65535` | Assigned randomly by client OS for outbound requests | Short-lived client browser sockets |
 
 ### 1. Well-Known Ports (`0 – 1023`)
 These are the foundational infrastructure highways of the global internet. Because early internet systems were multi-user mainframes where untrusted users had shell access, operating systems decreed that only the system administrator (`root`) could listen on these ports.
@@ -313,22 +283,21 @@ Does this audio belong to Zoom? Is it a snippet of the Spotify podcast? Is it an
 
 The operating system has no idea. Without ports, your computer would have to broadcast the packet to all four programs, causing audio distortion, security breaches, and software crashes. Or, worse, your computer could only run **one single network program at a time**.
 
-```
-WITHOUT PORTS (No Multiplexing):
-+-------------+
-| YouTube App | <---+
-+-------------+     |
-+-------------+     |--- Single Wi-Fi Wire ---> Incoming Packet: "Which app owns me?!"
-| Spotify App | <---+                          (Massive Confusion / Crash)
-+-------------+
+```mermaid
+graph TB
+    subgraph Without["WITHOUT PORTS (No Multiplexing)"]
+        direction TB
+        YT1["YouTube App"] --> Wire1["Single Wi-Fi Wire"]
+        SP1["Spotify App"] --> Wire1
+        Wire1 --> Crash["Incoming Packet: 'Which app owns me?!'<br/>(Confusion / Crash)"]
+    end
 
-WITH PORTS (Transport Layer Multiplexing):
-+-------------+
-| YouTube App | <--- Bound to Socket: Ephemeral Port 51001 <---+
-+-------------+                                                 |
-+-------------+                                                 |--- Demux by Port!
-| Spotify App | <--- Bound to Socket: Ephemeral Port 51002 <---+
-+-------------+
+    subgraph With["WITH PORTS (Transport Layer Multiplexing)"]
+        direction TB
+        Demux["Incoming Packets → Demux by Port"]
+        Demux -->|"Ephemeral Port 51001"| YT2["YouTube App"]
+        Demux -->|"Ephemeral Port 51002"| SP2["Spotify App"]
+    end
 ```
 
 Ports solve this fundamental challenge through **Multiplexing** and **Demultiplexing** (first formalized in computer networking by Vint Cerf and Robert Kahn in their landmark 1974 IEEE paper, *"A Protocol for Packet Network Intercommunication"*):
@@ -391,26 +360,13 @@ server.listen()
 
 Let us trace the machine-level sequence through the Linux kernel's networking subsystem:
 
-```
-[ User Space Application ]
-           |
-           | sys_socket()
-           v
-[ Allocate struct socket & struct sock ]
-           |
-           | sys_bind(addr, port=8080)
-           v
-[ Check inet_hashinfo: Is port 8080 free? ]
-      /                                 \
-     v (Occupied)                        v (Free)
-Return -EADDRINUSE               Register in listening hash table:
-("Address already in use")        listening_hash[hash(8080)] = sock
-                                         |
-                                         | sys_listen(backlog=128)
-                                         v
-                                 [ Allocate SYN Queue ]
-                                 [ Allocate Accept Queue ]
-                                 [ State = TCP_LISTEN ]
+```mermaid
+graph TD
+    App["User Space Application"] -->|"sys_socket()"| Alloc["Allocate struct socket & struct sock"]
+    Alloc -->|"sys_bind(addr, port=8080)"| Check{"Check inet_hashinfo:<br/>Is port 8080 free?"}
+    Check -->|"Occupied"| Err["Return -EADDRINUSE<br/>('Address already in use')"]
+    Check -->|"Free"| Reg["Register in listening hash table:<br/>listening_hash[hash(8080)] = sock"]
+    Reg -->|"sys_listen(backlog=128)"| Queues["Allocate SYN Queue & Accept Queue<br/>State = TCP_LISTEN"]
 ```
 
 ### 1. `sys_socket()`: Allocating the Socket

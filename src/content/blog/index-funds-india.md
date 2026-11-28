@@ -67,11 +67,11 @@ Indian mutual funds investing in US S&P 500 index funds:
 
 ### Recommended Allocation (Salaried Engineer)
 
-```
-Conservative: 70% Nifty 50 + 30% Nifty Next 50
-Balanced:     50% Nifty 50 + 25% Nifty Next 50 + 25% S&P 500
-Aggressive:   40% Nifty 50 + 30% Nifty Next 50 + 30% S&P 500
-```
+| Risk Profile | Nifty 50 | Nifty Next 50 | S&P 500 |
+| :--- | :--- | :--- | :--- |
+| **Conservative** | 70% | 30% | — |
+| **Balanced** | 50% | 25% | 25% |
+| **Aggressive** | 40% | 30% | 30% |
 
 ## SIP Math The Compounding Engine
 
@@ -122,17 +122,17 @@ Corpus at 12%: ₹6.05 Cr (vs ₹2.50 Cr without step-up)
 
 The expense ratio is deducted daily from NAV. It's invisible but devastating over time.
 
-```
-Impact of expense ratio on ₹50,000/month SIP over 25 years at 12% gross return:
+Impact of expense ratio on a **₹50,000/month SIP over 25 years** at 12% gross return:
 
-Expense 0.10%: Net return 11.90%, Corpus = ₹9.38 Cr
-Expense 0.50%: Net return 11.50%, Corpus = ₹8.73 Cr
-Expense 1.00%: Net return 11.00%, Corpus = ₹7.97 Cr
-Expense 1.50%: Net return 10.50%, Corpus = ₹7.28 Cr
-Expense 2.00%: Net return 10.00%, Corpus = ₹6.65 Cr
+| Expense Ratio | Net Return | Final Corpus |
+| :--- | :--- | :--- |
+| `0.10%` | `11.90%` | **₹9.38 Cr** |
+| `0.50%` | `11.50%` | ₹8.73 Cr |
+| `1.00%` | `11.00%` | ₹7.97 Cr |
+| `1.50%` | `10.50%` | ₹7.28 Cr |
+| `2.00%` | `10.00%` | ₹6.65 Cr |
 
-Difference (0.1% vs 2.0%): ₹2.73 Cr lost to fees
-```
+**Difference (0.10% vs 2.00%): ₹2.73 Cr lost to fees.**
 
 This is why direct plans matter and why index funds (0.05-0.20%) dominate active funds (1.0-2.0%) for long-term investors.
 
