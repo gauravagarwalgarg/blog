@@ -231,7 +231,7 @@ DO-333 (Formal Methods) is notable: if you can *prove* a property formally, you 
 | Tool qualification | Explicit (DO-330, TQL 1-5) | Less formalized |
 | Independence | Required at DAL A/B | Required at SIL 3/4 |
 | Certification body | FAA/EASA DER | Notified Body (TÜV, etc.) |
-| Typical cost (DAL A / SIL 4) | $2-10M for software | $1-5M for software |
+| Typical cost (DAL A / SIL 4) | \$2-10M for software | \$1-5M for software |
 
 ### Key Philosophical Difference
 

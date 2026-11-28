@@ -60,8 +60,8 @@ graph TB
         L2A2 --- L3A
     end
 
-    classDef xCore fill:#1e293b,stroke:#f59e0b,stroke-width:1px,color:#f8fafc;
-    classDef armCore fill:#0f172a,stroke:#38bdf8,stroke-width:1px,color:#f8fafc;
+    classDef xCore fill:#f59e0b,fill-opacity:0.08,stroke:#f59e0b,stroke-width:1px;
+    classDef armCore fill:#38bdf8,fill-opacity:0.08,stroke:#38bdf8,stroke-width:1px;
     class CoreX xCore;
     class CoreA1,CoreA2 armCore;
 ```
@@ -111,9 +111,9 @@ sequenceDiagram
     participant Bus as Interconnect & Memory
     participant Core1 as Core 1 (Consumer Thread)
 
-    Note over Core0,Core1: Target Logic: Core 0 writes payload Data=42, then sets Flag=1.<br/>Core 1 polls Flag; once Flag==1, it reads Data.
+    Note over Core0,Core1: Target Logic: Core 0 writes payload Data=42, then sets Flag=1.<br/>Core 1 polls Flag, once Flag==1, it reads Data.
 
-    rect rgb(15, 23, 42)
+    rect rgba(16, 185, 129, 0.12)
         Note over Core0,Core1: Scenario A: Under x86-64 (Total Store Order)
         Core0->>Bus: Store Data = 42
         Core0->>Bus: Store Flag = 1 (Hardware PRESERVES store order)
@@ -121,7 +121,7 @@ sequenceDiagram
         Core1->>Bus: Load Data (Guaranteed to observe 42)
     end
 
-    rect rgb(35, 10, 15)
+    rect rgba(239, 68, 68, 0.12)
         Note over Core0,Core1: Scenario B: Under AArch64 (Weakly Ordered - Missing Barriers)
         Core0->>Bus: Store Flag = 1 (Hardware reordered stores in buffer!)
         Bus->>Core1: Flag = 1 arrives early
@@ -224,7 +224,7 @@ Furthermore, custom high-performance allocators like `jemalloc` and `mimalloc` m
 <jemalloc>: Unsupported system page size (65536)
 ```
 
-To survive on modern ARM Linux, always verify your target environment with `getconf PAGE_SIZE`, and ensure any custom allocator is compiled with `--with-lg-page=16` ($2^{16} = 64	ext{ KB}$) so it dynamically adapts at runtime.
+To survive on modern ARM Linux, always verify your target environment with `getconf PAGE_SIZE`, and ensure any custom allocator is compiled with `--with-lg-page=16` ($2^{16} = 64\text{ KB}$) so it dynamically adapts at runtime.
 
 ## The Migration Minefield: C `char` Signedness and Binary ABIs
 

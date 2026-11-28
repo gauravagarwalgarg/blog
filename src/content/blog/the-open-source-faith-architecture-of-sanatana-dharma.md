@@ -372,7 +372,7 @@ graph TD
     Master ==>|git checkout -b sikhism| Fork3
 
     Fork1 -.->|Merged back: Ahimsa, monasticism, Buddha in Dashavatara| Master
-    Fork2 -.->|Merged back: Vegetarianism, non-absolutism (Syādvāda)| Master
+    Fork2 -.->|"Merged back: Vegetarianism, non-absolutism (Syādvāda)"| Master
     Fork3 -.->|Shared substrate: Bhakti hymns, Rama/Govinda in Gurbani| Master
 ```
 

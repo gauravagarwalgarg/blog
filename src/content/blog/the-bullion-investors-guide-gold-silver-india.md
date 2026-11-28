@@ -64,7 +64,7 @@ $$\text{Landed Cost (₹/10g)} = \left( \frac{\text{XAU/USD} \times \text{USD/IN
 $$\text{Final Retail Spot (₹/10g)} = \text{Landed Cost} \times (1 + \text{GST}) \pm \text{Local Basis Premium/Discount}$$
 
 Let us run the real numbers using baseline parameters:
-- **International Spot:** $\$2,650.00$ per troy ounce
+- **International Spot:** \$2,650.00 per troy ounce
 - **USD/INR Rate:** $₹84.15$
 - **Total Import Duty:** $6.0\%$ (5% Basic Customs Duty + 1% Agriculture Infrastructure and Development Cess)
 - **GST:** $3.0\%$
@@ -75,9 +75,9 @@ $$\text{Base Price per gram (INR)} = \$85.1995 \times ₹84.15 \approx ₹7,169.
 
 $$\text{Base 10g Price} = ₹71,695.40$$
 
-$$\text{Landed Price (with 6% duty)} = ₹71,695.40 \times 1.06 = ₹75,997.12$$
+$$\text{Landed Price (with 6\% duty)} = ₹71,695.40 \times 1.06 = ₹75,997.12$$
 
-$$\text{Retail Spot (with 3% GST)} = ₹75,997.12 \times 1.03 = ₹78,277.03 \text{ per 10 grams}$$
+$$\text{Retail Spot (with 3\% GST)} = ₹75,997.12 \times 1.03 = ₹78,277.03 \text{ per 10 grams}$$
 
 ### The July 2024 Tariff Shock: A Case Study in Policy Risk
 
@@ -85,7 +85,7 @@ Before the Union Budget of July 2024, India's effective import duty on gold was 
 
 Overnight, the landed cost equation contracted by $9\%$. 
 
-Even though international gold in London held steady at $\$2,400/\text{oz}$, domestic gold prices on the MCX plunged from $\approx ₹73,500/10\text{g}$ to $\approx ₹68,000/10\text{g}$ in a matter of hours. Investors who did not understand the tariff component of the formula were baffled by why their gold "crashed" during an international bull market.
+Even though international gold in London held steady at \$2,400/oz, domestic gold prices on the MCX plunged from $\approx ₹73,500/10\text{g}$ to $\approx ₹68,000/10\text{g}$ in a matter of hours. Investors who did not understand the tariff component of the formula were baffled by why their gold "crashed" during an international bull market.
 
 If you invest in gold in India, you are not just taking a position on international gold you are implicitly taking a position on Indian customs duty policy.
 
@@ -211,7 +211,7 @@ Many investors take comfort in the fact that SEBI regulations permit physical re
 
 What they fail to read in the Scheme Information Document (SID) is the **Minimum Creation Unit**:
 - For almost all Indian Gold ETFs, physical delivery requires a minimum redemption basket of **1,000 to 10,000 units**, which corresponds to **1 Kilogram of 995/999 gold**.
-- At current market prices, 1 kg of gold represents an outlay of **₹78,00,000 to ₹80,00,000+ ($7.8M to $8M INR)**.
+- At current market prices, 1 kg of gold represents an outlay of **₹78,00,000 to ₹80,00,000+ (\$7.8M to \$8M INR)**.
 
 If you have ₹5,00,000 or ₹20,00,000 invested in a Gold ETF, you are contractually prohibited from taking physical delivery. You are locked into mandatory cash settlement. In a currency crisis where you actually need physical gold, you will be handed depreciating fiat currency.
 

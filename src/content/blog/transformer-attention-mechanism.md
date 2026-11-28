@@ -100,8 +100,8 @@ graph TD
     
     FinalDotProd --> Output[Output <br> n × d_k]
     
-    style AttnWeights fill:#8E44AD,stroke:#9B59B6
-    style Output fill:#2C3E50,stroke:#34495E
+    style AttnWeights fill:#8E44AD,stroke:#9B59B6,color:#ffffff
+    style Output fill:#2C3E50,stroke:#34495E,color:#ffffff
 ```
 
 ### Why Scale by √d_k?

@@ -8,7 +8,7 @@ draft: false
 readingTime: '20 min'
 ---
 
-In distributed storage engines whether you are running Apache Kafka, etcd, CockroachDB, or a custom Raft-based consensus cluster there is one invariant rule that governs data safety:
+In distributed storage engines—whether you are running Apache Kafka, etcd, CockroachDB, or a custom Raft-based consensus cluster—there is one invariant rule that governs data safety:
 
 **A proposed log entry does not exist until a majority quorum of nodes has durably persisted it to non-volatile storage.**
 
@@ -104,7 +104,7 @@ Why not simply use standard buffered writes with periodic background flushing?
 
 ### The Modern Frontier: `io_uring` and `O_DIRECT`
 Introduced by Jens Axboe in Linux 5.1, **`io_uring`** fundamentally redesigns Linux storage I/O:
-- It establishes two lock-free circular ring buffers shared directly between user space and the kernel: the **Submission Queue (SQ)** and the **Completion Queue (CQ)** an architecture mirroring the lock-free shared-memory ring buffers we analyzed in our [guide on C11 atomics and memory barriers](/posts/lock-free-shared-memory-ring-buffer-c11-atomics).
+- It establishes two lock-free circular ring buffers shared directly between user space and the kernel: the **Submission Queue (SQ)** and the **Completion Queue (CQ)**—an architecture mirroring the lock-free shared-memory ring buffers we analyzed in our [guide on C11 atomics and memory barriers](/posts/lock-free-shared-memory-ring-buffer-c11-atomics).
 - **Zero System Calls in the Hot Path**: The application writes a Submission Queue Entry (SQE) into memory and, using kernel polling (`IORING_SETUP_SQPOLL`), the kernel automatically reaps requests without a single context switch!
 - **`O_DIRECT` (Direct I/O)**: Instructs the storage subsystem to bypass the Linux Page Cache entirely. The NVMe controller transfers data directly from user-space application memory to physical drive controller memory via DMA.
 

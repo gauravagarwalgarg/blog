@@ -73,7 +73,7 @@ graph TB
 
         OptRx -->|Fiber Channel / 40GbE| DMABuffers
         DMABuffers -->|Pinned Host Memory| GPUCluster
-        GPUCluster -->|Isotropic Voxel Matrix (HU)| DICOM
+        GPUCluster -->|"Isotropic Voxel Matrix (HU)"| DICOM
     end
 ```
 
@@ -179,7 +179,7 @@ sequenceDiagram
     UI->>Tube: Push Exposure Switch (Button Fired)
     Note over Tube: High-Voltage ramp to 120 kVp in <10 ms
     
-    rect rgb(30, 40, 60)
+    rect rgba(59, 130, 246, 0.12)
         Note over Tube,DAS: Active Scan Interval (3 to 5 seconds)
         loop Every 80 microseconds (~4,000 views/sec)
             Tube->>DAS: Pulsed X-Ray photons penetrate patient

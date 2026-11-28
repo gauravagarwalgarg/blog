@@ -54,10 +54,10 @@ graph LR
     y[y] --> LossFn
     LossFn -->|loss| Output((loss))
 
-    style Mul1 fill:#2C3E50,stroke:#34495E
-    style Add1 fill:#2C3E50,stroke:#34495E
-    style Sigmoid fill:#8E44AD,stroke:#9B59B6
-    style LossFn fill:#C0392B,stroke:#E74C3C
+    style Mul1 fill:#2C3E50,stroke:#34495E,color:#ffffff
+    style Add1 fill:#2C3E50,stroke:#34495E,color:#ffffff
+    style Sigmoid fill:#8E44AD,stroke:#9B59B6,color:#ffffff
+    style LossFn fill:#C0392B,stroke:#E74C3C,color:#ffffff
 ```
 
 **Backward (reverse topological order):**

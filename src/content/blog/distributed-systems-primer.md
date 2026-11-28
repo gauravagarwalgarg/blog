@@ -44,16 +44,16 @@ In practice, network partitions *always* happen. So you're really choosing betwe
 ```mermaid
 graph TD
     Client((Client)) --> LB[Load Balancer]
-    LB --> NodeA[Node A (Primary)]
-    LB --> NodeB[Node B (Replica)]
-    LB --> NodeC[Node C (Replica)]
+    LB --> NodeA["Node A (Primary)"]
+    LB --> NodeB["Node B (Replica)"]
+    LB --> NodeC["Node C (Replica)"]
     
     NodeA -.-x|Network Partition| NodeB
     NodeA -.-x|Network Partition| NodeC
     
-    style NodeA fill:#1E4D2B,stroke:#4CAF50
-    style NodeB fill:#4A1C1C,stroke:#F44336
-    style NodeC fill:#4A1C1C,stroke:#F44336
+    style NodeA fill:#1E4D2B,stroke:#4CAF50,color:#ffffff
+    style NodeB fill:#4A1C1C,stroke:#F44336,color:#ffffff
+    style NodeC fill:#4A1C1C,stroke:#F44336,color:#ffffff
 ```
 
 **The nuance nobody tells you**: CAP is a spectrum, not a binary choice. Most production systems are CP for some operations and AP for others. DynamoDB is AP for writes but offers strongly-consistent reads as an option. PostgreSQL with synchronous replication is CP but can be configured for async (AP-like) behavior.

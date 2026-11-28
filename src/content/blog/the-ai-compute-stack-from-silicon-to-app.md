@@ -237,14 +237,14 @@ sequenceDiagram
 
     Client->>Engine: Send Prompt (7 tokens: "Explain photosynthesis in one sentence")
     
-    rect rgb(35, 45, 60)
+    rect rgba(59, 130, 246, 0.12)
         Note over Engine,GPU: PHASE 1: PREFILL (Compute-Bound)
         Engine->>GPU: Parallel GEMM over all 7 prompt tokens simultaneously
         GPU->>GPU: Slices weights across Tensor Cores, populates initial KV Cache
         GPU-->>Engine: Emits First Token: "Photosynthesis" (Time to First Token: ~50ms)
     end
 
-    rect rgb(50, 35, 40)
+    rect rgba(239, 68, 68, 0.12)
         Note over Engine,GPU: PHASE 2: DECODE (Memory-Bandwidth-Bound)
         loop Token by Token Loop (Autoregressive Generation)
             Engine->>GPU: Input: Single Token ("Photosynthesis") + KV Cache

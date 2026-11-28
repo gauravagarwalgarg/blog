@@ -55,13 +55,13 @@ graph TB
     end
 
     subgraph TheEmergence["The Coalescence of Pure Śakti"]
-        Devas -->|Surrender Egos & Emit Radiant Energy (Tejas)| Fusion["Cosmic Confluence of Divine Rays"]
+        Devas -->|"Surrender Egos & Emit Radiant Energy (Tejas)"| Fusion["Cosmic Confluence of Divine Rays"]
         Fusion --> Durga["MĀ DURGĀ (The Invincible Goddess)<br/>Ten Arms, Riding the Lion of Courage"]
     end
 
     subgraph TheWarfare["The Nine Nights of Combat"]
-        Durga -->|Destroys Chanda & Munda (Covetousness & Cynicism)| Kali["Emergence of Kālī / Chāmuṇḍā"]
-        Durga -->|Annihilates Raktabīja (The Replicating Mind-Loops)| Blood["Vanquishing the Recursive Ego"]
+        Durga -->|"Destroys Chanda & Munda (Covetousness & Cynicism)"| Kali["Emergence of Kālī / Chāmuṇḍā"]
+        Durga -->|"Annihilates Raktabīja (The Replicating Mind-Loops)"| Blood["Vanquishing the Recursive Ego"]
         Durga -->|Beheads the Buffalo Form| Victory["VIJAYĀDAŚAMĪ: The Self Triumphant"]
     end
 ```

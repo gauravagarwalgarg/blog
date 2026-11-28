@@ -58,7 +58,7 @@ graph TB
         LSMWrite["Write Key 'X'"] -->|Sequential Append| WAL
         LSMWrite -->|Insert / Update| MemTable
         MemTable -->|Freeze when full| ImmMemTable
-        ImmMemTable -->|Sequential Flush (Zero Random Seeks)| SSTableL0
+        ImmMemTable -->|"Sequential Flush (Zero Random Seeks)"| SSTableL0
         SSTableL0 -->|Background Compaction Merger| SSTableL1
     end
 ```

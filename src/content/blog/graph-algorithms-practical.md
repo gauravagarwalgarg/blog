@@ -104,8 +104,8 @@ graph LR
     C -- 3 --> E((E))
     E -- 4 --> D
     
-    style A fill:#4CAF50,stroke:#388E3C
-    style D fill:#F44336,stroke:#D32F2F
+    style A fill:#4CAF50,stroke:#388E3C,color:#ffffff
+    style D fill:#F44336,stroke:#D32F2F,color:#ffffff
 ```
 
 ```python

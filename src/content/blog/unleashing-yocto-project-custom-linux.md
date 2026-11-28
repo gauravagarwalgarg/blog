@@ -60,10 +60,10 @@ graph TD
     App --> Core[meta / openembedded-core <br> Base OS Components]
     Core --> BSP[meta-imx / meta-raspberrypi <br> Board Support Package]
     
-    style Distro fill:#2C3E50,stroke:#34495E
-    style App fill:#8E44AD,stroke:#9B59B6
-    style Core fill:#2980B9,stroke:#2980B9
-    style BSP fill:#27AE60,stroke:#2ECC71
+    style Distro fill:#2C3E50,stroke:#34495E,color:#ffffff
+    style App fill:#8E44AD,stroke:#9B59B6,color:#ffffff
+    style Core fill:#2980B9,stroke:#2980B9,color:#ffffff
+    style BSP fill:#27AE60,stroke:#2ECC71,color:#ffffff
 ```
 
 If you start your project on an NXP i.MX8 and, two years later, supply chain issues force you to pivot to a Rockchip or TI Sitara part, your application layer (`meta-myapp`) and your distribution policy (`meta-mycompany`) do not change. You simply swap the underlying Board Support Package (BSP) layer. 

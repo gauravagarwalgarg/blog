@@ -337,7 +337,7 @@ SELECT deal_name, amount, client_name FROM deals;
 
 When the PostgreSQL or Oracle query planner parses the SQL string into an Abstract Syntax Tree (AST), the kernel's RLS rewriter automatically rewrites the execution plan:
 
-$$	ext{Executed Plan} = 	ext{Query} \land 	ext{Security Policy}$$
+$$\text{Executed Plan} = \text{Query} \land \text{Security Policy}$$
 
 ```sql
 -- The actual plan executed by the database kernel
@@ -445,7 +445,7 @@ Its task is reduced to what LLMs do best: **Language comprehension, entity extra
 | **Query Performance** | Unpredictable (Risk of 60-second table scans) | **Sub-10ms (Pre-indexed, constant-time execution)** |
 | **SQL Injection Risk** | High (Model generates dynamic string payloads) | **Zero (Strictly typed, parameterized inputs)** |
 | **Context Window Overhead** | Huge (Must inject hundreds of lines of DDL) | **Minimal (Only tool schema and arguments in context)** |
-| **Token Cost per Turn** | High ($0.05 – $0.20 in schema tokens) | **Low (< $0.005 per execution)** |
+| **Token Cost per Turn** | High (\$0.05 – \$0.20 in schema tokens) | **Low (< \$0.005 per execution)** |
 | **Auditing & Governance** | Opaque (Every query is unique and bespoke) | **Transparent (Logged against explicit report IDs)** |
 
 By shifting from ad-hoc SQL generation to vetted reports as tools, you transform an unpredictable security liability into a robust, high-performance analytical pipeline.
@@ -527,7 +527,7 @@ graph TB
         PrimaryOLTP[("Production Primary OLTP<br/>(Completely Isolated from Agent Traffic)")]
         
         PrimaryOLTP -->|WAL Physical Replication| StandbyReplica
-        ContextClipper <-->|Connection Pool (Read-Only User)| StandbyReplica
+        ContextClipper <-->|"Connection Pool (Read-Only User)"| StandbyReplica
     end
 ```
 

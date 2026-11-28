@@ -63,7 +63,9 @@ graph TB
         ServiceA2 --> EnvoyA
         EnvoyA == "mTLS Tunnel (Mutual Auth Validated)" ==> EnvoyB
         EnvoyB --> ServiceB2
-        Note over EnvoyA,EnvoyB: Transport is Encrypted & Authenticated.<br/>BUT: Does Service A have authority to charge User X's card?<br/>Envoy has zero visibility into user context!
+        ContextGap["Blind Spot: Transport is Encrypted & Authenticated.<br/>BUT: Does Service A have authority to charge User X's card?<br/>Envoy has zero visibility into user context!"]
+        EnvoyA -.-> ContextGap
+        EnvoyB -.-> ContextGap
     end
 ```
 
@@ -164,7 +166,7 @@ sequenceDiagram
     ServiceA->>OPA: 4. Evaluate: Can User X perform Action Y on Resource Z?
     OPA-->>ServiceA: 5. Allow (Bounded Context)
     
-    rect rgb(30, 40, 60)
+    rect rgba(59, 130, 246, 0.12)
         Note over ServiceA,ServiceB: Downstream Delegation Loop
         ServiceA->>ServiceB: 6. Internal gRPC via mTLS (Service SVID) + Minted Token Exchange (RFC 8693)
         ServiceB->>OPA: 7. Validate both Caller Identity AND End-User Delegation Scope

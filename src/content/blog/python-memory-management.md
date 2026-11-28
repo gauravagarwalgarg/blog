@@ -90,10 +90,10 @@ graph TD
     P2 --> B4[Block: 16 bytes]
     P3 --> B5[Block: 512 bytes]
 
-    style A fill:#2B3A42,stroke:#3F5765
-    style P1 fill:#3F5765,stroke:#BDD4DE
-    style P2 fill:#3F5765,stroke:#BDD4DE
-    style P3 fill:#3F5765,stroke:#BDD4DE
+    style A fill:#2B3A42,stroke:#3F5765,color:#ffffff
+    style P1 fill:#3F5765,stroke:#BDD4DE,color:#ffffff
+    style P2 fill:#3F5765,stroke:#BDD4DE,color:#ffffff
+    style P3 fill:#3F5765,stroke:#BDD4DE,color:#ffffff
 ```
 
 - **Blocks**: Fixed-size chunks. Size classes from 8 to 512 bytes (in 8-byte increments = 64 size classes).

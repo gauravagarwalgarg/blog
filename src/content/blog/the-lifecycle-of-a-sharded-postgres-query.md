@@ -52,9 +52,9 @@ graph TB
         Router --> SC4["Sidecar 4 (gRPC)"] --> Shard4["Postgres Shard 4 (Hash 0xC0..FF)"]
     end
 
-    classDef normal fill:#1e293b,stroke:#38bdf8,stroke-width:1px,color:#f8fafc;
-    classDef part fill:#0f172a,stroke:#34d399,stroke-width:1px,color:#f8fafc;
-    classDef shard fill:#1f162b,stroke:#f43f5e,stroke-width:1px,color:#f8fafc;
+    classDef normal fill:#38bdf8,fill-opacity:0.08,stroke:#38bdf8,stroke-width:1px;
+    classDef part fill:#10b981,fill-opacity:0.08,stroke:#10b981,stroke-width:1px;
+    classDef shard fill:#f43f5e,fill-opacity:0.08,stroke:#f43f5e,stroke-width:1px;
     class SingleNode normal;
     class PartitionedNode part;
     class ShardedCluster shard;
@@ -200,7 +200,7 @@ sequenceDiagram
     
     par Parallel Scatter-Gather: Fetch Customers
         Router->>SC: gRPC ExecuteRequest (SELECT id, name FROM customers)
-        SC->>PG: Borrow pooled backend; Execute SQL
+        SC->>PG: Borrow pooled backend, execute SQL
         PG-->>SC: Local Scan Tuples
         SC-->>Router: Stream Response Chunks
     end
@@ -209,7 +209,7 @@ sequenceDiagram
 
     par Parallel Scatter-Gather: Fetch Orders
         Router->>SC: gRPC ExecuteRequest (SELECT ... WHERE created_at >= $1)
-        SC->>PG: Borrow pooled backend; Execute SQL
+        SC->>PG: Borrow pooled backend, execute SQL
         PG-->>SC: Filtered Order Tuples
         SC-->>Router: Stream Response Chunks
     end
@@ -322,15 +322,14 @@ GROUP BY customers.id, customers.name;
 
 You cannot compute a mathematical average across shards by averaging the averages:
 
-$$	ext{AVG}(X) 
-eq rac{	ext{AVG}(X_1) + 	ext{AVG}(X_2) + 	ext{AVG}(X_3) + 	ext{AVG}(X_4)}{4}$$
+$$\text{AVG}(X) \neq \frac{\text{AVG}(X_1) + \text{AVG}(X_2) + \text{AVG}(X_3) + \text{AVG}(X_4)}{4}$$
 
 A single shard might hold two orders for Customer A, while another holds fifty.
 
 To handle this, the router’s **Evaluation Engine** must rewrite the query before dispatching it to the shards:
 - It instructs each shard to calculate `SUM(orders.total)` and `COUNT(orders.total)`.
 - The shards return partial sums and counts.
-- The router combines the sums, combines the counts, and computes the final quotient $rac{\sum 	ext{Totals}}{\sum 	ext{Counts}}$ in user space.
+- The router combines the sums, combines the counts, and computes the final quotient $\frac{\sum \text{Totals}}{\sum \text{Counts}}$ in user space.
 
 ---
 
@@ -360,7 +359,7 @@ graph TB
         JoinLocal2["Local PostgreSQL Hash Join!"]
     end
 
-    classDef shard fill:#1e293b,stroke:#38bdf8,stroke-width:1px,color:#f8fafc;
+    classDef shard fill:#38bdf8,fill-opacity:0.08,stroke:#38bdf8,stroke-width:1px;
     class Shard1,Shard2 shard;
 ```
 

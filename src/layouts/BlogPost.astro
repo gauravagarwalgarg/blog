@@ -11,6 +11,7 @@ import RelatedPosts from '../components/RelatedPosts.astro';
 import DiagramLightbox from '../components/DiagramLightbox.astro';
 import { CATEGORY_LABELS } from '../consts';
 import type { Category } from '../consts';
+import 'katex/dist/katex.min.css';
 
 interface Props {
   title: string;
@@ -90,28 +91,115 @@ const readingTime = Math.max(1, Math.ceil(words / 200));
 
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-    
-    mermaid.initialize({ 
-      startOnLoad: false, 
-      theme: 'dark',
-      securityLevel: 'loose',
-      fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
-      themeVariables: {
-        darkMode: true,
-        background: '#0d1117',
-        primaryColor: '#10b981',
-        primaryTextColor: '#f3f4f6',
-        primaryBorderColor: '#059669',
-        lineColor: '#6ee7b7',
-        secondaryColor: '#1f2937',
-        tertiaryColor: '#111827'
+
+    const getActiveTheme = () =>
+      document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+
+    const initMermaid = (activeTheme) => {
+      const isLight = activeTheme === 'light';
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: isLight ? 'base' : 'dark',
+        securityLevel: 'loose',
+        fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
+        flowchart: { useMaxWidth: true, htmlLabels: true },
+        sequence: { useMaxWidth: true },
+        gantt: { useMaxWidth: true },
+        state: { useMaxWidth: true },
+        themeVariables: isLight
+          ? {
+              darkMode: false,
+              background: '#ffffff',
+              primaryColor: '#ecfdf5',
+              primaryTextColor: '#0f172a',
+              primaryBorderColor: '#10b981',
+              lineColor: '#059669',
+              secondaryColor: '#f1f5f9',
+              secondaryTextColor: '#0f172a',
+              secondaryBorderColor: '#94a3b8',
+              tertiaryColor: '#f8fafc',
+              tertiaryTextColor: '#0f172a',
+              tertiaryBorderColor: '#cbd5e1',
+              mainBkg: '#ecfdf5',
+              nodeBorder: '#10b981',
+              clusterBkg: '#f8fafc',
+              clusterBorder: '#cbd5e1',
+              titleColor: '#0f172a',
+              textColor: '#0f172a',
+              edgeLabelBackground: '#ffffff',
+              actorBkg: '#ecfdf5',
+              actorBorder: '#059669',
+              actorTextColor: '#0f172a',
+              actorLineColor: '#64748b',
+              signalColor: '#1e293b',
+              signalTextColor: '#0f172a',
+              labelBoxBkgColor: '#f1f5f9',
+              labelBoxBorderColor: '#94a3b8',
+              labelTextColor: '#0f172a',
+              loopTextColor: '#0f172a',
+              noteBkgColor: '#fef3c7',
+              noteBorderColor: '#d97706',
+              noteTextColor: '#1e293b',
+              activationBkgColor: '#d1fae5',
+              activationBorderColor: '#059669',
+              sectionBkgColor: '#f1f5f9',
+              altSectionBkgColor: '#ffffff',
+              gridColor: '#cbd5e1',
+              todayLineColor: '#ef4444',
+            }
+          : {
+              darkMode: true,
+              background: '#0d1117',
+              primaryColor: '#10b981',
+              primaryTextColor: '#f3f4f6',
+              primaryBorderColor: '#059669',
+              lineColor: '#6ee7b7',
+              secondaryColor: '#1f2937',
+              tertiaryColor: '#111827',
+            },
+      });
+    };
+
+    const sizeDiagramSvg = (svg) => {
+      if (!svg) return;
+      let vb = svg.viewBox?.baseVal;
+      if (!vb || vb.width <= 0 || vb.height <= 0) {
+        const w = parseFloat(svg.getAttribute('width') || '0') || svg.getBoundingClientRect().width;
+        const h = parseFloat(svg.getAttribute('height') || '0') || svg.getBoundingClientRect().height;
+        if (w > 0 && h > 0) {
+          svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+          vb = svg.viewBox?.baseVal;
+        }
       }
-    });
+
+      if (vb && vb.width > 0 && vb.height > 0) {
+        svg.removeAttribute('height');
+        svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+        svg.style.width = '100%';
+        svg.style.maxWidth = `min(100%, ${Math.ceil(vb.width)}px)`;
+        svg.style.height = 'auto';
+      } else {
+        svg.style.maxWidth = '100%';
+        svg.style.height = 'auto';
+      }
+    };
+
+    const runMermaidNodes = async (nodes) => {
+      if (nodes.length === 0) return;
+      initMermaid(getActiveTheme());
+      for (const node of nodes) {
+        try {
+          await mermaid.run({ nodes: [node] });
+          sizeDiagramSvg(node.querySelector('svg'));
+        } catch (err) {
+          console.error('Mermaid render failure:', err);
+        }
+      }
+    };
 
     const renderMermaid = async () => {
       const mermaidBlocks = document.querySelectorAll('pre[data-language="mermaid"]');
       if (mermaidBlocks.length === 0) {
-        // Still bind images if any
         bindImagesToLightbox();
         return;
       }
@@ -154,6 +242,7 @@ const readingTime = Math.max(1, Math.ceil(words / 200));
         const mermaidDiv = document.createElement('div');
         mermaidDiv.className = 'mermaid';
         mermaidDiv.id = `mermaid-node-${idx}`;
+        mermaidDiv.dataset.mermaidSource = graphDefinition;
         mermaidDiv.textContent = graphDefinition;
 
         scrollCanvas.appendChild(mermaidDiv);
@@ -165,47 +254,47 @@ const readingTime = Math.max(1, Math.ceil(words / 200));
         }
       });
 
-      try {
-        await mermaid.run({
-          querySelector: '.mermaid',
-        });
-      } catch (err) {
-        console.error('Mermaid render failure:', err);
-      }
+      const mermaidNodes = Array.from(document.querySelectorAll('.diagram-wrapper .mermaid'));
+      await runMermaidNodes(mermaidNodes);
 
-      // Sizing optimization and zoom trigger binding
+      // Bind zoom triggers dynamically so theme re-renders stay wired
       document.querySelectorAll('.diagram-wrapper').forEach((wrapper) => {
-        const svg = wrapper.querySelector('.mermaid svg');
         const zoomBtn = wrapper.querySelector('.diagram-zoom-btn');
         const scrollCanvas = wrapper.querySelector('.diagram-scroll-canvas');
 
-        if (svg) {
-          // Check native viewBox
-          const vb = svg.viewBox?.baseVal;
-          if (vb && vb.width > 680) {
-            // Keep wide diagrams legible with smooth horizontal scrolling inside the card
-            svg.style.minWidth = Math.min(vb.width, 920) + 'px';
-            wrapper.classList.add('has-overflow');
+        const triggerZoom = () => {
+          const currentSvg = wrapper.querySelector('.mermaid svg');
+          if (currentSvg && window.__diagramLightbox) {
+            window.__diagramLightbox.open(currentSvg, 'Architecture Diagram');
           }
+        };
 
-          const triggerZoom = () => {
-            if (window.__diagramLightbox) {
-              window.__diagramLightbox.open(svg, 'Architecture Diagram');
-            }
-          };
+        zoomBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          triggerZoom();
+        });
 
-          zoomBtn?.addEventListener('click', (e) => {
-            e.stopPropagation();
-            triggerZoom();
-          });
-
-          scrollCanvas?.addEventListener('click', () => {
-            triggerZoom();
-          });
-        }
+        scrollCanvas?.addEventListener('click', () => {
+          triggerZoom();
+        });
       });
 
       bindImagesToLightbox();
+    };
+
+    const rerenderMermaidForTheme = async () => {
+      const mermaidNodes = Array.from(document.querySelectorAll('.diagram-wrapper .mermaid'));
+      if (mermaidNodes.length === 0) return;
+
+      mermaidNodes.forEach((node, idx) => {
+        const source = node.dataset.mermaidSource;
+        if (!source) return;
+        node.removeAttribute('data-processed');
+        node.id = `mermaid-node-${idx}-${Date.now()}`;
+        node.textContent = source;
+      });
+
+      await runMermaidNodes(mermaidNodes);
     };
 
     function bindImagesToLightbox() {
@@ -219,8 +308,26 @@ const readingTime = Math.max(1, Math.ceil(words / 200));
       });
     }
 
+    let lastRenderedTheme = getActiveTheme();
+    if (!window.__mermaidThemeObserver) {
+      window.__mermaidThemeObserver = new MutationObserver(() => {
+        const currentTheme = getActiveTheme();
+        if (currentTheme !== lastRenderedTheme) {
+          lastRenderedTheme = currentTheme;
+          rerenderMermaidForTheme();
+        }
+      });
+      window.__mermaidThemeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme'],
+      });
+    }
+
     renderMermaid();
-    document.addEventListener('astro:after-swap', renderMermaid);
+    document.addEventListener('astro:after-swap', () => {
+      lastRenderedTheme = getActiveTheme();
+      renderMermaid();
+    });
   </script>
 </body>
 </html>
@@ -296,6 +403,17 @@ const readingTime = Math.max(1, Math.ceil(words / 200));
     gap: 0.75rem;
     flex-wrap: wrap;
   }
+  :global([data-theme="light"] .diagram-wrapper) {
+    background: #ffffff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  }
+  :global([data-theme="light"] .diagram-wrapper:hover) {
+    border-color: rgba(5, 150, 105, 0.45);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.09);
+  }
+  :global([data-theme="light"] .diagram-toolbar) {
+    background: var(--bg-secondary);
+  }
   :global(.diagram-info) {
     display: flex;
     align-items: center;
@@ -337,28 +455,17 @@ const readingTime = Math.max(1, Math.ceil(words / 200));
   :global(.diagram-scroll-canvas) {
     position: relative;
     padding: 1.5rem 1rem;
-    overflow-x: auto;
-    overflow-y: hidden;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     text-align: center;
     cursor: zoom-in;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(16, 185, 129, 0.3) rgba(255, 255, 255, 0.05);
-  }
-  :global(.diagram-scroll-canvas::-webkit-scrollbar) {
-    height: 6px;
-  }
-  :global(.diagram-scroll-canvas::-webkit-scrollbar-track) {
-    background: rgba(255, 255, 255, 0.03);
-  }
-  :global(.diagram-scroll-canvas::-webkit-scrollbar-thumb) {
-    background: rgba(16, 185, 129, 0.3);
-    border-radius: 3px;
-  }
-  :global(.diagram-scroll-canvas::-webkit-scrollbar-thumb:hover) {
-    background: rgba(16, 185, 129, 0.6);
   }
   :global(.mermaid) {
-    display: inline-block;
+    display: flex;
+    justify-content: center;
+    width: 100%;
     max-width: 100%;
     margin: 0 auto;
     text-align: center;
@@ -376,6 +483,15 @@ const readingTime = Math.max(1, Math.ceil(words / 200));
   }
   :global(.prose img:hover) {
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  }
+  :global(.prose .katex-display) {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.5rem 0;
+    max-width: 100%;
+  }
+  :global(.prose .katex) {
+    color: var(--text);
   }
 
   @media (max-width: 768px) {

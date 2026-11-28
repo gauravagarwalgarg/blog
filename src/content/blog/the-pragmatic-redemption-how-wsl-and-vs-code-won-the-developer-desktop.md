@@ -71,8 +71,8 @@ graph TB
         Hardware["Physical Hardware (CPU, RAM, Disk)"]
 
         ElfApp --> Pico
-        Pico -->|Linux Syscall: fork(), epoll()| LxCore
-        LxCore -->|Translated to NT API: NtCreateProcess()| NTKernel
+        Pico -->|"Linux Syscall: fork(), epoll()"| LxCore
+        LxCore -->|"Translated to NT API: NtCreateProcess()"| NTKernel
         NTKernel --> Hardware
     end
 ```
@@ -140,8 +140,8 @@ graph TB
         end
 
         WinApps --- WinKernel
-        WinKernel <===>|High-Speed Shared Memory & vsock| CustomKernel
-        DirectX <===>|GPU Paravirtualization (WDDM)| WinKernel
+        WinKernel <==>|"High-Speed Shared Memory & vsock"| CustomKernel
+        DirectX <==>|"GPU Paravirtualization (WDDM)"| WinKernel
     end
 ```
 
@@ -312,7 +312,7 @@ graph LR
         NodeServer --- CodeBase
     end
 
-    Renderer <===>|vsock / Localhost IPC (JSON-RPC & Binary)| NodeServer
+    Renderer <==>|"vsock / Localhost IPC (JSON-RPC & Binary)"| NodeServer
 ```
 
 Look closely at what happens here:

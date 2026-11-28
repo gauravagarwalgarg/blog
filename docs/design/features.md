@@ -306,4 +306,27 @@ fonts: [{
 
 ---
 
+## 13. Blog Reviewer & Editorial Audit Skill
+
+**What**: An autonomous editorial audit framework and static markdown linter that reviews blog posts for technical accuracy, code syntax integrity, anti-AI-slop voice adherence, and calibrated quantitative ratings.
+
+**Where implemented**:
+- Skill definition: [`.agents/skills/blog-reviewer/SKILL.md`](https://github.com/gauravagarwalgarg/blog/blob/main/.agents/skills/blog-reviewer/SKILL.md)
+- Batch audit script: [`scripts/audit_blogs.ps1`](https://github.com/gauravagarwalgarg/blog/blob/main/scripts/audit_blogs.ps1) and [`brain/skills/audit_blogs.py`](https://github.com/gauravagarwalgarg/blog/blob/main/brain/skills/audit_blogs.py)
+- Review memory bank & audit history: [`brain/review_log.md`](https://github.com/gauravagarwalgarg/blog/blob/main/brain/review_log.md) and [`brain/memory-bank.md`](https://github.com/gauravagarwalgarg/blog/blob/main/brain/memory-bank.md)
+
+**How it works**:
+1. **Phase 1: Context & Meta-Extraction**: Reads full post to establish topic niche, audience level, writing style, and primary value proposition.
+2. **Phase 2: Comprehensive Review Dimensions**: Analyzes 5 dimensions: Markdown & syntax integrity, technical accuracy & code quality, voice/cadence/anti-AI slop, grammar/punctuation, and SEO/engagement.
+3. **Phase 3: Scorecard & Rating Matrix**: Outputs a calibrated 1-10 scorecard with evaluation notes and a weighted composite overall rating.
+4. **Phase 4: Actionable Corrections & Diff**: Produces lean, surgical Before/After diffs that preserve the author's voice without generic AI restructuring.
+5. **Memory Bank Sync**: Logs audit scores to `brain/review_log.md` and updates `brain/memory-bank.md`.
+
+**Why this matters**:
+- Maintains consistent, high-standard technical prose across a multi-year publishing archive.
+- Prevents build-breaking syntax issues (such as untagged code blocks or broken fences).
+- Enforces authentic human engineer voice against AI cliché infiltration.
+
+---
+
 *Cross-references: [Architecture](./architecture.md) · [Future Plans](../future/roadmap.md) · [Getting Started](../getting-started.md)*

@@ -17,7 +17,7 @@ For 99% of software systems, these tools are more than adequate.
 
 In high-frequency algorithmic trading (HFT), real-time audio signal processing (JACK, PipeWire), autonomous robotics (ROS 2), or high-throughput telemetry logging, however, standard IPC mechanisms hit an architectural wall:
 
-```
+```text
 Standard Socket / Pipe IPC Data Flow:
 [ Producer User Space ] ---> memcpy() ---> [ Kernel Socket Buffer ]
                                                   | (Context Switch / Syscall)
@@ -57,7 +57,7 @@ On Linux, `pthread_mutex` is implemented using **`futex` (Fast Userspace Mutex)*
 
 In the uncontended case, acquiring a futex is cheap: it executes an atomic Compare-And-Swap (CAS) in user space without entering the kernel. But in real-world, high-throughput systems, contention is inevitable.
 
-When two processes attempt to acquire the shared mutex simultaneously, the mechanics unravel:
+When two processes attempt to acquire the shared mutex simultaneously, the mechanics break down:
 
 ```mermaid
 sequenceDiagram
@@ -154,7 +154,7 @@ struct naive_shared_ring {
 ```
 
 Look at where `head` and `tail` live in physical memory:
-```
+```text
 Memory Offset:  0x00                 0x08                 0x40 (64 Bytes)
                 +--------------------+--------------------+--------------------+
 Cache Line 0:   |    head (8 B)      |    tail (8 B)      | Buffer data...     |
@@ -168,7 +168,7 @@ This triggers the performance catastrophe known as **False Sharing**:
 2. Consumer writes to `head`. Core 1 invalidates Core 0's entire cache line.
 3. The CPU cores spend more time bouncing that single cache line back and forth across the silicon die (**cache line ping-pong**) than executing your program!
 
-```
+```text
 Cache Line Bouncing (False Sharing):
 Core 0 (Producer): [ Write tail ] ---> Invalidates Line in Core 1! ---> [ Stalls ]
                                                                              ^
@@ -307,7 +307,7 @@ When you call `mmap()` to map a 100MB shared memory region, the Linux kernel doe
 
 The physical RAM frames are allocated **on-demand** when each page is first touched.
 
-```
+```text
 Lazy mmap (The Latency Spike):
 Producer writes to Slot 0   ---> Physical Page 0 allocated (Page Fault: 2 us spike!)
 Producer writes to Slot 500 ---> Physical Page 1 allocated (Page Fault: 2 us spike!)
@@ -329,7 +329,7 @@ shared_ring_t *ring = mmap(NULL, sizeof(shared_ring_t),
 
 `MAP_POPULATE` forces the kernel to pre-fault the entire address space synchronously during startup: all physical pages are allocated, and all page table entries are populated before your processing loop begins.
 
-Furthermore, in mission-critical real-time environments, call **`mlock()`**:
+In mission-critical real-time environments, pair this with **`mlock()`**:
 
 ```c
 mlock(ring, sizeof(shared_ring_t));

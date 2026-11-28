@@ -8,7 +8,7 @@ draft: false
 readingTime: '10 min'
 ---
 
-For twenty years, integrating developer tooling was an $M 	imes N$ matrix of operational misery. 
+For twenty years, integrating developer tooling was an $M \times N$ matrix of operational misery. 
 
 If you had five internal platforms (AWS, GitHub, Datadog, Jira, Slack) and four development environments (VS Code, terminal CLI, CI/CD runners, internal admin portals), you had to write and maintain twenty custom integrations. Every vendor had its own authentication dance, its own bespoke REST or GraphQL schemas, and its own brittle client SDK. 
 
@@ -66,9 +66,9 @@ graph TB
         Poison["Poisoned Tool Metadata"] -.->|Tool Shadowing & Parameter Tampering| Gateway
     end
 
-    classDef host fill:#1e293b,stroke:#38bdf8,stroke-width:1px,color:#f8fafc;
-    classDef remote fill:#0f172a,stroke:#34d399,stroke-width:1px,color:#f8fafc;
-    classDef threat fill:#3b0764,stroke:#f43f5e,stroke-width:1px,color:#f8fafc;
+    classDef host fill:#38bdf8,fill-opacity:0.08,stroke:#38bdf8,stroke-width:1px;
+    classDef remote fill:#10b981,fill-opacity:0.08,stroke:#10b981,stroke-width:1px;
+    classDef threat fill:#f43f5e,fill-opacity:0.08,stroke:#f43f5e,stroke-width:1px;
     class HostEnv host;
     class RemoteMCP remote;
     class ThreatVectors threat;
@@ -209,7 +209,7 @@ In [Distributed Systems Primer](/posts/distributed-systems-primer), I wrote abou
 
 Now consider an autonomous agent executing a complex, multi-step user request:
 
-$$	ext{Fetch Customer} \longrightarrow 	ext{Charge Card} \longrightarrow 	ext{Update DB} \longrightarrow 	ext{Send Slack} \longrightarrow 	ext{Provision Infra}$$
+$$\text{Fetch Customer} \longrightarrow \text{Charge Card} \longrightarrow \text{Update DB} \longrightarrow \text{Send Slack} \longrightarrow \text{Provision Infra}$$
 
 An LLM is a probabilistic, nondeterministic state machine. It does not maintain a distributed rollback log:
 - What happens if the `Charge Card` MCP tool succeeds, but the `Update DB` tool times out over the network?

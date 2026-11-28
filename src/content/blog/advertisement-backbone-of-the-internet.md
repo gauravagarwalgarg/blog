@@ -83,9 +83,9 @@ The absolute magnitude of this system is hard to comprehend until you stack the 
 
 | Platform | 2025 Ad Revenue (est.) | Ad Share of Total Revenue | Core Product Disguise |
 | :--- | :--- | :--- | :--- |
-| **Alphabet (Google)** | ~$295 Billion | ~75–80% | Search Engine, Video Platform (YouTube), Mobile OS (Android) |
-| **Meta** | ~$196 Billion | ~97% | Social Network, Instant Messaging, VR Hardware |
-| **Amazon** | ~$69 Billion | ~10% | E-commerce Marketplace, Cloud Infrastructure |
+| **Alphabet (Google)** | ~\$295 Billion | ~75–80% | Search Engine, Video Platform (YouTube), Mobile OS (Android) |
+| **Meta** | ~\$196 Billion | ~97% | Social Network, Instant Messaging, VR Hardware |
+| **Amazon** | ~\$69 Billion | ~10% | E-commerce Marketplace, Cloud Infrastructure |
 
 Look closely at Meta's numbers. Ninety-seven percent.
 
@@ -167,12 +167,12 @@ The most common prescription is: *"Just charge users directly."*
 
 It works for high-value vertical publications like *The Information* or *The Financial Times*. But it fails as a generalized internet substrate due to cognitive overhead and wallet limits.
 
-A user who reads articles across twenty different publications, watches educational video, uses an online IDE, checks weather forecasts, and runs web searches cannot maintain forty separate $5-to-$15 monthly subscriptions. A fully subscription-gated digital existence costs upwards of $200 per month a trivial expense for a software engineer in North America, but an impossible barrier for most of the world. Subscriptions guarantee exclusion.
+A user who reads articles across twenty different publications, watches educational video, uses an online IDE, checks weather forecasts, and runs web searches cannot maintain forty separate \$5-to-\$15 monthly subscriptions. A fully subscription-gated digital existence costs upwards of \$200 per month a trivial expense for a software engineer in North America, but an impossible barrier for most of the world. Subscriptions guarantee exclusion.
 
 ### 2. Micropayments: The Unit Economics Trap
 For thirty years, technologists have championed micropayments: pay two cents to read an article, half a cent to stream a song.
 
-The failure here is structural. Traditional payment rails (Visa, Mastercard, ACH) were engineered for high-trust, high-dollar transactions. With credit card processing fees hovering around 2.9% plus a $0.30 fixed charge, attempting to bill a $0.02 transaction produces a catastrophic negative margin.
+The failure here is structural. Traditional payment rails (Visa, Mastercard, ACH) were engineered for high-trust, high-dollar transactions. With credit card processing fees hovering around 2.9% plus a \$0.30 fixed charge, attempting to bill a \$0.02 transaction produces a catastrophic negative margin.
 
 Cryptographic rails and layer-2 networks like the Bitcoin Lightning Network theoretically eliminate per-transaction minimums. But they run into an insurmountable psychological hurdle: Nick Szabo's **mental transaction cost**. The cognitive effort required to decide whether a blog post is worth three cents creates more user friction than the payment itself. Users prefer the illusion of 'free' over the cognitive fatigue of micro-budgeting every click.
 
