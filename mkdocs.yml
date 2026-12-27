@@ -43,6 +43,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - Live Blog (Cloudflare) ↗: https://gauravagarwal.pages.dev
   - Getting Started: getting-started.md
   - Customization: customization.md
   - Cross-posting: cross-posting.md

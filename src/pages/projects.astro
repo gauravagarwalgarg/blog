@@ -47,6 +47,11 @@ const grouped = Object.entries(PROJECT_CATEGORY_LABELS).map(([key, label]) => ({
                   </svg>
                   <span>Code ↗</span>
                 </a>
+                {project.live && (
+                  <a href={project.live} target="_blank" rel="noopener" class="project-btn project-btn-docs">
+                    <span>Live ↗</span>
+                  </a>
+                )}
                 {project.docs && (
                   <a href={project.docs} target="_blank" rel="noopener" class="project-btn project-btn-docs">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

@@ -102,6 +102,7 @@ export interface Project {
   title: string;
   description: string;
   url: string;
+  live?: string;
   docs?: string;
   tags: string[];
   category: ProjectCategory;
@@ -242,8 +243,10 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'This Blog',
-    description: 'Astro-powered static blog Islands Architecture, MDX, View Transitions, zero JS by default.',
+    description: 'Astro-powered static blog Islands Architecture, MDX, View Transitions, Mermaid diagrams, KaTeX math, zero JS by default.',
     url: 'https://github.com/gauravagarwalgarg/blog',
+    live: 'https://gauravagarwal.pages.dev',
+    docs: 'https://gauravagarwalgarg.github.io/blog/',
     tags: ['astro', 'blog', 'typescript', 'static-site'],
     category: 'apps',
   },

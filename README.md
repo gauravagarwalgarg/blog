@@ -1,15 +1,17 @@
 # 📝 Blog
 
-[![CI](https://github.com/gauravagarwalgarg/blog/actions/workflows/ci.yml/badge.svg)](https://github.com/gauravagarwalgarg/blog/actions/workflows/ci.yml) [![Docs](https://img.shields.io/badge/docs-live-blue?logo=github)](https://gauravagarwalgarg.github.io/blog/) ![MkDocs](https://img.shields.io/badge/MkDocs-Material-blue?logo=materialformkdocs&logoColor=white) [![License](https://img.shields.io/github/license/gauravagarwalgarg/blog)](https://github.com/gauravagarwalgarg/blog/blob/main/LICENSE)
+[![Deploy Docs](https://github.com/gauravagarwalgarg/blog/actions/workflows/deploy.yml/badge.svg)](https://github.com/gauravagarwalgarg/blog/actions/workflows/deploy.yml) [![Blog](https://img.shields.io/badge/blog-gauravagarwal.pages.dev-10b981?logo=cloudflarepages&logoColor=white)](https://gauravagarwal.pages.dev) [![Docs](https://img.shields.io/badge/docs-live-blue?logo=github)](https://gauravagarwalgarg.github.io/blog/) ![MkDocs](https://img.shields.io/badge/MkDocs-Material-blue?logo=materialformkdocs&logoColor=white) [![License](https://img.shields.io/github/license/gauravagarwalgarg/blog)](https://github.com/gauravagarwalgarg/blog/blob/main/LICENSE)
 
-> 📖 **Documentation**: [https://gauravagarwalgarg.github.io/blog/](https://gauravagarwalgarg.github.io/blog/)
+> 🌐 **Live Blog (Cloudflare Pages)**: [https://gauravagarwal.pages.dev](https://gauravagarwal.pages.dev)
+>
+> 📖 **Documentation (GitHub Pages)**: [https://gauravagarwalgarg.github.io/blog/](https://gauravagarwalgarg.github.io/blog/)
 >
 > 📦 **Repository**: [GitHub](https://github.com/gauravagarwalgarg/blog)
 
 
-> A curated blog covering software engineering, emerging technology, aerospace, health-tech, startups, economics, infrastructure, history, and culinary adventures.
+> A curated blog covering software engineering, embedded systems, distributed systems, AI infrastructure, aerospace, history, philosophy, and culinary craft.
 
-**Live**: [gauravagarwalgarg.github.io/Blog](https://gauravagarwalgarg.github.io/Blog)
+**Live Blog**: [https://gauravagarwal.pages.dev](https://gauravagarwal.pages.dev) · **Docs**: [https://gauravagarwalgarg.github.io/blog/](https://gauravagarwalgarg.github.io/blog/)
 
 ---
 
@@ -26,7 +28,9 @@
 - 📑 Table of contents (via MDX)
 - 🏷️ Category filtering
 - � Micro-blogging (short-form posts)
-- 🚀 Static deploy via GitHub Pages (future: self-hosted dynamic)
+- 📊 Mermaid architecture diagrams + fullscreen zoom/pan lightbox
+- ∑ Build-time KaTeX math rendering
+- 🚀 Blog hosted on Cloudflare Pages ([`gauravagarwal.pages.dev`](https://gauravagarwal.pages.dev)) · Docs hosted on GitHub Pages ([`gauravagarwalgarg.github.io/blog/`](https://gauravagarwalgarg.github.io/blog/))
 
 ---
 
@@ -35,11 +39,12 @@
 | Layer | Tool |
 |-------|------|
 | Framework | [Astro 6](https://astro.build/) |
-| Content | Markdown / MDX |
+| Content | Markdown / MDX + KaTeX + Mermaid.js |
 | Styling | Vanilla CSS (no framework overhead) |
 | Fonts | Atkinson Hyperlegible (local, no CLS) |
 | Images | Sharp (build-time optimization) |
-| Deploy | GitHub Actions → GitHub Pages |
+| Blog Hosting | Cloudflare Pages (`https://gauravagarwal.pages.dev`) |
+| Docs Hosting | MkDocs Material → GitHub Pages (`https://gauravagarwalgarg.github.io/blog/`) |
 | Future | Docker + Caddy/Nginx (self-hosted) |
 
 ---
@@ -96,7 +101,7 @@ Your content here. Supports full Markdown + code blocks.
 
 ## 🐳 Future: Self-Hosted Dynamic Deployment
 
-When ready to move off GitHub Pages:
+When ready to move off Cloudflare Pages:
 
 ```dockerfile
 # Dockerfile

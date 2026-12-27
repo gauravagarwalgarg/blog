@@ -1,6 +1,6 @@
 # Gaurav's Engineering Blog Documentation
 
-Developer documentation for the blog at [gauravagarwal.pages.dev](https://gauravagarwal.pages.dev).
+Developer documentation for the blog hosted on Cloudflare Pages at [**https://gauravagarwal.pages.dev**](https://gauravagarwal.pages.dev).
 
 ---
 
@@ -8,10 +8,11 @@ Developer documentation for the blog at [gauravagarwal.pages.dev](https://gaurav
 
 | Page | What It Covers |
 |------|---------------|
+| [**Live Blog (Cloudflare Pages)**](https://gauravagarwal.pages.dev) | Production Astro blog at `https://gauravagarwal.pages.dev` |
 | [Getting Started](getting-started.md) | Local dev setup, Node 22, build & preview |
 | [Customization](customization.md) | Fork this blog and make it yours (colors, content, identity) |
 | [Adding Content](adding-content.md) | New articles, categories, projects, tags |
-| [Deployment](deployment.md) | Cloudflare Pages deploy pipeline |
+| [Deployment](deployment.md) | Cloudflare Pages (blog) & GitHub Pages (docs) pipelines |
 | [Architecture](design/architecture.md) | Why Astro, design system, file structure |
 | [Features](design/features.md) | Every Astro feature in use |
 | [Style Guide](design/style-guide.md) | Writing voice, formatting, content standards |
@@ -22,10 +23,10 @@ Developer documentation for the blog at [gauravagarwal.pages.dev](https://gaurav
 
 ## Deployment Architecture
 
-```
-Blog Site (Astro)          →  Cloudflare Pages  →  gauravagarwal.pages.dev
-Docs (MkDocs Material)     →  GitHub Pages      →  gauravagarwalgarg.github.io/blog/
-```
+| Target | Stack | Host | Live URL |
+|--------|-------|------|----------|
+| **Blog Site** | Astro 6 | Cloudflare Pages | [https://gauravagarwal.pages.dev](https://gauravagarwal.pages.dev) |
+| **Documentation** | MkDocs Material | GitHub Pages | [https://gauravagarwalgarg.github.io/blog/](https://gauravagarwalgarg.github.io/blog/) |
 
 Both deploy automatically on `git push` to main.
 
