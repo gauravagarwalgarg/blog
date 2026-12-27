@@ -177,6 +177,8 @@ Dark mode: CSS custom properties + `data-theme` attribute + localStorage persist
 | PostCard | Blog post preview | No |
 | FormattedDate | Date formatting | No |
 | BaseHead | SEO, meta, View Transitions | No (declarative) |
+| DiagramLightbox | Fullscreen Mermaid/image zoom & pan modal | Lightbox interaction only |
+| `rehype-katex.mjs` | Build-time KaTeX math rendering (`remark-math`) | No (static HTML/MathML) |
 
 ---
 
@@ -184,12 +186,13 @@ Dark mode: CSS custom properties + `data-theme` attribute + localStorage persist
 
 ```
 src/
-├── components/       # Reusable, composable UI pieces
+├── components/       # Reusable, composable UI pieces (incl. DiagramLightbox)
 ├── content/          # Content Collections (type-safe)
 │   ├── blog/         # Long-form (schema: title, desc, date, category, tags)
 │   └── micro/        # Short-form (schema: date, tags)
-├── layouts/          # Page wrappers (BlogPost layout)
+├── layouts/          # Page wrappers (BlogPost layout + Mermaid init)
 ├── pages/            # File-based routing (each .astro = a route)
+├── plugins/          # Custom Markdown/Rehype plugins (rehype-katex.mjs)
 ├── styles/           # Global CSS (no CSS-in-JS, no Tailwind)
 └── consts.ts         # Single source of truth for site config
 ```
@@ -208,9 +211,9 @@ src/
 
 ---
 
-## Agentic Workflow & Second Brain Architecture
+## Agentic Workflow & Second Brain Architecture (Local Only)
 
-We have established a "Second Brain" architecture inside the `.agents/` and `brain/` directories to facilitate an automated blogging swarm.
+The repository supports a local-only (gitignored) "Second Brain" architecture inside `.agents/` and `brain/` directories for editorial orchestration and quality audits.
 
 ### The Swarm Model
 Our workflow is driven by specialized AI agents defined in `.agents/rules/blogging.md`:

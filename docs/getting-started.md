@@ -30,8 +30,8 @@ npm --version    # 10.x.x
 ## Local Development
 
 ```bash
-git clone https://github.com/GauravAgarwalGarg/Blog.git
-cd Blog
+git clone https://github.com/gauravagarwalgarg/blog.git
+cd blog
 npm install
 npm run dev
 ```
@@ -61,12 +61,13 @@ Quick version:
 
 ```
 src/
-├── components/       # Header, Footer, Search, ToC, PostCard
+├── components/       # Header, Footer, Search, ToC, PostCard, DiagramLightbox
 ├── content/
-│   ├── blog/         # Long-form technical articles (Markdown)
+│   ├── blog/         # Long-form technical articles (Markdown / MDX)
 │   └── micro/        # Short-form posts
-├── layouts/          # BlogPost layout
+├── layouts/          # BlogPost layout (Mermaid.js + KaTeX CSS)
 ├── pages/            # Routes (Articles, Concepts, Projects, Essays, Summary, About)
+├── plugins/          # Custom rehype-katex plugin
 ├── styles/           # global.css (dark-first, no framework)
 └── consts.ts         # Site config, nav, categories, projects
 ```

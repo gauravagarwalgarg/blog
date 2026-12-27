@@ -283,41 +283,39 @@ fonts: [{
 - Helps readers discover related content
 - Fully static computed at build time, no client JS
 
-## 12. Interactive Architecture Diagrams (Mermaid.js)
+## 12. Interactive Architecture Diagrams (Mermaid.js + Zoom Lightbox)
 
-**What**: Native, client-side rendering of Mermaid.js diagrams inside blog posts.
+**What**: Native client-side rendering of Mermaid.js diagrams with automatic dark/light theme re-rendering and a fullscreen zoom/pan inspector.
 
 **Where implemented**:
-- Integration: [`src/layouts/BlogPost.astro`](https://github.com/gauravagarwalgarg/blog/blob/main/src/layouts/BlogPost.astro)
-- Example usage: Inside any Markdown post using the `mermaid` code block.
+- Rendering & theme observer: [`src/layouts/BlogPost.astro`](https://github.com/gauravagarwalgarg/blog/blob/main/src/layouts/BlogPost.astro)
+- Fullscreen modal inspector: [`src/components/DiagramLightbox.astro`](https://github.com/gauravagarwalgarg/blog/blob/main/src/components/DiagramLightbox.astro)
+- Example usage: Inside any Markdown post using a ```` ```mermaid ```` code block.
 
 **How it works**:
-1. The post contains a standard ```mermaid code block.
-2. The `BlogPost.astro` layout detects if the post contains Mermaid syntax.
-3. If true, it dynamically loads the Mermaid.js CDN via a `<script type="module">`.
-4. A client-side script initializes Mermaid with the currently active theme (light or dark) and calls `mermaid.run()` to render the SVGs in place.
-5. HTML entities in the code block are sanitized to ensure Mermaid parses the diagram correctly.
+1. Markdown fences tagged `mermaid` render as `<pre data-language="mermaid">` blocks.
+2. `BlogPost.astro` wraps each diagram in a `.diagram-wrapper` card with a toolbar, readable SVG sizing (`sizeDiagramSvg` avoids crushing wide diagrams below `0.78x` and scrolls wider ones horizontally), and a `Zoom` trigger.
+3. Mermaid v10 loads via ESM (`mermaid.esm.min.mjs`) and initializes with custom dark or light `themeVariables`. A `MutationObserver` on `data-theme` automatically re-renders SVGs when toggling dark/light mode.
+4. Clicking any diagram or `Zoom` button opens `DiagramLightbox.astro`, supporting wheel zoom, drag pan, double-click 2× toggle, `Fit` (`0`/`r`), `1:1` (`1`), pinch-to-zoom, and `Esc` to close.
 
 **Why this matters**:
-- Visualizing complex system architectures natively without image exports.
-- Zero server-side rendering overhead for diagrams.
-- Diagrams adapt to dark/light mode seamlessly.
-- Ships the Mermaid library *only* when a post actually needs it.
+- Visualizing complex system architectures natively without static image exports.
+- Diagrams adapt cleanly to dark and light themes and remain legible on mobile and desktop.
 
 ---
 
-## 13. Blog Reviewer & Editorial Audit Skill
+## 13. Blog Reviewer & Editorial Audit Skill (Local Tooling)
 
-**What**: An autonomous editorial audit framework and static markdown linter that reviews blog posts for technical accuracy, code syntax integrity, anti-AI-slop voice adherence, and calibrated quantitative ratings.
+**What**: A local-only editorial audit framework and static markdown linter that reviews blog posts for technical accuracy, code syntax integrity, anti-AI-slop voice adherence, and calibrated quantitative ratings.
 
-**Where implemented**:
-- Skill definition: [`.agents/skills/blog-reviewer/SKILL.md`](https://github.com/gauravagarwalgarg/blog/blob/main/.agents/skills/blog-reviewer/SKILL.md)
-- Batch audit script: [`scripts/audit_blogs.ps1`](https://github.com/gauravagarwalgarg/blog/blob/main/scripts/audit_blogs.ps1) and [`brain/skills/audit_blogs.py`](https://github.com/gauravagarwalgarg/blog/blob/main/brain/skills/audit_blogs.py)
-- Review memory bank & audit history: [`brain/review_log.md`](https://github.com/gauravagarwalgarg/blog/blob/main/brain/review_log.md) and [`brain/memory-bank.md`](https://github.com/gauravagarwalgarg/blog/blob/main/brain/memory-bank.md)
+**Where implemented** (local-only `.agents/` and `brain/` directories, gitignored from the public repo):
+- Skill definition: `.agents/skills/blog-reviewer/SKILL.md`
+- Static audit scripts: `scripts/audit_blogs.ps1` and `brain/skills/audit_blogs.py`
+- Review memory bank & audit history: `brain/review_log.md` and `brain/memory-bank.md`
 
 **How it works**:
 1. **Phase 1: Context & Meta-Extraction**: Reads full post to establish topic niche, audience level, writing style, and primary value proposition.
-2. **Phase 2: Comprehensive Review Dimensions**: Analyzes 5 dimensions: Markdown & syntax integrity, technical accuracy & code quality, voice/cadence/anti-AI slop, grammar/punctuation, and SEO/engagement.
+2. **Phase 2: Comprehensive Review Dimensions**: Analyzes Markdown & rendering integrity, technical accuracy & code quality, voice/cadence/anti-AI-slop, grammar/punctuation, and SEO/cross-linking.
 3. **Phase 3: Scorecard & Rating Matrix**: Outputs a calibrated 1-10 scorecard with evaluation notes and a weighted composite overall rating.
 4. **Phase 4: Actionable Corrections & Diff**: Produces lean, surgical Before/After diffs that preserve the author's voice without generic AI restructuring.
 5. **Memory Bank Sync**: Logs audit scores to `brain/review_log.md` and updates `brain/memory-bank.md`.
@@ -326,6 +324,21 @@ fonts: [{
 - Maintains consistent, high-standard technical prose across a multi-year publishing archive.
 - Prevents build-breaking syntax issues (such as untagged code blocks or broken fences).
 - Enforces authentic human engineer voice against AI cliché infiltration.
+
+---
+
+## 14. Mathematical Equations (KaTeX)
+
+**What**: Build-time LaTeX math rendering using `remark-math` and a local `rehype-katex` plugin paired with KaTeX `0.19+` CSS.
+
+**Where implemented**:
+- Config: [`astro.config.mjs`](https://github.com/gauravagarwalgarg/blog/blob/main/astro.config.mjs)
+- Plugin: [`src/plugins/rehype-katex.mjs`](https://github.com/gauravagarwalgarg/blog/blob/main/src/plugins/rehype-katex.mjs)
+- Stylesheet import: [`src/layouts/BlogPost.astro`](https://github.com/gauravagarwalgarg/blog/blob/main/src/layouts/BlogPost.astro) (`katex/dist/katex.min.css`)
+
+**Why this matters**:
+- Inline (`$...$`) and display (`$$...$$`) equations compile to zero-JS HTML/MathML at build time.
+- Aligning the local `rehype-katex.mjs` plugin with the installed `katex` package keeps font metrics and Unicode handling (`strict: false`) consistent across light and dark modes.
 
 ---
 

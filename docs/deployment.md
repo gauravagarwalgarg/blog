@@ -3,11 +3,15 @@
 ## Architecture
 
 ```
-Push to GitHub → Cloudflare Pages detects change → Builds with Node 22
-→ Deploys static assets to 300+ edge locations → Live in ~30 seconds
+Push to main:
+  ├── Blog Site (Astro)      → Cloudflare Pages → https://gauravagarwal.pages.dev
+  └── Docs (MkDocs Material) → GitHub Pages     → https://gauravagarwalgarg.github.io/blog/
 ```
 
-**Live URL**: `https://gauravagarwal.pages.dev`
+**Blog Live URL**: `https://gauravagarwal.pages.dev`  
+**Docs Live URL**: `https://gauravagarwalgarg.github.io/blog/`
+
+GitHub Pages is intentionally reserved **only** for the MkDocs Material documentation site (`.github/workflows/deploy.yml` builds `docs/` and pushes to the `gh-pages` branch via `mkdocs gh-deploy --force`), while the Astro blog itself is hosted on Cloudflare Pages (`base: '/'`).
 
 ---
 
@@ -56,8 +60,13 @@ Open `http://localhost:4321` verify:
 ```bash
 git add -A
 git commit -m "your commit message"
-git push origin feature/first-blog-page-with-astro
+git push origin main
 ```
+
+- Pushing to `main` triggers **Cloudflare Pages** to rebuild and deploy the Astro blog to `https://gauravagarwal.pages.dev`.
+- Changes under `docs/` or `mkdocs.yml` trigger the **Deploy Docs to GitHub Pages** workflow, building MkDocs Material (`mkdocs gh-deploy --force`) and publishing to the `gh-pages` branch at `https://gauravagarwalgarg.github.io/blog/`.
+
+> **GitHub Pages Repo Setting**: Ensure **Settings → Pages → Build and deployment → Source** is set to **Deploy from a branch** (`gh-pages`, `/ (root)`), so GitHub Pages always serves the MkDocs docs rather than an old root branch build.
 
 ---
 
@@ -74,7 +83,7 @@ git push origin feature/first-blog-page-with-astro
 
 | Field | Value |
 |-------|-------|
-| Production branch | `main` (or `feature/first-blog-page-with-astro`) |
+| Production branch | `main` |
 | Framework preset | Astro |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
