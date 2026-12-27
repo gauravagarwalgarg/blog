@@ -41,7 +41,7 @@ What's built, what's next, and cost estimates for scaling.
 | Essays section | `essays.astro` | v2 |
 | Mermaid diagrams + Zoom Lightbox | `BlogPost.astro` + `DiagramLightbox.astro` | v2 |
 | Build-time KaTeX math (`remark-math` + `rehype-katex`) | `astro.config.mjs` + `src/plugins/rehype-katex.mjs` | v2 |
-| Weekly Sunday publishing cadence (46 essays) | `src/content/blog/` | v2 |
+| Weekly Sunday publishing cadence (47 essays) | `src/content/blog/` | v2 |
 
 ---
 
@@ -52,7 +52,7 @@ What's built, what's next, and cost estimates for scaling.
 | Comments (Giscus) | Posts get regular traffic | GitHub Discussions, `client:visible` | 1 hour |
 | Newsletter | 3 months consistent publishing | Buttondown free tier | 30 min |
 | Analytics | Need data decisions | Plausible or self-hosted Umami | 15 min |
-| Pagefind upgrade | 50+ posts (currently 46) | Replace JSON search with WASM index | 2 hours |
+| Pagefind upgrade | 50+ posts (currently 47) | Replace JSON search with WASM index | 2 hours |
 | Custom domain | After 1 year habit | `gauravagarwalgarg.dev` via Cloudflare | 10 min |
 
 ---
