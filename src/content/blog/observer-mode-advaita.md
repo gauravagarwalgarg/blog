@@ -17,9 +17,9 @@ Think of your consciousness as a system:
 
 ```mermaid
 graph TB
-    Observer["OBSERVER (Sakshi) — The Kernel<br/>Pure awareness. Doesn't react. Just observes."]
-    Mind["MIND (Manas) — User-Space Processes<br/>Thoughts, emotions, reactions, narratives.<br/>Noisy. Competing for attention. Often panicked."]
-    External["EXTERNAL I/O — Events<br/>Emails, meetings, deadlines, feedback."]
+    Observer["OBSERVER (Sakshi) The Kernel<br/>Pure awareness. Doesn't react. Just observes."]
+    Mind["MIND (Manas) User-Space Processes<br/>Thoughts, emotions, reactions, narratives.<br/>Noisy. Competing for attention. Often panicked."]
+    External["EXTERNAL I/O Events<br/>Emails, meetings, deadlines, feedback."]
 
     External -->|"Interrupts & triggers"| Mind
     Mind -->|"Observed without judgment by"| Observer

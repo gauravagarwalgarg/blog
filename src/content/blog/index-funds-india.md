@@ -69,7 +69,7 @@ Indian mutual funds investing in US S&P 500 index funds:
 
 | Risk Profile | Nifty 50 | Nifty Next 50 | S&P 500 |
 | :--- | :--- | :--- | :--- |
-| **Conservative** | 70% | 30% | — |
+| **Conservative** | 70% | 30% | |
 | **Balanced** | 50% | 25% | 25% |
 | **Aggressive** | 40% | 30% | 30% |
 

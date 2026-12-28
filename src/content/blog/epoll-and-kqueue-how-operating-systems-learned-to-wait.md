@@ -8,7 +8,7 @@ draft: false
 readingTime: '15 min'
 ---
 
-Your server is holding ten thousand open WebSocket connections. Nine thousand nine hundred ninety-nine of them are sitting completely idle—no bytes in flight, just quiet TCP keepalives—while one single client sends a 64-byte JSON heartbeat.
+Your server is holding ten thousand open WebSocket connections. Nine thousand nine hundred ninety-nine of them are sitting completely idle no bytes in flight, just quiet TCP keepalives while one single client sends a 64-byte JSON heartbeat.
 
 Yet all sixteen CPU cores are pinned at 90% system time. Zero business logic is running. Zero database queries are slow.
 
@@ -22,13 +22,13 @@ Your server isn't choking on work. It is choking on *asking the operating system
 
 At the bottom of every socket `read()`, I/O is blocking by default. You hand the kernel a file descriptor (`fd`) and ask for bytes; if the NIC receive ring has nothing for that socket yet, the kernel puts your thread to sleep until a packet lands.
 
-With fifty clients, spawning one OS thread per connection works fine. At ten thousand connections—Dan Kegel's famous **C10K problem** from 1999—thread-per-connection hits a physical wall before a single request finishes:
+With fifty clients, spawning one OS thread per connection works fine. At ten thousand connections Dan Kegel's famous **C10K problem** from 1999 thread-per-connection hits a physical wall before a single request finishes:
 
 $$
 M_{\text{stacks}} = N \times S_{\text{stack}}
 $$
 
-Give $N = 10{,}000$ threads a standard $S_{\text{stack}} = 2\text{ MiB}$ thread stack (or even `8 MiB` on default Linux `ulimit -s`) and you reserve $20\text{ GiB}$ of virtual stack memory just to hold sleeping call frames—before counting kernel `task_struct` allocations, scheduler runqueue contention, and L1/L2 cache eviction on every context switch.
+Give $N = 10{,}000$ threads a standard $S_{\text{stack}} = 2\text{ MiB}$ thread stack (or even `8 MiB` on default Linux `ulimit -s`) and you reserve $20\text{ GiB}$ of virtual stack memory just to hold sleeping call frames before counting kernel `task_struct` allocations, scheduler runqueue contention, and L1/L2 cache eviction on every context switch.
 
 So early Unix invented **I/O multiplexing**: one event-loop thread watching thousands of sockets simultaneously via `select(2)` or `poll(2)`.
 
@@ -40,9 +40,9 @@ $$
 \text{Descriptor Checks/sec} = f_{\text{loop}} \times N
 $$
 
-At $N = 10{,}000$ idle connections and $f_{\text{loop}} = 1{,}000$ loop ticks per second, the kernel inspects **$10^7$ descriptors every second** just to read a few dozen real packets. An attacker opening 20,000 idle TCP sockets against a `poll()`-based proxy doesn't even need bandwidth—your event loop burns itself to death scanning silence.
+At $N = 10{,}000$ idle connections and $f_{\text{loop}} = 1{,}000$ loop ticks per second, the kernel inspects **$10^7$ descriptors every second** just to read a few dozen real packets. An attacker opening 20,000 idle TCP sockets against a `poll()`-based proxy doesn't even need bandwidth your event loop burns itself to death scanning silence.
 
-Worse, `select()` carries a notorious C memory-safety time bomb: **`FD_SETSIZE` is hardcoded to `1024`** in standard glibc headers. Because `fd_set` is a fixed 128-byte bitmask ($1024 / 8$ bytes), passing a socket whose integer descriptor is `1025` to `FD_SET(fd, &readfds)` writes **out of bounds straight onto your stack**—silently corrupting adjacent local variables or crashing the server under load.
+Worse, `select()` carries a notorious C memory-safety time bomb: **`FD_SETSIZE` is hardcoded to `1024`** in standard glibc headers. Because `fd_set` is a fixed 128-byte bitmask ($1024 / 8$ bytes), passing a socket whose integer descriptor is `1025` to `FD_SET(fd, &readfds)` writes **out of bounds straight onto your stack** silently corrupting adjacent local variables or crashing the server under load.
 
 `poll()` removed the `1024` ceiling with a dynamic `struct pollfd[]` array, yet kept the $O(N)$ copy-and-scan tax on every single iteration. The bottleneck was never reading data. It was re-introducing the entire guest list to the kernel bouncer ten thousand times a second.
 
@@ -73,10 +73,10 @@ graph TB
 
 Under the hood in `fs/eventpoll.c`, `epoll_create1()` allocates an `eventpoll` kernel struct containing two complementary data structures:
 
-1. **A Red-Black Tree (`rbr`)** holding every monitored file descriptor (`struct epitem`). Adding, modifying, or removing a socket via `epoll_ctl()` takes $O(\log N)$ time—happening only once per connection lifecycle rather than on every event-loop tick.
+1. **A Red-Black Tree (`rbr`)** holding every monitored file descriptor (`struct epitem`). Adding, modifying, or removing a socket via `epoll_ctl()` takes $O(\log N)$ time happening only once per connection lifecycle rather than on every event-loop tick.
 2. **A Doubly-Linked Ready List (`rdllist`)** protected by spinlocks. When you call `epoll_ctl(EPOLL_CTL_ADD)`, the kernel attaches a lightweight callback (`ep_poll_callback`) to that socket's waitqueue. The microsecond a TCP segment lands from the NIC driver and enters the socket receive queue, the callback automatically appends that socket's `epitem` onto `rdllist` and wakes any sleeping `epoll_wait()` caller.
 
-When `epoll_wait()` wakes up, it doesn't touch the `10,000` idle nodes in the red-black tree. It drains `rdllist`, copying only the $K$ active events back to user space—an **$O(K)$ cost independent of $N$** (often called $O(1)$ per ready event).
+When `epoll_wait()` wakes up, it doesn't touch the `10,000` idle nodes in the red-black tree. It drains `rdllist`, copying only the $K$ active events back to user space an **$O(K)$ cost independent of $N$** (often called $O(1)$ per ready event).
 
 Here is what that registration-and-wait loop actually looks like in Linux C:
 
@@ -100,7 +100,7 @@ for (;;) {
 Engineers porting Linux event loops to macOS or FreeBSD often assume `kqueue` is just Apple's spelling of `epoll`. Architecturally, `kqueue` is cleaner and more general.
 
 - **One syscall batches updates and waits:** On Linux, adding 500 new sockets and waiting for events takes 500 `epoll_ctl()` syscalls plus 1 `epoll_wait()` syscall ($501$ ring transitions). On BSD/macOS, `kevent(kq, changelist, nchanges, eventlist, nevents, timeout)` submits your entire `changelist` batch and harvests ready events in **a single system call**.
-- **Arbitrary kernel filters, not just FDs:** `epoll` only understands file descriptors (which is why Linux had to bolt on `timerfd`, `signalfd`, and `eventfd` later so event loops could unify timers and POSIX signals). `kqueue` was built around typed `(ident, filter)` pairs from day one—handling sockets (`EVFILT_READ` / `EVFILT_WRITE`), file modifications (`EVFILT_VNODE`), timers (`EVFILT_TIMER`), signals (`EVFILT_SIGNAL`), and child process exits (`EVFILT_PROC`) natively inside one queue.
+- **Arbitrary kernel filters, not just FDs:** `epoll` only understands file descriptors (which is why Linux had to bolt on `timerfd`, `signalfd`, and `eventfd` later so event loops could unify timers and POSIX signals). `kqueue` was built around typed `(ident, filter)` pairs from day one handling sockets (`EVFILT_READ` / `EVFILT_WRITE`), file modifications (`EVFILT_VNODE`), timers (`EVFILT_TIMER`), signals (`EVFILT_SIGNAL`), and child process exits (`EVFILT_PROC`) natively inside one queue.
 
 | Primitive | Platform | Kernel Storage | Registration Cost | Wait / Harvest Cost | Non-Socket Events |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -113,7 +113,7 @@ Engineers porting Linux event loops to macOS or FreeBSD often assume `kqueue` is
 
 ## Level-Triggered vs. Edge-Triggered: The Bug Every Event Loop Hits Once
 
-By default, both `poll()` and `epoll` run in **Level-Triggered (`EPOLLLT`)** mode. Switch a socket to **Edge-Triggered (`EPOLLET`)** (or `EV_CLEAR` in `kqueue`) and you eliminate redundant kernel wakeups—at the price of a classic starvation bug if your read loop is sloppy.
+By default, both `poll()` and `epoll` run in **Level-Triggered (`EPOLLLT`)** mode. Switch a socket to **Edge-Triggered (`EPOLLET`)** (or `EV_CLEAR` in `kqueue`) and you eliminate redundant kernel wakeups at the price of a classic starvation bug if your read loop is sloppy.
 
 ```mermaid
 sequenceDiagram
@@ -157,12 +157,12 @@ Inside the Linux kernel, your process's file descriptor integer (`fd = 7`) point
 Call `dup(7)` or `fork()` a worker process, then call `close(7)` without calling `epoll_ctl(EPOLL_CTL_DEL, 7)` first. Because the duplicated FD or child process still holds a reference to the underlying `struct file`, **events for `fd = 7` keep firing out of the kernel** even after your parent process closed `7`! Always `EPOLL_CTL_DEL` before `close()` if any descriptor could be duplicated or inherited.
 
 ### 2. Multi-Worker Thundering Herd & `EPOLLEXCLUSIVE`
-If Nginx or Envoy forks 16 worker processes that all share one listening socket and register it in their own `epoll` instances, a single incoming TCP SYN packet used to wake **all 16 sleeping worker processes at once**. One worker wins `accept()`; the other 15 hit `EAGAIN` and go right back to sleep—wasting 15 context switches per connection.
+If Nginx or Envoy forks 16 worker processes that all share one listening socket and register it in their own `epoll` instances, a single incoming TCP SYN packet used to wake **all 16 sleeping worker processes at once**. One worker wins `accept()`; the other 15 hit `EAGAIN` and go right back to sleep wasting 15 context switches per connection.
 
 Linux 4.5 introduced `EPOLLEXCLUSIVE` specifically to let the kernel wake only one (or a small subset) of waiting `epoll` instances on that shared waitqueue, while `SO_REUSEPORT` gives each worker core its own distinct listening socket and accept queue completely free of cross-core lock contention.
 
 ### 3. The `EPOLLONESHOT` Race in Multi-Threaded Pools
-If multiple worker threads pull events from a *single* shared `epoll` fd under `EPOLLET`, two packets arriving back-to-back on socket `12` can wake Thread A and Thread B simultaneously for the exact same socket—corrupting TLS state or scrambling frames. Registering with `EPOLLONESHOT` atomically disables the FD after one wakeup until the owning thread finishes processing and explicitly re-arms it with `EPOLL_CTL_MOD`.
+If multiple worker threads pull events from a *single* shared `epoll` fd under `EPOLLET`, two packets arriving back-to-back on socket `12` can wake Thread A and Thread B simultaneously for the exact same socket corrupting TLS state or scrambling frames. Registering with `EPOLLONESHOT` atomically disables the FD after one wakeup until the owning thread finishes processing and explicitly re-arms it with `EPOLL_CTL_MOD`.
 
 ### 4. Regular Disk Files Lie to `epoll`
 This is the limitation we unpacked in [Exploring `io_uring` in Rust](/posts/exploring-io-uring-in-rust): **`epoll` cannot asynchronously wait on regular disk files**. Pass an open file on `ext4` or `XFS` to `epoll_ctl()` and it either returns `-EPERM` (for regular files on Linux!) or, on FIFOs/cached paths, blocks your entire event loop synchronously inside `read(2)` the moment a page fault hits NVMe storage.
@@ -174,7 +174,7 @@ This is the limitation we unpacked in [Exploring `io_uring` in Rust](/posts/expl
 Almost every concurrent backend stack you use daily is a thin wrapper around `epoll` and `kqueue`:
 
 - **Go's `netpoller`**: Multiplexes hundreds of thousands of lightweight goroutines onto a small pool of OS threads (`GOMAXPROCS`) by hooking non-blocking sockets into `epoll` on Linux and `kqueue` on macOS/BSD (`runtime/netpoll_epoll.go` and `runtime/netpoll_kqueue.go`). When a goroutine calls `conn.Read()`, it parks safely without blocking an OS thread until `epoll_wait` marks the socket ready.
-- **Rust (`Tokio` / `mio`) & Node.js (`libuv`)**: Both run `epoll`/`kqueue` reactors for network sockets and offload blocking filesystem calls onto background thread pools—until you move up to completion-based `io_uring` on modern Linux kernels.
+- **Rust (`Tokio` / `mio`) & Node.js (`libuv`)**: Both run `epoll`/`kqueue` reactors for network sockets and offload blocking filesystem calls onto background thread pools until you move up to completion-based `io_uring` on modern Linux kernels.
 - **Network Ports & Kernel Socket Tables**: Every `epoll` wakeup starts with the NIC DMA-writing an `sk_buff` and the kernel resolving the 5-tuple inside `inet_hashinfo`, the exact plumbing we traced in [What Actually Is a Port?](/posts/what-actually-is-a-network-port).
 
-When `epoll` and `kqueue` arrived in the early 2000s, they didn't make CPUs faster or networks wider. They just taught the operating system to stop asking ten thousand times a second whether anything had changed—and to sleep peacefully until the hardware tapped it on the shoulder.
+When `epoll` and `kqueue` arrived in the early 2000s, they didn't make CPUs faster or networks wider. They just taught the operating system to stop asking ten thousand times a second whether anything had changed and to sleep peacefully until the hardware tapped it on the shoulder.

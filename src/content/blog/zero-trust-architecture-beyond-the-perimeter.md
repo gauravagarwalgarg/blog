@@ -237,7 +237,7 @@ graph TB
         C1["Client"] -->|"Kernel TCP Stack"| S1["Service B"]
     end
 
-    subgraph Mesh["Service Mesh / Zero-Trust Request (~3.2ms — 4x Latency)"]
+    subgraph Mesh["Service Mesh / Zero-Trust Request (~3.2ms 4x Latency)"]
         direction TB
         C2["Client"] --> EA["Envoy A"]
         EA ==|"mTLS"|==> EB["Envoy B"]

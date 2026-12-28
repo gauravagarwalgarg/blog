@@ -114,7 +114,7 @@ graph TD
         T1["<b>TC-042-01</b>: Nominal disengage at 25.1 lbf"]
         T2["<b>TC-042-02</b>: No disengage at 24.9 lbf (boundary)"]
         T3["<b>TC-042-03</b>: Single sample above threshold (no disengage)"]
-        T4["<b>TC-042-04</b>: Robustness — sensor failure handling"]
+        T4["<b>TC-042-04</b>: Robustness sensor failure handling"]
     end
 
     HLR --> LLR

@@ -72,7 +72,7 @@ $$U = \sum_{i=1}^{n} \frac{C_i}{T_i} \le n\left(2^{1/n} - 1\right)$$
 | **Task A** | `1 ms` | `5 ms` | `0.20` |
 | **Task B** | `2 ms` | `10 ms` | `0.20` |
 | **Task C** | `3 ms` | `20 ms` | `0.15` |
-| **Total** | — | — | **`0.55`** |
+| **Total** | | | **`0.55`** |
 
 Bound for 3 tasks = 0.780. Since 0.55 < 0.780, the system is **guaranteed schedulable** under RMA.
 

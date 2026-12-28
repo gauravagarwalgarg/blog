@@ -38,13 +38,13 @@ sequenceDiagram
     participant User as User Space
     participant Kernel as Kernel Space
 
-    User->>Kernel: epoll_wait() — Thread blocks
-    Kernel-->>User: Return event (FD 12 is READABLE) — Context switch
-    User->>Kernel: read(FD 12, user_buf) — Context switch & DMA/Copy
-    Kernel-->>User: Return bytes read (e.g., 4096 bytes) — Context switch
+    User->>Kernel: epoll_wait() Thread blocks
+    Kernel-->>User: Return event (FD 12 is READABLE) Context switch
+    User->>Kernel: read(FD 12, user_buf) Context switch & DMA/Copy
+    Kernel-->>User: Return bytes read (e.g., 4096 bytes) Context switch
     Note over User: Process data in user space...
-    User->>Kernel: write(FD 12, response_buf) — Context switch
-    Kernel-->>User: Return bytes written — Context switch
+    User->>Kernel: write(FD 12, response_buf) Context switch
+    Kernel-->>User: Return bytes written Context switch
 ```
 
 Under high concurrency, this workflow introduces three severe architectural penalties:

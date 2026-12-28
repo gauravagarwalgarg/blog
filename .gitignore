@@ -35,7 +35,7 @@ pnpm-debug.log*
 # MkDocs build output
 site/
 
-# LLM Helpers Context (local only — never commit)
+# LLM Helpers Context (local only never commit)
 .agents/
 brain/
 .claude/

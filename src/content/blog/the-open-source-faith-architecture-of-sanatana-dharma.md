@@ -151,12 +151,12 @@ Sanātana Dharma solved this software engineering problem thousands of years ago
 
 ```mermaid
 graph TB
-    subgraph AppTier["APPLICATION TIER — The Smṛtis (Mutable User-Space Code)"]
+    subgraph AppTier["APPLICATION TIER The Smṛtis (Mutable User-Space Code)"]
         direction TB
         SmritiDesc["• Social laws, civil governance, rituals, dietary rules<br/>• Calibrated strictly to Deśa-Kāla-Pātra (Space, Time, Context)<br/>• Explicitly deprecated & rewritten across Yugas<br/>• Examples: Manu Smṛti, Yājñavalkya Smṛti, Parāśara Smṛti"]
     end
 
-    subgraph KernelTier["KERNEL TIER — The Śrutis (Immutable Core OS)"]
+    subgraph KernelTier["KERNEL TIER The Śrutis (Immutable Core OS)"]
         direction TB
         SrutiDesc["• Fundamental, authorless cosmic truths (Apauruṣeya)<br/>• Consciousness, Brahman, Ātman, Karma, Mokṣa<br/>• Invariant physical & metaphysical laws<br/>• Examples: Ṛg, Sāma, Yajur, Atharva Vedas; Principal Upanishads"]
     end

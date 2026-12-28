@@ -190,15 +190,15 @@ These nine forms are not an arbitrary catalog of names; they constitute an aston
 
 | Day | Form of Durgā | Chakra / Principle | Metaphysical Significance |
 | :--- | :--- | :--- | :--- |
-| **Day 1** | **ŚAILAPUTRĪ** | Mūlādhāra (Root) — Earth Element | **The Daughter of the Mountain.** Grounding, primal stability, root. |
-| **Day 2** | **BRAHMACĀRIṆĪ** | Svādhiṣṭhāna (Sacral) — Tapasya & Vows | **The Ascetic Seeker of Truth.** Relentless contemplative practice. |
-| **Day 3** | **CANDRAGHAṆṬĀ** | Maṇipūra (Solar) — Radiance & Courage | **The Bell of the Crescent Moon.** Serene awareness amid readiness. |
-| **Day 4** | **KŪṢMĀṆḌĀ** | Anāhata (Heart) — Prāṇic Luminosity | **The Cosmic Golden Egg.** The silent burst of creation. |
-| **Day 5** | **SKANDAMĀTĀ** | Viśuddha (Throat) — Maternal Courage | **Mother of the Warrior of Light.** Nurturing divine potential in self. |
-| **Day 6** | **KĀTYĀYANĪ** | Ājñā (Third Eye) — Divine Intuition | **Born of the Rage of the Sages.** Righteous indignation slaying evil. |
-| **Day 7** | **KĀLARĀTRI** | Sahasrāra (Crown) — Transcending Time | **The Dark Night of Dissolution.** Slaying death; raw existential truth. |
-| **Day 8** | **MAHĀGAURĪ** | Transcendent Heart — Absolute Purity | **The Luminous Dawn of Compassion.** Serene purification after the storm. |
-| **Day 9** | **SIDDHIDĀTRĪ** | Nirvikalpa Samādhi — Non-Dual Perfection | **The Bestower of Supreme Attainment.** The realization that You are the All. |
+| **Day 1** | **ŚAILAPUTRĪ** | Mūlādhāra (Root) Earth Element | **The Daughter of the Mountain.** Grounding, primal stability, root. |
+| **Day 2** | **BRAHMACĀRIṆĪ** | Svādhiṣṭhāna (Sacral) Tapasya & Vows | **The Ascetic Seeker of Truth.** Relentless contemplative practice. |
+| **Day 3** | **CANDRAGHAṆṬĀ** | Maṇipūra (Solar) Radiance & Courage | **The Bell of the Crescent Moon.** Serene awareness amid readiness. |
+| **Day 4** | **KŪṢMĀṆḌĀ** | Anāhata (Heart) Prāṇic Luminosity | **The Cosmic Golden Egg.** The silent burst of creation. |
+| **Day 5** | **SKANDAMĀTĀ** | Viśuddha (Throat) Maternal Courage | **Mother of the Warrior of Light.** Nurturing divine potential in self. |
+| **Day 6** | **KĀTYĀYANĪ** | Ājñā (Third Eye) Divine Intuition | **Born of the Rage of the Sages.** Righteous indignation slaying evil. |
+| **Day 7** | **KĀLARĀTRI** | Sahasrāra (Crown) Transcending Time | **The Dark Night of Dissolution.** Slaying death; raw existential truth. |
+| **Day 8** | **MAHĀGAURĪ** | Transcendent Heart Absolute Purity | **The Luminous Dawn of Compassion.** Serene purification after the storm. |
+| **Day 9** | **SIDDHIDĀTRĪ** | Nirvikalpa Samādhi Non-Dual Perfection | **The Bestower of Supreme Attainment.** The realization that You are the All. |
 
 1. **Śailaputrī (The Daughter of the Mountain)**: Born to Himavat, the king of the Himalayas, She represents the **Mūlādhāra (Root Chakra)**. She rides a bull, holding a trident and a lotus. Spiritual evolution cannot launch from volatile, ungrounded fantasy. Like a mountain, the seeker must first establish rock-solid psychological stability, physical rootedness, and unshakeable patience.
 2. **Brahmacāriṇī (The Ascetic Student)**: She walks barefoot through the forest, holding a rosary and a water pot. She personifies **Tapasya** unflinching, self-willed austerity. Having established a grounded base, the seeker must commit to disciplined inner labor, enduring discomfort without complaint to burn off mental dross.

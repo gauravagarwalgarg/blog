@@ -118,10 +118,10 @@ Sanātana Dharma achieved civilizational equilibrium by formulating the four **P
 
 ```mermaid
 graph TB
-    Moksha["MOKṢA — Spiritual Liberation<br/>(The Ultimate Goal)"]
-    Dharma["DHARMA — Cosmic Order, Duty, Righteousness"]
-    Artha["ARTHA — Material Wealth<br/>(Statecraft, Commerce, Industrial Abundance)"]
-    Kama["KĀMA — Aesthetic & Sensual Delight<br/>(Arts, Love, Family, Culture)"]
+    Moksha["MOKṢA Spiritual Liberation<br/>(The Ultimate Goal)"]
+    Dharma["DHARMA Cosmic Order, Duty, Righteousness"]
+    Artha["ARTHA Material Wealth<br/>(Statecraft, Commerce, Industrial Abundance)"]
+    Kama["KĀMA Aesthetic & Sensual Delight<br/>(Arts, Love, Family, Culture)"]
 
     Dharma -->|"Guided by Ethics"| Moksha
     Dharma --> Artha
@@ -250,11 +250,11 @@ In the Indic vision, the physical geography of the subcontinent is not an accide
 
 ```mermaid
 graph TB
-    North["Badrinath / Kedarnath<br/>(North Dham — Himalayas)"]
-    West["Dwarka<br/>(West Dham — Arabian Sea)"]
+    North["Badrinath / Kedarnath<br/>(North Dham Himalayas)"]
+    West["Dwarka<br/>(West Dham Arabian Sea)"]
     Center(("Chār Dhām<br/>Sacred Geography Grid"))
-    East["Puri Jagannath<br/>(East Dham — Bay of Bengal)"]
-    South["Rameswaram<br/>(South Dham — Indian Ocean)"]
+    East["Puri Jagannath<br/>(East Dham Bay of Bengal)"]
+    South["Rameswaram<br/>(South Dham Indian Ocean)"]
 
     North --- Center
     West --- Center
