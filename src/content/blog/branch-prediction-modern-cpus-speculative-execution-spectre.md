@@ -16,8 +16,6 @@ Most engineers treat branch prediction as a minor micro-optimization. It isn't. 
 
 Then in January 2018, Spectre proved the silicon never actually finishes cleaning up the blast radius.
 
-*(Inspired by [The Coding Gopher's breakdown of Branch Prediction in Modern CPUs](https://thecodinggopher.substack.com/p/branch-prediction-in-modern-cpus), expanded here into the primary predictor papers, Reorder Buffer rollback mechanics, `CMOV` dependency chains, and Linux kernel Spectre mitigations.)*
-
 ---
 
 ## The Pipeline Tax: Why CPUs Cannot Wait for `if`

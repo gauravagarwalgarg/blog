@@ -14,8 +14,6 @@ Yet all sixteen CPU cores are pinned at 90% system time. Zero business logic is 
 
 Your server isn't choking on work. It is choking on *asking the operating system who is ready to work*.
 
-*(Inspired by [The Coding Gopher's explainer on `epoll` and `kqueue`](https://thecodinggopher.substack.com/p/epoll-and-kqueue-how-operating-systems), unpacked down to kernel waitqueues, `FD_SETSIZE` memory bugs, Edge-Triggered starvation, and why Go, Nginx, and macOS all converge on the same trick.)*
-
 ---
 
 ## The Waiting Paradox: Blocking Threads vs. Blind Scanning

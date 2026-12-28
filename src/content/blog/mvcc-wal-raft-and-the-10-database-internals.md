@@ -14,8 +14,6 @@ A read-only analytics query doesn't lock your checkout table, yet your database 
 
 None of that is random. Every one of those surprises traces back to the machinery sitting underneath SQL.
 
-*(Inspired by [The Coding Gopher's field guide](https://thecodinggopher.substack.com/p/mvcc-wal-raft-and-7-more-database), rebuilt from the storage engine up with production edge cases, storage physics, and the parts textbooks usually gloss over.)*
-
 ```mermaid
 graph TB
     subgraph SingleNode["Single-Node Core"]

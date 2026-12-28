@@ -20,8 +20,6 @@ If you want to run all fifty experiments safely in one building without turning 
 
 Replace "students" with **programs running in the cloud**, and you just learned the difference between **Virtual Machines**, **Containers**, and **MicroVMs**.
 
-*(Inspired by [The Coding Gopher's breakdown](https://thecodinggopher.substack.com/p/vms-vs-containers-vs-microvms), rebuilt from first principles so anyone from a middle-schooler curious about cloud computers to a systems engineer can see exactly what happens inside the CPU.)*
-
 ---
 
 ## First, One Secret About How Your Computer Works
