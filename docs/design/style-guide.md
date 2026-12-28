@@ -22,27 +22,32 @@ Writing standards and content voice for blog posts.
 
 ## Structure Template
 
+> Note: Astro renders `title` from YAML frontmatter as the page `<h1>`. Post bodies start at `## H2`, never `# H1`.
+
+Vary section structure deliberately so consecutive essays do not read like identical slide decks:
+
 ```markdown
-# Title (H1 descriptive, specific)
+---
+title: 'Specific, Concrete Essay Title'
+description: 'Punchy <170-char summary stating the real engineering constraint.'
+pubDate: 2026-12-20
+category: 'software-engineering'
+tags: ['systems', 'linux']
+---
 
-[Opening paragraph: problem statement or core thesis. Max 150 words.]
+[Opening paragraph: start mid-tension with a concrete failure mode or thesis.]
 
-## Context / The Challenge (H2)
-[Why this matters. Background mechanics.]
+## Where the Textbook Model Breaks
 
-## Deep Dive (H2)
-### Sub-section (H3)
-[Core content with code, tables, lists]
+[Tight prose paragraphs with specific latencies, sizes, or failure traces.]
 
-### Another Sub-section (H3)
-[Continue pattern]
+## Concrete Mechanics
 
-## Key Takeaways (H2)
-- Bullet 1
-- Bullet 2
-- Bullet 3
+[GFM comparison table or native Mermaid diagram + commented code block.]
 
-[Closing: 1-2 sentences. Forward-looking or call to discussion.]
+### Subtle Edge Case
+
+[Sharply focused engineering constraint end on the insight, not generic fluff.]
 ```
 
 ---
